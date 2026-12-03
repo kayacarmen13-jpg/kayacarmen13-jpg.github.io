@@ -147,6 +147,148 @@ body {
   opacity: 0;
 }
 
+/* ---------------------------------------------------------------
+   HERO — blueprint field, reliquary bezel, engraved halo
+   --------------------------------------------------------------- */
+.blueprint {
+  background-image:
+    linear-gradient(to right, rgba(36, 59, 131, 0.075) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(36, 59, 131, 0.075) 1px, transparent 1px),
+    linear-gradient(to right, rgba(36, 59, 131, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(36, 59, 131, 0.035) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 62% 45%, #000 20%, transparent 78%);
+  mask-image: radial-gradient(ellipse 90% 80% at 62% 45%, #000 20%, transparent 78%);
+}
+
+.halo {
+  position: absolute;
+  inset: -14% -8%;
+  border-radius: 999px;
+  background:
+    repeating-radial-gradient(
+      circle at 50% 50%,
+      transparent 0 13px,
+      rgba(36, 59, 131, 0.14) 13px 14px
+    ),
+    repeating-conic-gradient(
+      from 0deg at 50% 50%,
+      rgba(36, 59, 131, 0.11) 0deg 0.5deg,
+      transparent 0.5deg 2.5deg
+    );
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 52%, transparent 71%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 52%, transparent 71%);
+  animation: halo-spin 180s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes halo-spin {
+  to { transform: rotate(360deg); }
+}
+
+.bezel {
+  background: linear-gradient(158deg, #faf6ec 0%, #ece7d7 42%, #d9d4c1 100%);
+  box-shadow:
+    5px 12px 0 #bdb9a7,
+    12px 30px 48px rgba(40, 54, 92, 0.2),
+    inset 1px 1px 0 #fff,
+    inset -1px -1px 0 #c6c1ae;
+}
+
+.bezel-inner {
+  background: linear-gradient(180deg, #b3b4a7, #9d9e91);
+  box-shadow:
+    inset 2px 3px 10px #4f555c,
+    inset -1px -1px 0 #cdccbf;
+}
+
+.screw {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 30%, #e9e5d6, #a9a596 60%, #83806f);
+  box-shadow: inset 0 0 1px #fff, 0 1px 1px rgba(60, 55, 40, 0.35);
+}
+
+.screw::after {
+  content: '';
+  display: block;
+  width: 4px;
+  height: 1px;
+  margin: 3px auto 0;
+  background: rgba(70, 66, 50, 0.55);
+  transform: rotate(-24deg);
+}
+
+.vents {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(70, 66, 50, 0.28) 0 1px,
+    transparent 1px 4px
+  );
+}
+
+.plate {
+  background: linear-gradient(180deg, #ded9c6, #cdc8b4);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(90, 85, 65, 0.35);
+}
+
+.led {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #6d854f;
+  box-shadow: 0 0 7px #93b266, inset 0 0 1px #2b3720;
+}
+
+.led--amber {
+  background: #b98a3d;
+  box-shadow: 0 0 7px #d9a856, inset 0 0 1px #3a2a10;
+}
+
+@keyframes crt-flicker {
+  0%, 96%, 100% { opacity: 1; }
+  97% { opacity: 0.93; }
+  98% { opacity: 1; }
+  98.6% { opacity: 0.96; }
+}
+
+.crt {
+  animation: crt-flicker 9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .halo { animation: none; }
+  .crt { animation: none; }
+}
+
+/* Printed crop marks on the magazine */
+.crop::before,
+.crop::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.crop::before {
+  top: -1px;
+  left: -1px;
+  border-left: 1px solid var(--color-ink);
+  border-top: 1px solid var(--color-ink);
+}
+
+.crop::after {
+  bottom: -1px;
+  right: -1px;
+  border-right: 1px solid var(--color-ink);
+  border-bottom: 1px solid var(--color-ink);
+}
+
 /* Paper grain, barely there */
 .grain::after {
   content: '';

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { issues, site } from './content';
 import Ornament from './components/Ornament';
+import Machine from './components/Machine';
 import Terminal from './components/Terminal';
 
 type View = 'boot' | 'writing' | 'about';
@@ -49,7 +50,7 @@ function Magazine({ index, onBack }: { index: number; onBack: () => void }) {
   const headings = [item.subtitle, 'The things we know by feeling.', 'Made of words. Still human.'];
 
   return (
-    <section className="mx-auto w-full max-w-5xl border border-ink bg-paper shadow-[7px_7px_0_#243b83]">
+    <section className="crop relative mx-auto w-full max-w-5xl border border-ink bg-paper shadow-[7px_7px_0_#243b83]">
       <WindowBar title={`reading_room — issue_0${index + 1}`} />
 
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink/60 px-5 py-2.5">
@@ -205,126 +206,88 @@ export default function App() {
 
         {/* ================= BOOT ================= */}
         {view === 'boot' && (
-          <>
-            <div className="mb-6 flex items-end justify-between gap-8">
-              <div>
-                <p className="meta mb-3 text-[10px] tracking-[0.18em] opacity-70">
-                  A connection is being made
+          <section className="relative -mx-5 overflow-hidden px-5 pb-4 md:-mx-12 md:px-12">
+            <div aria-hidden="true" className="blueprint pointer-events-none absolute inset-0" />
+
+            <div className="relative">
+              <div className="mb-8 flex items-end justify-between gap-6 border-b border-ink/25 pb-3">
+                <p className="meta text-[10px] tracking-[0.2em]">A connection is being made</p>
+                <p className="meta hidden text-[9px] opacity-55 sm:block">
+                  Fig. 01 — the soul in the machine
                 </p>
-                <h1 className="display text-[clamp(44px,5.4vw,80px)]">
-                  Is anyone <span className="italic-display">there?</span>
-                </h1>
+                <p className="meta hidden text-[9px] opacity-55 lg:block">Scale 1:1</p>
               </div>
-              <p className="meta hidden max-w-[220px] pb-2 text-right text-[9px] leading-[2] opacity-60 md:block">
-                A writer at the intersection
-                <br />
-                of the tender &amp; the strange
-              </p>
-            </div>
 
-            <div className="grid items-start gap-8 lg:grid-cols-[1fr_minmax(0,760px)_1fr]">
-              {/* Left rail */}
-              <aside className="hidden self-center lg:block">
-                <Ornament className="-ml-4 mb-5 h-40 w-40 opacity-80" />
-                <p className="meta text-[9px] leading-[2] opacity-60">
-                  Fig. 01
-                  <br />
-                  The soul in
-                  <br />
-                  the machine
-                </p>
-                <div className="my-7 h-14 w-px bg-ink/40" />
-                <p className="italic-display max-w-[9em] text-[26px] leading-[1.05]">
-                  Something pretty.
-                  <br />
-                  Something mortal.
-                </p>
-              </aside>
+              <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-2">
+                {/* Headline */}
+                <div className="relative z-20 lg:col-span-5 lg:pr-4">
+                  <h1 className="display text-[clamp(50px,7vw,112px)] leading-[0.85]">
+                    Is anyone
+                    <br />
+                    <span className="italic-display">there?</span>
+                  </h1>
 
-              {/* The machine */}
-              <div className="relative mx-auto w-full max-w-[760px]">
-                <div
-                  className="relative rounded-[26px_26px_20px_20px] border border-[#b3b0a0] bg-[linear-gradient(135deg,#f6f2e8_0%,#e2ded0_45%,#cecbbb_100%)] p-4 pb-3 sm:p-6 sm:pb-4"
-                  style={{
-                    boxShadow:
-                      '3px 9px 0 #b7b5a6, 8px 22px 35px rgba(40,54,92,0.16), inset 2px 2px 2px #fff',
-                  }}
-                >
-                  <div className="rounded-[40px_40px_34px_34px] bg-[#a8a99c] p-[6px]" style={{ boxShadow: 'inset 2px 3px 8px #555b61' }}>
-                    <div
-                      className={`crt h-[400px] overflow-hidden rounded-[34px_34px_28px_28px] border-[3px] border-[#162855] sm:h-[430px] ${
-                        texture ? '' : 'crt--flat'
-                      }`}
-                    >
-                      <Terminal onContinue={() => go('writing')} />
-                    </div>
+                  <div className="mt-9 max-w-[27em] border-t border-ink/30 pt-5">
+                    <p className="text-[15px] leading-[1.85] opacity-80">
+                      A writer at the intersection of the tender and the strange.
+                      <span className="opacity-60">
+                        {' '}
+                        Essays, editorial, and other evidence of being alive.
+                      </span>
+                    </p>
                   </div>
 
-                  <div className="mt-4 flex items-center justify-between px-2">
-                    <span className="display text-[20px] text-[#4e5449]">
-                      {site.name}{' '}
-                      <span className="meta ml-1.5 text-[8px] tracking-[0.14em] opacity-70">
-                        Personal computer
-                      </span>
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="h-2 w-2 rounded-full bg-[#5d7047]"
-                      style={{ boxShadow: '0 0 6px #7d9f58' }}
-                    />
+                  <div className="mt-8 flex items-center gap-4">
+                    <span className="h-10 w-px bg-ink/40" aria-hidden="true" />
+                    <p className="italic-display text-[clamp(21px,2vw,26px)] leading-[1.15] opacity-80">
+                      Something pretty.
+                      <br />
+                      Something mortal.
+                    </p>
                   </div>
                 </div>
 
-                {/* Stem + foot */}
-                <div
-                  aria-hidden="true"
-                  className="mx-auto h-6 w-[36%] bg-[linear-gradient(90deg,#b2b0a1,#dedbce_20%,#dedbce_80%,#b2b0a1)]"
-                />
-                <div
-                  aria-hidden="true"
-                  className="mx-auto h-3.5 w-[52%] rounded-t-[40%] rounded-b-md border border-[#b2b0a1] bg-[#d5d2c3]"
-                />
+                {/* The machine */}
+                <div className="relative lg:col-span-7 lg:-ml-6">
+                  <Machine texture={texture} onContinue={() => go('writing')} />
+                </div>
               </div>
 
-              {/* Right rail */}
-              <aside className="hidden pl-8 lg:block">
-                <p className="meta text-[9px] leading-[2] opacity-60">
-                  A small experiment
-                  <br />
-                  in being human
-                </p>
-                <div className="my-5 h-px w-9 bg-ink/50" />
-                <p className="text-[15px] leading-[1.9]">
-                  No password.
-                  <br />
-                  No right answer.
-                  <br />
-                  Just a pulse.
-                </p>
-                <p className="italic-display mt-14 text-[25px] leading-[1.1]">
-                  You’re here.
-                  <br />
-                  That’s a start.
-                </p>
-              </aside>
-            </div>
+              {/* Instrument strip */}
+              <div className="mt-9 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-ink/25 pt-3">
+                <div className="flex flex-wrap items-center gap-x-7 gap-y-2">
+                  <span className="flex items-center gap-2">
+                    <span className="led" aria-hidden="true" />
+                    <span className="meta text-[9px] opacity-70">Phosphor nominal</span>
+                  </span>
+                  <span className="flex items-center gap-2">
+                    <span className="led" aria-hidden="true" />
+                    <span className="meta text-[9px] opacity-70">Soul mounted</span>
+                  </span>
+                  <span className="flex items-center gap-2">
+                    <span className="led led--amber" aria-hidden="true" />
+                    <span className="meta text-[9px] opacity-70">Awaiting input</span>
+                  </span>
+                </div>
 
-            <div className="mx-auto mt-7 flex max-w-[760px] flex-wrap items-center justify-between gap-3">
-              <button
-                onClick={() => setTexture((v) => !v)}
-                aria-pressed={texture}
-                className={`${link} meta text-[9px] opacity-70 transition-opacity hover:opacity-100`}
-              >
-                [{texture ? '×' : ' '}] Analog texture
-              </button>
-              <button
-                onClick={() => go('writing')}
-                className={`${link} meta text-[9px] underline underline-offset-4 opacity-70 transition-opacity hover:opacity-100`}
-              >
-                Skip the existential crisis ↗
-              </button>
+                <div className="flex items-center gap-7">
+                  <button
+                    onClick={() => setTexture((v) => !v)}
+                    aria-pressed={texture}
+                    className={`${link} meta whitespace-nowrap text-[9px] opacity-65 transition-opacity hover:opacity-100`}
+                  >
+                    [{texture ? '×' : ' '}] Analog texture
+                  </button>
+                  <button
+                    onClick={() => go('writing')}
+                    className={`${link} meta whitespace-nowrap text-[9px] underline underline-offset-4 opacity-65 transition-opacity hover:opacity-100`}
+                  >
+                    Skip the existential crisis ↗
+                  </button>
+                </div>
+              </div>
             </div>
-          </>
+          </section>
         )}
 
         {/* ================= WRITING ================= */}
