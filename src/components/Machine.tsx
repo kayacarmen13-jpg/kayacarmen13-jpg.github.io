@@ -7,9 +7,11 @@ import Terminal from './Terminal';
 export default function Machine({
   texture,
   onContinue,
+  screenClassName = 'h-[380px] sm:h-[450px] lg:h-[480px]',
 }: {
   texture: boolean;
   onContinue: () => void;
+  screenClassName?: string;
 }) {
   return (
     <div className="relative">
@@ -24,7 +26,7 @@ export default function Machine({
 
           <div className="bezel-inner rounded-[42px_42px_34px_34px] p-[6px]">
             <div
-              className={`crt h-[380px] overflow-hidden rounded-[36px_36px_28px_28px] border-[3px] border-[#162855] sm:h-[450px] lg:h-[480px] ${
+              className={`crt overflow-hidden rounded-[36px_36px_28px_28px] border-[3px] border-[#162855] ${screenClassName} ${
                 texture ? '' : 'crt--flat'
               }`}
             >
@@ -42,8 +44,8 @@ export default function Machine({
             </span>
 
             <span className="flex items-center gap-2.5">
-              <span className="vents h-2.5 w-8 opacity-70 sm:w-12" aria-hidden="true" />
-              <span className="led" aria-hidden="true" />
+              <span className="vents h-2.5 w-8 opacity-70 sm:w-12" />
+              <span className="led" />
             </span>
           </div>
         </div>
