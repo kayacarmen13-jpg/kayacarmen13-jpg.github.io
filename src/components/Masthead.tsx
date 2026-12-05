@@ -46,10 +46,10 @@ export default function Masthead({
     <div>
       <div className="flex items-baseline justify-between gap-4 border-b border-ink/40 pb-2">
         <p className="meta text-[8px] tracking-[0.2em] opacity-60">
-          BRAND WEB COPY · {site.volume}
+          PORTFOLIO · {site.volume}
         </p>
         <p className="meta shrink-0 text-[8px] tracking-[0.2em] opacity-60">
-          2025—26
+          2026
         </p>
       </div>
 
