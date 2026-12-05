@@ -1,15 +1,18 @@
+
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { deskItems, issues, memo, site } from '../content';
+import { deskItems, issues, site } from '../content';
 import DeskIcon from './DeskIcon';
 import Machine from './Machine';
 import Masthead from './Masthead';
-import Ornament from './Ornament';
+import ApplePoem from './ApplePoem';
 import Window from './Window';
-import ReadingRoom from './panels/ReadingRoom';
+import EditorialIndex from './panels/EditorialIndex';
 import Article from './panels/Article';
 import AboutPanel from './panels/AboutPanel';
 import LetterPanel from './panels/LetterPanel';
-import TrashPanel from './panels/TrashPanel';
+import Forgiveness from './panels/Forgiveness';
+import CopyDesk from './panels/CopyDesk';
+import ManuscriptPanel from './panels/ManuscriptPanel';
 
 type Win = {
   id: string;
@@ -21,15 +24,24 @@ type Win = {
   z: number;
 };
 
+const MENU_HEIGHT = 36;
+const WINDOW_TITLEBAR = 44;
+
 const SIZES: Record<string, { title: string; w: number; h: number }> = {
-  reading: { title: 'selected_writing', w: 600, h: 600 },
+  copydesk: { title: 'web-copy.html', w: 1180, h: 900 },
+  manuscript: { title: 'manuscript.docx', w: 760, h: 900 },
+  editorial: { title: 'editorial', w: 720, h: 900 },
   about: { title: 'the_human', w: 580, h: 590 },
-  letter: { title: 'correspondence', w: 520, h: 470 },
-  trash: { title: 'lost_drafts', w: 520, h: 450 },
+  letter: { title: 'correspondence', w: 600, h: 540 },
+  forgiveness: { title: 'forgiveness.txt', w: 430, h: 230 },
   ...Object.fromEntries(
     issues.map((issue, i) => [
       `issue-${i}`,
-      { title: `issue_0${i + 1} — ${issue.title.replace(/\.$/, '').toLowerCase()}`, w: 620, h: 620 },
+      {
+        title: `issue_0${i + 1} — ${issue.title.replace(/\.$/, '').toLowerCase()}`,
+        w: 620,
+        h: 620,
+      },
     ]),
   ),
 };
@@ -39,7 +51,6 @@ export default function Desktop({
   texture,
   onTexture,
   dim,
-  onDim,
 }: {
   showIntro: boolean;
   texture: boolean;
@@ -49,10 +60,18 @@ export default function Desktop({
 }) {
   const [wins, setWins] = useState<Win[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
+  const deskRef = useRef<HTMLDivElement>(null);
   const zRef = useRef(1);
-  const drag = useRef<{ id: string; dx: number; dy: number; w: number } | null>(null);
+
+  const drag = useRef<{
+    id: string;
+    dx: number;
+    dy: number;
+    w: number;
+  } | null>(null);
 
   const [clock, setClock] = useState(new Date());
+
   useEffect(() => {
     const id = window.setInterval(() => setClock(new Date()), 20_000);
     return () => window.clearInterval(id);
@@ -61,32 +80,81 @@ export default function Desktop({
   const focus = useCallback((id: string) => {
     zRef.current += 1;
     const z = zRef.current;
-    setWins((ws) => ws.map((w) => (w.id === id ? { ...w, z } : w)));
+
+    setWins((ws) =>
+      ws.map((w) => (w.id === id ? { ...w, z } : w)),
+    );
+
     setActiveId(id);
   }, []);
 
-  const open = useCallback(
-    (id: string) => {
-      const meta = SIZES[id];
-      if (!meta) return;
-      zRef.current += 1;
-      const z = zRef.current;
-      setActiveId(id);
-      setWins((ws) => {
-        const existing = ws.find((w) => w.id === id);
-        if (existing) return ws.map((w) => (w.id === id ? { ...w, z } : w));
+  const open = useCallback((id: string) => {
+    const meta = SIZES[id];
+    if (!meta) return;
 
-        const vw = window.innerWidth;
-        const deskH = window.innerHeight - 36;
-        const offset = (ws.length % 5) * 26;
-        const h = Math.min(meta.h, deskH - 72);
-        const x = Math.max(16, Math.min(vw - meta.w - 132, Math.max(vw * 0.46, 640) + offset));
-        const y = Math.max(56, Math.min(deskH - h - 16, 96 + offset));
-        return [...ws, { id, title: meta.title, x, y, w: meta.w, h, z }];
-      });
-    },
-    [],
-  );
+    zRef.current += 1;
+    const z = zRef.current;
+
+    setActiveId(id);
+
+    setWins((ws) => {
+      const existing = ws.find((w) => w.id === id);
+
+      if (existing) {
+        return ws.map((w) => (w.id === id ? { ...w, z } : w));
+      }
+
+      const desk = deskRef.current;
+      const deskW = desk?.clientWidth ?? window.innerWidth;
+      const deskH = desk?.clientHeight ?? window.innerHeight - MENU_HEIGHT;
+
+      const offset = (ws.length % 5) * 26;
+
+      const maxW = Math.max(260, deskW - 32);
+      const maxH = Math.max(220, deskH - 64);
+
+      let h = Math.min(meta.h, maxH);
+      let w = Math.min(meta.w, maxW);
+
+      if (id === 'editorial') {
+        w = Math.min(
+          w,
+          Math.max(260, (h - WINDOW_TITLEBAR) * (1400 / 1800)),
+        );
+        h = Math.min(h, (w * (1800 / 1400)) + WINDOW_TITLEBAR);
+      }
+
+      const x =
+        id === 'forgiveness'
+          ? 24
+          : id === 'editorial'
+            ? Math.max(8, (deskW - w) / 2 + 120)
+            : id === 'copydesk'
+              ? Math.max(8, (deskW - w) / 2)
+              : Math.max(
+                  8,
+                  Math.min(
+                    deskW - w - 8,
+                    Math.max(deskW * 0.46, 640) + offset,
+                  ),
+                );
+
+      const y =
+        id === 'forgiveness'
+          ? Math.max(8, deskH - h - 24)
+          : id === 'editorial' || id === 'copydesk'
+            ? 8
+            : Math.max(8, Math.min(80 + offset, deskH - h - 16));
+
+      return [...ws, { id, title: meta.title, x, y, w, h, z }];
+    });
+  }, []);
+
+  // Keep both of these windows opening automatically.
+  useEffect(() => {
+    open('forgiveness');
+    open('editorial');
+  }, [open]);
 
   const close = useCallback((id: string) => {
     setWins((ws) => ws.filter((w) => w.id !== id));
@@ -95,8 +163,11 @@ export default function Desktop({
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && activeId) close(activeId);
+      if (event.key === 'Escape' && activeId) {
+        close(activeId);
+      }
     };
+
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [activeId, close]);
@@ -104,22 +175,45 @@ export default function Desktop({
   useEffect(() => {
     const move = (event: PointerEvent) => {
       const d = drag.current;
-      if (!d) return;
+      const desk = deskRef.current;
+
+      if (!d || !desk) return;
+
+      const rect = desk.getBoundingClientRect();
+
       setWins((ws) =>
         ws.map((w) => {
           if (w.id !== d.id) return w;
-          const x = Math.max(8, Math.min(window.innerWidth - d.w - 8, event.clientX - d.dx));
-          const y = Math.max(42, Math.min(window.innerHeight - 60, event.clientY - d.dy));
+
+          const x = Math.max(
+            8,
+            Math.min(
+              rect.width - d.w - 8,
+              event.clientX - rect.left - d.dx,
+            ),
+          );
+
+          const y = Math.max(
+            8,
+            Math.min(
+              rect.height - WINDOW_TITLEBAR,
+              event.clientY - rect.top - d.dy,
+            ),
+          );
+
           return { ...w, x, y };
         }),
       );
     };
+
     const up = () => {
       drag.current = null;
     };
+
     window.addEventListener('pointermove', move);
     window.addEventListener('pointerup', up);
     window.addEventListener('pointercancel', up);
+
     return () => {
       window.removeEventListener('pointermove', move);
       window.removeEventListener('pointerup', up);
@@ -129,19 +223,37 @@ export default function Desktop({
 
   const startDrag = (win: Win) => (event: React.PointerEvent) => {
     focus(win.id);
-    drag.current = { id: win.id, dx: event.clientX - win.x, dy: event.clientY - win.y, w: win.w };
+
+    const rect = deskRef.current?.getBoundingClientRect();
+    if (!rect) return;
+
+    drag.current = {
+      id: win.id,
+      dx: event.clientX - rect.left - win.x,
+      dy: event.clientY - rect.top - win.y,
+      w: win.w,
+    };
   };
 
   const renderPanel = (id: string) => {
-    if (id === 'reading') return <ReadingRoom onOpenIssue={(i) => open(`issue-${i}`)} />;
+    if (id === 'copydesk') return <CopyDesk />;
+    if (id === 'manuscript') return <ManuscriptPanel />;
+
+    if (id === 'editorial') {
+      return <EditorialIndex onOpenArticle={(i) => open(`issue-${i}`)} />;
+    }
+
+    if (id === 'forgiveness') return <Forgiveness />;
     if (id === 'about') return <AboutPanel />;
     if (id === 'letter') return <LetterPanel />;
-    if (id === 'trash') return <TrashPanel />;
+
     const match = id.match(/^issue-(\d+)$/);
+
     if (match) {
       const index = Number(match[1]);
       return <Article issue={issues[index]} index={index} />;
     }
+
     return null;
   };
 
@@ -150,16 +262,33 @@ export default function Desktop({
   return (
     <div className="relative h-[100dvh] w-full overflow-hidden bg-sky text-ink">
       {/* Wallpaper */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 overflow-hidden ${
+          wins.length > 0 ? 'desktop-wallpaper--receded' : ''
+        }`}
+      >
         <img
           src="/wallpaper.jpg"
           alt=""
           className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ${
-            dim ? 'scale-105 opacity-[0.07] blur-[2px]' : 'scale-105 opacity-[0.2] blur-[1px]'
+            dim
+              ? 'scale-105 opacity-[0.07] blur-[2px]'
+              : 'scale-105 opacity-[0.2] blur-[1px]'
           } saturate-[0.8]`}
         />
         <div className="studio-light absolute inset-0" />
         <div className="grain absolute inset-0" />
+
+        <div
+          className={`absolute inset-0 transition-opacity duration-500 ${
+            wins.length > 0 ? 'opacity-100' : 'opacity-0'
+          }`}
+          style={{
+            background: 'rgba(75, 125, 210, 0.035)',
+            boxShadow: 'inset 0 0 100px rgba(75, 125, 210, 0.045)',
+          }}
+        />
       </div>
 
       {/* Menu bar */}
@@ -172,19 +301,23 @@ export default function Desktop({
         >
           {site.mark}
         </button>
+
         <nav aria-label="Main" className="flex items-center gap-4 md:gap-6">
           {(
             [
-              ['reading', 'Selected writing'],
-              ['about', 'The human'],
-              ['letter', 'Correspondence'],
+              ['copydesk', 'BRAND WEB COPY'],
+              ['editorial', 'Editorial'],
+              ['manuscript', 'Manuscript'],
+              ['about', 'me.txt'],
             ] as [string, string][]
           ).map(([id, label]) => (
             <button
               key={id}
               onClick={() => open(id)}
               className={`meta whitespace-nowrap text-[9px] tracking-[0.13em] transition-opacity hover:opacity-55 ${
-                openIds.has(id) ? 'underline underline-offset-4' : 'opacity-75'
+                openIds.has(id)
+                  ? 'underline underline-offset-4'
+                  : 'opacity-75'
               }`}
             >
               {label}
@@ -195,12 +328,12 @@ export default function Desktop({
         <span className="flex-1" />
 
         <button
-          onClick={onDim}
-          aria-pressed={dim}
-          className="meta text-[8px] tracking-[0.13em] opacity-55 transition-opacity hover:opacity-100"
+          onClick={() => open('letter')}
+          className="meta whitespace-nowrap text-[8px] font-bold tracking-[0.13em] transition-opacity hover:opacity-100"
         >
-          [{dim ? '×' : ' '}] wallpaper
+          WORK WITH ME ↗
         </button>
+
         {showIntro && (
           <button
             onClick={onTexture}
@@ -210,105 +343,93 @@ export default function Desktop({
             [{texture ? '×' : ' '}] analog texture
           </button>
         )}
+
         <span className="meta hidden text-[8px] tracking-[0.13em] opacity-55 md:block">
           {clock.toLocaleDateString('en', { weekday: 'short' })} —{' '}
-          {clock.toLocaleTimeString('en', { hour: '2-digit', minute: '2-digit' })}
+          {clock.toLocaleTimeString('en', {
+            hour: '2-digit',
+            minute: '2-digit',
+          })}
         </span>
       </header>
 
       {/* The desk */}
-      <div className="absolute inset-x-0 bottom-0 top-9">
-        {/* Landing: the masthead, or the shelved CRT intro */}
+      <div
+        ref={deskRef}
+        className="absolute inset-x-0 bottom-0 top-9"
+      >
         {showIntro ? (
-          <div className="absolute bottom-[5%] left-[3.5%] z-0 w-[min(43vw,560px)]">
+          <div
+            className={`absolute bottom-[5%] left-[3.5%] z-0 w-[min(43vw,560px)] ${
+              wins.length > 0 ? 'desktop-receded' : ''
+            }`}
+          >
             <Machine
               texture={texture}
-              onContinue={() => open('reading')}
+              onContinue={() => open('copydesk')}
               screenClassName="h-[290px] xl:h-[330px]"
             />
+
             <p className="meta mt-3 text-center text-[8px] tracking-[0.22em] opacity-55">
               Kaya Carmen — Vol. 001 · Made slowly
             </p>
           </div>
         ) : (
           <>
-            <Ornament className="masthead-mark pointer-events-none absolute left-[36%] top-[13%] z-0 hidden h-[340px] w-[340px] text-ink opacity-[0.10] xl:block" />
+            <ApplePoem className="pointer-events-none absolute left-[35%] top-[9%] z-0 hidden h-[380px] w-[340px] text-ink opacity-[0.11] xl:block" />
+
             <div className="absolute left-[3.5%] top-[10%] z-0 w-[min(42vw,520px)]">
               <Masthead
-                onOpenReading={() => open('reading')}
                 onOpenIssue={(i) => open(`issue-${i}`)}
+                onOpenCopyDesk={() => open('copydesk')}
+                onOpenAbout={() => open('about')}
+                onOpenContact={() => open('letter')}
+                onOpenManuscript={() => open('manuscript')}
               />
             </div>
           </>
         )}
 
-        {/* Memo */}
-        <div
-          className={`note absolute w-[212px] ${
-            showIntro
-              ? 'left-[4.5%] top-[7%] hidden lg:block'
-              : 'desk-note--low left-[4%] bottom-[7%]'
-          }`}
-          aria-hidden="true"
-        >
-          <p className="meta text-[7px] tracking-[0.16em] text-ink/65">
-            Desk memo — {clock.toLocaleDateString('en', { month: 'short', day: 'numeric' })}
-          </p>
-          <p className="italic-display mt-2.5 text-[23px] leading-[1.04] text-ink/90">
-            {memo.lines[0]}
-            <br />
-            {memo.lines[1]}
-          </p>
-          <p className="meta mt-2.5 text-[7px] tracking-[0.16em] text-ink/60">{memo.signoff}</p>
+        {/* Desktop icons */}
+        <div className="absolute right-5 top-5 flex flex-col gap-4">
+          {deskItems
+            .filter((item) => item.id !== 'trash')
+            .map((item) => (
+              <DeskIcon
+                key={item.id}
+                kind={item.id as 'reading' | 'editorial' | 'manuscript' | 'about' | 'letter'}
+                label={item.label}
+                hint={item.hint}
+                open={openIds.has(item.id === 'reading' ? 'copydesk' : item.id)}
+                onOpen={() => open(item.id === 'reading' ? 'copydesk' : item.id)}
+              />
+            ))}
         </div>
-
-        {/* Icons */}
-        <div className="absolute right-4 top-5 flex flex-col gap-1.5">
-          {deskItems.map((item) => (
-            <DeskIcon
-              key={item.id}
-              kind={item.id as 'reading' | 'about' | 'letter' | 'trash'}
-              label={item.label}
-              hint={item.hint}
-              open={openIds.has(item.id)}
-              onOpen={() => open(item.id)}
-            />
-          ))}
-        </div>
-
-        {/* Folder on the desk */}
-        <button
-          onClick={() => open('reading')}
-          className="group absolute bottom-[13%] right-[7%] hidden text-left lg:block"
-          aria-label="Open selected writing"
-        >
-          <span className="folder-paper block" aria-hidden="true" />
-          <span className="folder block">
-            <span className="italic-display block text-[21px] leading-none text-ink/90 group-hover:text-ink">
-              {deskItems.find((item) => item.id === 'reading')?.label ?? 'selected writing'}
-            </span>
-            <span className="meta mt-2.5 block text-[7px] tracking-[0.16em] text-ink/65">
-              {issues.length} issues · 2025—26
-            </span>
-            <span className="meta mt-3 block text-[7px] tracking-[0.16em] text-ink/65">
-              double-click? just click.
-            </span>
-          </span>
-        </button>
 
         {/* Windows */}
         {wins.map((win) => (
           <Window
             key={win.id}
             title={win.title}
-            subtitle={win.id.startsWith('issue-') ? 'reading room' : 'kaya_carmen'}
+            subtitle={
+              win.id.startsWith('issue-') ? 'reading room' : 'kaya_carmen'
+            }
             x={win.x}
             y={win.y}
             w={win.w}
             h={win.h}
             z={win.z}
             isDesktop
-            active={activeId === win.id}
+            chrome={
+              win.id === 'about'
+                ? 'about'
+                : win.id === 'forgiveness' ||
+                    win.id === 'copydesk' ||
+                    win.id.startsWith('issue-')
+                  ? 'modern'
+                  : 'classic'
+            }
+            active={win.z === Math.max(...wins.map((w) => w.z))}
             onFocus={() => focus(win.id)}
             onClose={() => close(win.id)}
             onDragStart={startDrag(win)}

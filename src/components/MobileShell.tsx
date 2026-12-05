@@ -1,17 +1,22 @@
+
 import { useState } from 'react';
 import { deskItems, issues, site } from '../content';
 import DeskIcon from './DeskIcon';
 import Machine from './Machine';
 import Masthead from './Masthead';
 import Window from './Window';
-import ReadingRoom from './panels/ReadingRoom';
+import CopyDesk from './panels/CopyDesk';
+import EditorialIndex from './panels/EditorialIndex';
 import Article from './panels/Article';
 import AboutPanel from './panels/AboutPanel';
 import LetterPanel from './panels/LetterPanel';
 import TrashPanel from './panels/TrashPanel';
+import ManuscriptPanel from './panels/ManuscriptPanel';
 
 const TITLES: Record<string, string> = {
-  reading: 'selected_writing',
+  copydesk: 'BRAND_WEB_COPY.html',
+  editorial: 'editorial',
+  manuscript: 'manuscript.docx',
   about: 'the_human',
   letter: 'correspondence',
   trash: 'lost_drafts',
@@ -35,15 +40,21 @@ export default function MobileShell({
   const [openId, setOpenId] = useState<string | null>(null);
 
   const panel = () => {
-    if (openId === 'reading') return <ReadingRoom onOpenIssue={(i) => setOpenId(`issue-${i}`)} />;
+    if (openId === 'copydesk') return <CopyDesk />;
+    if (openId === 'manuscript') return <ManuscriptPanel />;
+    if (openId === 'editorial') {
+      return <EditorialIndex onOpenArticle={(i) => setOpenId(`issue-${i}`)} />;
+    }
     if (openId === 'about') return <AboutPanel />;
     if (openId === 'letter') return <LetterPanel />;
     if (openId === 'trash') return <TrashPanel />;
+
     const match = openId?.match(/^issue-(\d+)$/);
     if (match) {
       const index = Number(match[1]);
       return <Article issue={issues[index]} index={index} />;
     }
+
     return null;
   };
 
@@ -61,7 +72,7 @@ export default function MobileShell({
       </div>
 
       {/* Menu bar */}
-      <header className="sticky top-0 z-40 flex h-9 items-center gap-4 border-b border-ink bg-bone/90 px-4 backdrop-blur-sm">
+      <header className="sticky top-0 z-40 flex h-9 items-center gap-3 border-b border-ink bg-bone/90 px-3 backdrop-blur-sm">
         <button
           onClick={() => setOpenId(null)}
           className="display shrink-0 text-[17px] leading-none"
@@ -69,18 +80,20 @@ export default function MobileShell({
         >
           {site.mark}
         </button>
-        <nav aria-label="Main" className="flex items-center gap-3.5">
+
+        <nav aria-label="Main" className="flex min-w-0 items-center gap-3">
           {(
             [
-              ['reading', 'Writing'],
-              ['about', 'Human'],
-              ['letter', 'Contact'],
+              ['copydesk', 'Web Copy'],
+              ['editorial', 'Editorial'],
+              ['manuscript', 'Manuscript'],
+              ['about', 'About'],
             ] as [string, string][]
           ).map(([id, label]) => (
             <button
               key={id}
               onClick={() => setOpenId(id)}
-              className={`meta whitespace-nowrap text-[8px] tracking-[0.12em] transition-opacity hover:opacity-55 ${
+              className={`meta whitespace-nowrap text-[8px] tracking-[0.1em] transition-opacity hover:opacity-55 ${
                 openId === id ? 'underline underline-offset-4' : 'opacity-75'
               }`}
             >
@@ -88,17 +101,24 @@ export default function MobileShell({
             </button>
           ))}
         </nav>
+
         <span className="flex-1" />
+
         {showIntro ? (
           <button
             onClick={onTexture}
             aria-pressed={texture}
-            className="meta text-[8px] tracking-[0.1em] opacity-55"
+            className="meta shrink-0 text-[8px] tracking-[0.1em] opacity-55"
           >
             [{texture ? '×' : ' '}] crt
           </button>
         ) : (
-          <span className="meta text-[8px] tracking-[0.12em] opacity-55">{site.volume}</span>
+          <button
+            onClick={() => setOpenId('letter')}
+            className="meta shrink-0 whitespace-nowrap text-[8px] font-bold tracking-[0.08em]"
+          >
+            WORK WITH ME ↗
+          </button>
         )}
       </header>
 
@@ -111,7 +131,12 @@ export default function MobileShell({
             >
               ← back to the desk
             </button>
-            <Window title={TITLES[openId] ?? 'window'} onClose={() => setOpenId(null)}>
+
+            <Window
+              title={TITLES[openId] ?? 'window'}
+              chrome={openId === 'copydesk' || openId === 'editorial' ? 'modern' : 'classic'}
+              onClose={() => setOpenId(null)}
+            >
               {panel()}
             </Window>
           </>
@@ -121,28 +146,33 @@ export default function MobileShell({
               {showIntro ? (
                 <Machine
                   texture={texture}
-                  onContinue={() => setOpenId('reading')}
+                  onContinue={() => setOpenId('copydesk')}
                   screenClassName="h-[330px]"
                 />
               ) : (
                 <Masthead
-                  onOpenReading={() => setOpenId('reading')}
                   onOpenIssue={(i) => setOpenId(`issue-${i}`)}
+                  onOpenCopyDesk={() => setOpenId('copydesk')}
+                  onOpenAbout={() => setOpenId('about')}
+                  onOpenContact={() => setOpenId('letter')}
+                  onOpenManuscript={() => setOpenId('manuscript')}
                 />
               )}
             </div>
 
-            <div className="mt-7 grid grid-cols-4 gap-1 border-y border-ink/25 py-4">
-              {deskItems.map((item) => (
-                <DeskIcon
-                  key={item.id}
-                  kind={item.id as 'reading' | 'about' | 'letter' | 'trash'}
-                  label={item.label}
-                  hint={item.hint}
-                  open={false}
-                  onOpen={() => setOpenId(item.id)}
-                />
-              ))}
+            <div className="mt-7 grid grid-cols-5 gap-0.5 border-y border-ink/25 py-4">
+              {deskItems
+                .filter((item) => item.id !== 'fragments' && item.id !== 'trash')
+  .map((item) => (
+                  <DeskIcon
+                    key={item.id}
+                    kind={item.id as 'reading' | 'editorial' | 'manuscript' | 'about' | 'letter'}
+                    label={item.label}
+                    hint={item.hint}
+                    open={false}
+                    onOpen={() => setOpenId(item.id === 'reading' ? 'copydesk' : item.id)}
+                  />
+                ))}
             </div>
 
             <p className="meta mt-6 text-center text-[8px] leading-[2] tracking-[0.18em] opacity-55">

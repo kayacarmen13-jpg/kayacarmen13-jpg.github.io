@@ -1,8 +1,8 @@
+
 @import 'tailwindcss';
 
 /* ---------------------------------------------------------------
    PALETTE — one paper, one bone, one ink. Nothing else.
-   The three "oxide" colours are plate colours, used only on cards.
    --------------------------------------------------------------- */
 @theme {
   --color-paper: #f5f2e9;
@@ -29,6 +29,7 @@
    --------------------------------------------------------------- */
 html {
   -webkit-text-size-adjust: 100%;
+  background: var(--color-bone);
 }
 
 body {
@@ -56,22 +57,76 @@ button:not(:disabled) {
   outline: 2px solid var(--color-ink);
   outline-offset: 3px;
 }
+@font-face {
+  font-family: "Aston Script";
+  src: url("/Aston%20Script.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------------------------------------------------------------
+   GLOBAL CRT ATMOSPHERE
+   A faint physical screen texture over the entire website.
+   Keep this extremely restrained.
+   --------------------------------------------------------------- */
+
+/* Fine horizontal scanlines */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(28, 39, 76, 0.025) 0px,
+      rgba(28, 39, 76, 0.025) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  opacity: 0.1;
+  mix-blend-mode: multiply;
+}
+
+
+/* Very fine analog noise and edge falloff */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9997;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at center,
+      transparent 48%,
+      rgba(29, 39, 73, 0.035) 100%
+    ),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");
+  opacity: 0.12;
+  mix-blend-mode: soft-light;
+}
 
 /* ---------------------------------------------------------------
    TYPE ROLES
-   Display = Instrument Serif. Prose = Newsreader. Metadata = mono.
    --------------------------------------------------------------- */
 .display {
   font-family: var(--font-serif);
   font-weight: 400;
   letter-spacing: -0.02em;
   line-height: 0.94;
+  text-shadow:
+    0 0 0.5px currentColor,
+    0 0 9px rgba(255, 255, 255, 0.18);
 }
 
 .italic-display {
   font-family: var(--font-serif);
   font-style: italic;
   letter-spacing: -0.01em;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.2);
 }
 
 .meta {
@@ -85,13 +140,46 @@ button:not(:disabled) {
    DESKTOP — windows, icons, wallpaper
    --------------------------------------------------------------- */
 .window {
-  background: var(--color-paper);
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.24),
+      transparent 45%
+    ),
+    var(--color-paper);
   border: 1px solid var(--color-ink);
   border-radius: 10px;
   box-shadow:
     4px 4px 0 var(--color-ink),
-    0 22px 50px rgba(36, 59, 131, 0.22);
+    0 22px 50px rgba(36, 59, 131, 0.22),
+    0 0 28px rgba(220, 229, 255, 0.16);
   overflow: hidden;
+}
+
+/* A faint layer of glass over application windows */
+.window::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0.12) 0%,
+      transparent 24%,
+      transparent 76%,
+      rgba(255, 255, 255, 0.07) 100%
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(36, 59, 131, 0.018) 0px,
+      rgba(36, 59, 131, 0.018) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  opacity: 0.55;
 }
 
 .titlebar {
@@ -127,27 +215,65 @@ button:not(:disabled) {
   border: 1px solid transparent;
   border-radius: 4px;
   color: var(--color-ink);
-  transition: background 160ms ease, border-color 160ms ease;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    filter 200ms ease;
+}
+.desk-icon {
+  width: 76px;
+  padding: 5px 3px;
+  gap: 4px;
 }
 
+.desk-icon__image {
+  width: 54px;
+  height: 46px;
+  object-fit: contain;
+  transition: transform 180ms ease;
+}
+
+.desk-icon:hover .desk-icon__image {
+  transform: translateY(-2px);
+}
+
+.desk-icon__label {
+  max-width: 100%;
+  font-size: 8px;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  text-align: center;
+  overflow-wrap: anywhere;
+  text-transform: none;
+}
 .desk-icon:hover,
 .desk-icon[data-open='true'] {
   background: rgba(248, 222, 232, 0.85);
   border-color: rgba(36, 59, 131, 0.35);
+  filter: drop-shadow(0 0 8px rgba(255, 232, 245, 0.7));
 }
 
 .desk-icon svg {
-  filter: drop-shadow(1px 2px 0 rgba(36, 59, 131, 0.18));
+  filter:
+    drop-shadow(1px 2px 0 rgba(36, 59, 131, 0.18))
+    drop-shadow(0 0 5px rgba(255, 255, 255, 0.28));
 }
 
 /* A memo taped to the desk */
 .note {
   padding: 15px 16px 13px;
-  background: linear-gradient(172deg, #fdf1f6 0%, #f9dfe9 100%);
+  background:
+    linear-gradient(
+      155deg,
+      rgba(255, 255, 255, 0.35),
+      transparent 65%
+    ),
+    linear-gradient(172deg, #fdf1f6 0%, #f9dfe9 100%);
   border: 1px solid rgba(36, 59, 131, 0.32);
   box-shadow:
     5px 7px 0 rgba(36, 59, 131, 0.1),
-    0 18px 36px rgba(36, 59, 131, 0.14);
+    0 18px 36px rgba(36, 59, 131, 0.14),
+    0 0 22px rgba(255, 226, 241, 0.2);
   transform: rotate(-2.6deg);
 }
 
@@ -176,72 +302,136 @@ button:not(:disabled) {
   }
 }
 
-/* The engraved mark floating behind the title page */
-.masthead-mark {
-  animation: halo-spin 240s linear infinite;
-}
-
-/* A folder left on the desk */
-.folder {
+/* A modern macOS-style folder */
+.mac-folder {
   position: relative;
-  width: 188px;
-  height: 126px;
-  padding: 20px 16px 14px;
-  background: linear-gradient(176deg, #fbe9f0 0%, #f4d3e1 62%, #eec3d5 100%);
-  border: 1px solid var(--color-ink);
-  border-radius: 3px 8px 7px 7px;
-  box-shadow:
-    3px 4px 0 rgba(36, 59, 131, 0.22),
-    0 14px 30px rgba(36, 59, 131, 0.16);
-  transform: rotate(-2.4deg);
-  transition: transform 260ms ease, box-shadow 260ms ease;
+  display: block;
+  width: 212px;
+  height: 150px;
+  text-align: left;
+  transform: rotate(-1.6deg);
+  transform-origin: 50% 100%;
+  transition: transform 260ms ease, filter 260ms ease;
+  filter: drop-shadow(0 16px 26px rgba(36, 59, 131, 0.22));
+}
+
+.mac-folder:hover {
+  transform: rotate(-0.5deg) translateY(-4px);
+  filter:
+    drop-shadow(0 22px 36px rgba(36, 59, 131, 0.26))
+    drop-shadow(0 0 12px rgba(255, 255, 255, 0.35));
+}
+
+.mac-folder__tab {
+  position: absolute;
+  top: 0;
+  left: 5px;
   z-index: 1;
-}
-
-.folder::before {
-  content: '';
-  position: absolute;
-  top: -12px;
-  left: 16px;
-  width: 78px;
-  height: 14px;
-  background: linear-gradient(180deg, #fbe9f0, #f7dde8);
-  border: 1px solid var(--color-ink);
+  width: 92px;
+  height: 28px;
+  border: 1px solid rgba(27, 71, 140, 0.25);
   border-bottom: none;
-  border-radius: 6px 6px 0 0;
+  border-radius: 10px 10px 0 0;
+  background: linear-gradient(180deg, #9ed1ff, #5aa5f2);
 }
 
-.folder::after {
-  content: '';
+.mac-folder__paper {
   position: absolute;
-  inset: 7px 10px auto 10px;
-  height: 0;
-  border-top: 1px dashed rgba(36, 59, 131, 0.35);
+  top: 5px;
+  left: 18px;
+  right: 18px;
+  z-index: 2;
+  height: 58px;
+  transform: rotate(1.4deg);
+  border: 1px solid rgba(36, 59, 131, 0.24);
+  border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(180deg, #fffdf7, #eceee9);
 }
 
-.folder:hover {
-  transform: rotate(-1deg) translateY(-3px);
+.mac-folder__body {
+  position: absolute;
+  inset: 24px 0 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px;
+  border: 1px solid rgba(25, 66, 130, 0.28);
+  border-radius: 10px 13px 13px 13px;
+  background: linear-gradient(158deg, #8ccaff 0%, #4f9bf0 44%, #2d72cc 100%);
   box-shadow:
-    3px 5px 0 rgba(36, 59, 131, 0.24),
-    0 20px 38px rgba(36, 59, 131, 0.2);
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -12px 20px rgba(20, 61, 132, 0.16);
 }
 
-.folder-paper {
-  position: absolute;
-  left: 14px;
-  right: 14px;
-  top: -7px;
-  height: 40px;
-  background: var(--color-paper);
-  border: 1px solid rgba(36, 59, 131, 0.45);
-  border-radius: 2px 2px 0 0;
-  transform: rotate(1.6deg);
-  z-index: 0;
+.mac-folder__label {
+  display: block;
+  padding: 8px 10px 9px;
+  transform: rotate(-0.4deg);
+  border: 1px solid rgba(36, 59, 131, 0.35);
+  border-radius: 3px;
+  background: rgba(245, 242, 233, 0.95);
+  box-shadow: 0 2px 0 rgba(36, 59, 131, 0.14);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .folder { transition: none; }
-  .folder:hover { transform: rotate(-2.4deg); }
+  .mac-folder { transition: none; }
+  .mac-folder:hover { transform: rotate(-1.6deg); }
+}
+
+/* Modern macOS traffic lights */
+.titlebar-modern {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.8),
+      transparent
+    ),
+    linear-gradient(180deg, #f8f8f5 0%, #e9e9e4 100%);
+  border-bottom: 1px solid rgba(36, 59, 131, 0.28);
+}
+
+.titlebar-modern:active {
+  cursor: grabbing;
+}
+
+.titlebar-modern.titlebar--static {
+  cursor: default;
+  touch-action: auto;
+}
+
+.traffic {
+  display: block;
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  box-shadow:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.1),
+    0 0 5px rgba(255, 255, 255, 0.45);
+  transition: filter 160ms ease;
+}
+
+.traffic--close { background: #f2766d; }
+.traffic--min { background: #e9b95f; }
+.traffic--zoom { background: #7dbd82; }
+
+button.traffic--close:hover {
+  filter: brightness(0.92);
+}
+
+@media (max-width: 640px) {
+  .desk-icon {
+    width: 100%;
+    gap: 5px;
+    padding: 6px 0;
+  }
+
+  .desk-icon svg {
+    width: 30px;
+    height: 30px;
+  }
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -257,53 +447,285 @@ button:not(:disabled) {
   background: transparent;
 }
 
-/* Soft studio glow over the wallpaper */
+/* ---------------------------------------------------------------
+   WALLPAPER — diffused light and subtle atmospheric bloom
+   --------------------------------------------------------------- */
 .studio-light {
   background:
-    radial-gradient(ellipse 60% 50% at 50% 38%, rgba(255, 255, 255, 0.8), transparent 70%),
-    linear-gradient(180deg, rgba(223, 233, 244, 0.62) 0%, rgba(248, 222, 232, 0.45) 100%);
+    radial-gradient(
+      ellipse 60% 50% at 50% 38%,
+      rgba(255, 255, 255, 0.82),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 42% 35% at 72% 28%,
+      rgba(255, 238, 249, 0.24),
+      transparent 75%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(223, 233, 244, 0.62) 0%,
+      rgba(248, 222, 232, 0.45) 100%
+    );
 }
 
-/* Editorial article furniture */
+
+
+/* ---------------------------------------------------------------
+   EDITORIAL PUBLICATION — LONGFORM READING
+   --------------------------------------------------------------- */
+
+.article-page {
+  min-height: 100%;
+  background: #fffdf8;
+  color: #292929;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  padding: 0 0 30px;
+}
+
+/* Masthead strip */
+
+.article-publication {
+  background: #faeef7;
+  padding: 12px clamp(22px, 5vw, 54px);
+}
+
+.article-publication__masthead {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.article-publication__masthead img {
+  display: block;
+  width: min(100%, 330px);
+  max-height: 100px;
+  object-fit: contain;
+}
+
+/* Headline */
+
+.article-heading {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 42px clamp(22px, 7vw, 76px) 30px;
+}
+
+.article-headline {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(38px, 6vw, 64px);
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+  color: #202020;
+}
+
+.article-deck {
+  max-width: 34em;
+  margin-top: 18px;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: clamp(17px, 2vw, 21px);
+  font-weight: 300;
+  line-height: 1.5;
+  color: #666;
+}
+
+.article-byline {
+  margin-top: 24px;
+  padding-top: 12px;
+  border-top: 1px solid #d8d5ce;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: #777;
+}
+
+/* Longform reading column */
+
+.article-reading {
+  width: min(100% - 44px, 620px);
+  margin: 0 auto;
+  padding-top: 22px;
+}
+
 .article-body {
-  font-family: var(--font-body);
-  font-size: 17px;
-  line-height: 1.78;
-  max-width: 36em;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.85;
+  letter-spacing: -0.015em;
+  color: #292929;
 }
 
 .article-body p + p {
-  margin-top: 1.05em;
+  margin-top: 1.4em;
 }
 
 .article-body > p:first-of-type::first-letter {
   float: left;
   font-family: var(--font-serif);
-  font-size: 3.9em;
-  line-height: 0.76;
-  padding: 0.05em 0.1em 0 0;
+  font-size: 3.5em;
+  line-height: 0.8;
+  padding: 0.06em 0.12em 0 0;
 }
 
-.pull {
+/* In-article section headings */
+
+.article-section-heading {
+  margin: 2.8em 0 1em;
   font-family: var(--font-serif);
-  font-style: italic;
-  font-size: clamp(22px, 2.4vw, 30px);
-  line-height: 1.14;
-  letter-spacing: -0.01em;
+  font-size: clamp(25px, 3.5vw, 34px);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  color: #202020;
 }
+
+/* Table of contents */
+
+.article-contents {
+  width: min(100% - 44px, 620px);
+  margin: 0 auto;
+  padding: 20px 0 24px;
+  border-top: 1px solid #d8d5ce;
+  border-bottom: 1px solid #d8d5ce;
+}
+
+.article-contents__label {
+  margin-bottom: 12px;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.13em;
+  color: #999;
+}
+
+.article-contents__links {
+  display: flex;
+  flex-direction: column;
+}
+
+.article-contents__links a {
+  display: grid;
+  grid-template-columns: 28px 1fr 16px;
+  align-items: baseline;
+  gap: 8px;
+  padding: 7px 0;
+  color: #333;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.article-contents__number {
+  color: #aaa;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.article-contents__arrow {
+  color: #aaa;
+  font-size: 11px;
+  transition: transform 180ms ease, color 180ms ease;
+}
+
+.article-contents__links a:hover {
+  color: #9b78a6;
+}
+
+.article-contents__links a:hover .article-contents__arrow {
+  color: #9b78a6;
+  transform: translate(2px, -2px);
+}
+
+.article-section-heading {
+  scroll-margin-top: 24px;
+}
+
+/* Pull quote */
+
+.article-pullquote {
+  margin: 44px 0;
+  padding: 26px 0;
+  border-top: 1px solid #c9c5bb;
+  border-bottom: 1px solid #c9c5bb;
+}
+
+.article-pullquote p {
+  font-family: var(--font-serif);
+  font-size: clamp(25px, 3vw, 35px);
+  font-style: italic;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: #343434;
+}
+
+.article-pullquote cite {
+  display: block;
+  margin-top: 16px;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 9px;
+  font-style: normal;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #888;
+}
+
+/* Footer */
+
+.article-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: 760px;
+  margin: 55px auto 0;
+  padding: 16px clamp(22px, 5vw, 54px) 0;
+  border-top: 1px solid #d8d5ce;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: #888;
+}
+
+@media (max-width: 520px) {
+  .article-reading {
+    width: calc(100% - 40px);
+  }
+
+  .article-body {
+    font-size: 15px;
+  }
+
+  .article-publication {
+    padding: 10px 20px;
+  }
+}
+
 
 /* ---------------------------------------------------------------
-   THE SCREEN — restrained CRT. 6% scanlines, soft bloom, vignette.
+   THE SCREEN — phosphor, bloom, scanlines, vignette
    --------------------------------------------------------------- */
 .crt {
   position: relative;
   background:
-    radial-gradient(ellipse at 50% 45%, #2a52b4 0%, var(--color-screen) 62%, var(--color-screen-deep) 100%);
+    radial-gradient(
+      ellipse at 48% 42%,
+      #315bb9 0%,
+      #254ca5 35%,
+      var(--color-screen) 68%,
+      var(--color-screen-deep) 100%
+    );
   color: #f3efdc;
-  text-shadow: 0 0 9px rgba(231, 239, 255, 0.35);
+  text-shadow:
+    0 0 2px rgba(255, 255, 255, 0.65),
+    0 0 9px rgba(231, 239, 255, 0.38),
+    0 0 20px rgba(150, 183, 255, 0.12);
   box-shadow:
     inset 0 0 60px rgba(4, 16, 56, 0.85),
-    inset 0 0 2px rgba(255, 255, 255, 0.25);
+    inset 0 0 2px rgba(255, 255, 255, 0.25),
+    0 0 22px rgba(94, 139, 255, 0.13);
+  isolation: isolate;
 }
 
 .crt::after {
@@ -315,13 +737,13 @@ button:not(:disabled) {
   background:
     repeating-linear-gradient(
       to bottom,
-      rgba(3, 10, 34, 0.22) 0px,
-      rgba(3, 10, 34, 0.22) 1px,
+      rgba(3, 10, 34, 0.19) 0px,
+      rgba(3, 10, 34, 0.19) 1px,
       transparent 1px,
       transparent 3px
     );
   mix-blend-mode: multiply;
-  opacity: 0.55;
+  opacity: 0.48;
 }
 
 .crt::before {
@@ -331,7 +753,13 @@ button:not(:disabled) {
   pointer-events: none;
   z-index: 21;
   border-radius: inherit;
-  background: radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(5, 12, 40, 0.55) 100%);
+  background:
+    radial-gradient(
+      ellipse at 50% 50%,
+      transparent 48%,
+      rgba(5, 12, 40, 0.18) 78%,
+      rgba(5, 12, 40, 0.55) 100%
+    );
 }
 
 /* Texture off */
@@ -432,23 +860,30 @@ button:not(:disabled) {
   height: 6px;
   border-radius: 999px;
   background: #6d854f;
-  box-shadow: 0 0 7px #93b266, inset 0 0 1px #2b3720;
+  box-shadow:
+    0 0 7px #93b266,
+    0 0 14px rgba(147, 178, 102, 0.28),
+    inset 0 0 1px #2b3720;
 }
 
 .led--amber {
   background: #b98a3d;
-  box-shadow: 0 0 7px #d9a856, inset 0 0 1px #3a2a10;
+  box-shadow:
+    0 0 7px #d9a856,
+    0 0 14px rgba(217, 168, 86, 0.3),
+    inset 0 0 1px #3a2a10;
 }
 
+/* Very subtle CRT instability */
 @keyframes crt-flicker {
   0%, 96%, 100% { opacity: 1; }
-  97% { opacity: 0.93; }
+  97% { opacity: 0.985; }
   98% { opacity: 1; }
-  98.6% { opacity: 0.96; }
+  98.6% { opacity: 0.99; }
 }
 
 .crt {
-  animation: crt-flicker 9s ease-in-out infinite;
+  animation: crt-flicker 12s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -456,7 +891,9 @@ button:not(:disabled) {
   .crt { animation: none; }
 }
 
-/* Printed crop marks on the magazine */
+/* ---------------------------------------------------------------
+   PRINTED CROP MARKS
+   --------------------------------------------------------------- */
 .crop::before,
 .crop::after {
   content: '';
@@ -481,7 +918,9 @@ button:not(:disabled) {
   border-bottom: 1px solid var(--color-ink);
 }
 
-/* Paper grain, barely there */
+/* ---------------------------------------------------------------
+   PAPER GRAIN
+   --------------------------------------------------------------- */
 .grain::after {
   content: '';
   position: absolute;
@@ -491,7 +930,9 @@ button:not(:disabled) {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Blinking block cursor */
+/* ---------------------------------------------------------------
+   BLINKING BLOCK CURSOR
+   --------------------------------------------------------------- */
 @keyframes blink {
   0%, 49% { opacity: 1; }
   50%, 100% { opacity: 0; }
@@ -506,7 +947,9 @@ button:not(:disabled) {
   animation: blink 1.05s steps(1) infinite;
 }
 
-/* Page turn */
+/* ---------------------------------------------------------------
+   PAGE TURN
+   --------------------------------------------------------------- */
 @keyframes page-in {
   from {
     opacity: 0;
@@ -522,12 +965,80 @@ button:not(:disabled) {
   animation: page-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-/* Terminal scrollbar — quiet */
-.terminal::-webkit-scrollbar { width: 6px; }
+/* Terminal scrollbar */
+.terminal::-webkit-scrollbar {
+  width: 6px;
+}
+
 .terminal::-webkit-scrollbar-thumb {
   background: rgba(243, 239, 220, 0.25);
 }
 
+/* ---------------------------------------------------------------
+   TEXTEDIT
+   --------------------------------------------------------------- */
+.textedit-titlebar {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.2),
+      transparent
+    ),
+    #e8b4c5;
+  border-bottom: 1px solid #c995a8;
+  position: relative;
+  user-select: none;
+  cursor: grab;
+}
+
+.textedit-titlebar:active {
+  cursor: grabbing;
+}
+
+/* ---------------------------------------------------------------
+   FORGIVENESS WINDOW
+   --------------------------------------------------------------- */
+.forgiveness-content {
+  background: #fffdf5;
+  padding: 20px;
+  min-height: 100%;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  line-height: 2.2;
+}
+
+.forgiveness-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.forgiveness-link {
+  color: #315b9b;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  transition: text-shadow 180ms ease, color 180ms ease;
+}
+
+.forgiveness-link:hover {
+  color: #a45c83;
+  text-shadow: 0 0 8px rgba(217, 106, 149, 0.25);
+}
+
+.forgiveness-response {
+  color: #514b48;
+  font: inherit;
+}
+
+/* ---------------------------------------------------------------
+   ACCESSIBILITY
+   --------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -536,4 +1047,231 @@ button:not(:disabled) {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
+}
+/* ---------------------------------------------------------------
+   DIVINE MACHINERY — PHOSPHOR BLOOM
+   A little more light from within the machine.
+   --------------------------------------------------------------- */
+
+/* A soft blue/lavender atmosphere around the desktop */
+.studio-light {
+  background:
+    radial-gradient(
+      ellipse 48% 42% at 52% 38%,
+      rgba(255, 255, 255, 0.9),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 38% 34% at 70% 34%,
+      rgba(191, 202, 255, 0.32),
+      transparent 76%
+    ),
+    radial-gradient(
+      ellipse 35% 32% at 25% 72%,
+      rgba(255, 210, 234, 0.3),
+      transparent 76%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(223, 233, 244, 0.56) 0%,
+      rgba(248, 222, 232, 0.48) 100%
+    );
+}
+
+/* Windows */
+.window {
+  box-shadow:
+    4px 4px 0 rgba(36, 59, 131, 0.8),
+    0 16px 30px rgba(36, 59, 131, 0.18),
+    0 24px 65px rgba(69, 87, 171, 0.17),
+    0 0 18px rgba(194, 203, 255, 0.3),
+    0 0 42px rgba(255, 220, 239, 0.2);
+}
+
+/* Window glass highlight */
+.window::after {
+  background:
+    linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0.2) 0%,
+      transparent 28%,
+      transparent 72%,
+      rgba(255, 255, 255, 0.1) 100%
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(36, 59, 131, 0.022) 0px,
+      rgba(36, 59, 131, 0.022) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  opacity: 0.7;
+}
+
+/* Titlebars */
+.titlebar {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 1px 8px rgba(255, 211, 232, 0.28);
+}
+
+.titlebar-modern {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 1px 7px rgba(205, 213, 255, 0.2);
+}
+
+/* CRT phosphor glow */
+.crt {
+  text-shadow:
+    0 0 2px rgba(255, 255, 255, 0.8),
+    0 0 5px rgba(235, 241, 255, 0.65),
+    0 0 12px rgba(173, 198, 255, 0.48),
+    0 0 25px rgba(150, 183, 255, 0.22);
+
+  box-shadow:
+    inset 0 0 60px rgba(4, 16, 56, 0.78),
+    inset 0 0 3px rgba(255, 255, 255, 0.42),
+    0 0 18px rgba(94, 139, 255, 0.2),
+    0 0 42px rgba(112, 145, 255, 0.16),
+    0 0 70px rgba(221, 209, 255, 0.1);
+}
+
+/* Small luminous details */
+.display {
+  text-shadow:
+    0 0 0.5px currentColor,
+    0 0 4px rgba(255, 255, 255, 0.45),
+    0 0 12px rgba(201, 207, 255, 0.25);
+}
+
+.desk-icon:hover,
+.desk-icon[data-open='true'] {
+  box-shadow:
+    0 0 12px rgba(255, 228, 245, 0.35),
+    0 0 24px rgba(188, 198, 255, 0.2);
+}
+
+.note {
+  box-shadow:
+    5px 7px 0 rgba(36, 59, 131, 0.1),
+    0 18px 36px rgba(36, 59, 131, 0.14),
+    0 0 22px rgba(255, 226, 241, 0.28),
+    0 0 38px rgba(208, 207, 255, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .window,
+  .titlebar,
+  .titlebar-modern {
+    transition: none;
+  }
+}
+
+
+/* ---------------------------------------------------------------
+   WINDOW FOCUS — phosphor glow and gentle recession
+   --------------------------------------------------------------- */
+
+.window {
+  transition:
+    filter 320ms ease,
+    opacity 320ms ease,
+    box-shadow 320ms ease;
+}
+
+.window--focused {
+  filter: saturate(1.08);
+  opacity: 1;
+  box-shadow:
+    0 18px 55px rgba(22, 39, 83, 0.2),
+    0 0 24px rgba(184, 215, 255, 0.28),
+    0 0 8px rgba(184, 215, 255, 0.3),
+    0 0 2px rgba(255, 255, 255, 0.9);
+}
+
+.window--receded {
+  filter: blur(0.25px) saturate(0.82);
+  opacity: 0.84;
+  box-shadow: 0 10px 30px rgba(22, 39, 83, 0.12);
+}
+
+.desktop-receded {
+  filter: blur(0.35px) saturate(0.9) brightness(0.96);
+  opacity: 0.88;
+  transition:
+    filter 400ms ease,
+    opacity 400ms ease;
+}
+
+.desktop-wallpaper--receded {
+  filter: blur(1px) saturate(0.85) brightness(0.94);
+  transition: filter 500ms ease;
+}
+/* ---------------------------------------------------------------
+   CLEAN READING WINDOWS — keep CRT atmosphere on the desktop
+   --------------------------------------------------------------- */
+
+/* Remove the extra scanline layer directly over application windows */
+.window::after {
+  background:
+    linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0.12) 0%,
+      transparent 28%,
+      transparent 72%,
+      rgba(255, 255, 255, 0.07) 100%
+    );
+  opacity: 0.35;
+}
+
+/* Keep modern titlebars clean too */
+.titlebar-modern {
+  background: linear-gradient(
+    180deg,
+    #f8f8f5 0%,
+    #e9e9e4 100%
+  );
+}
+
+/* Remove scanlines from classic titlebars while preserving their pink */
+.titlebar {
+  background: linear-gradient(
+    180deg,
+    #fbe6ef 0%,
+    #f3d3e2 100%
+  );
+}
+.copydesk {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #24201f;
+}
+
+.copydesk-copy {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.75;
+  letter-spacing: -0.015em;
+}
+
+.copydesk-copy p + p {
+  margin-top: 1.15em;
+}
+
+@media (max-width: 520px) {
+  .copydesk-copy {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+}
+@font-face {
+  font-family: 'Chopin Script';
+  src: url('/ChopinScript.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+.font-chopin {
+  font-family: 'Chopin Script', cursive;
 }
