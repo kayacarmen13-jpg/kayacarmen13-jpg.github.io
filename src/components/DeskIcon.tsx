@@ -1,5 +1,5 @@
 
-type Kind = 'reading' | 'editorial' | 'manuscript' | 'about' | 'letter';
+type Kind = 'reading' | 'marketing' | 'editorial' | 'manuscript' | 'about' | 'letter';
 
 export default function DeskIcon({
   kind,

@@ -12,9 +12,11 @@ import AboutPanel from './panels/AboutPanel';
 import LetterPanel from './panels/LetterPanel';
 import TrashPanel from './panels/TrashPanel';
 import ManuscriptPanel from './panels/ManuscriptPanel';
+import MarketingBiz from './panels/MarketingBiz';
 
 const TITLES: Record<string, string> = {
   copydesk: 'BRAND_WEB_COPY.html',
+  marketing: 'MARKETING_BIZ.html',
   editorial: 'editorial',
   manuscript: 'manuscript.docx',
   about: 'the_human',
@@ -41,6 +43,7 @@ export default function MobileShell({
 
   const panel = () => {
     if (openId === 'copydesk') return <CopyDesk />;
+    if (openId === 'marketing') return <MarketingBiz />;
     if (openId === 'manuscript') return <ManuscriptPanel />;
     if (openId === 'editorial') {
       return <EditorialIndex onOpenArticle={(i) => setOpenId(`issue-${i}`)} />;
@@ -85,6 +88,7 @@ export default function MobileShell({
           {(
             [
               ['copydesk', 'Web Copy'],
+              ['marketing', 'Marketing'],
               ['editorial', 'Editorial'],
               ['manuscript', 'Manuscript'],
               ['about', 'About'],
@@ -134,7 +138,7 @@ export default function MobileShell({
 
             <Window
               title={TITLES[openId] ?? 'window'}
-              chrome={openId === 'copydesk' || openId === 'editorial' ? 'modern' : 'classic'}
+              chrome={openId === 'copydesk' || openId === 'marketing' || openId === 'editorial' ? 'modern' : 'classic'}
               onClose={() => setOpenId(null)}
             >
               {panel()}
@@ -160,13 +164,13 @@ export default function MobileShell({
               )}
             </div>
 
-            <div className="mt-7 grid grid-cols-5 gap-0.5 border-y border-ink/25 py-4">
+            <div className="mt-7 grid grid-cols-6 gap-0.5 border-y border-ink/25 py-4">
               {deskItems
                 .filter((item) => item.id !== 'fragments' && item.id !== 'trash')
   .map((item) => (
                   <DeskIcon
                     key={item.id}
-                    kind={item.id as 'reading' | 'editorial' | 'manuscript' | 'about' | 'letter'}
+                    kind={item.id as 'reading' | 'marketing' | 'editorial' | 'manuscript' | 'about' | 'letter'}
                     label={item.label}
                     hint={item.hint}
                     open={false}

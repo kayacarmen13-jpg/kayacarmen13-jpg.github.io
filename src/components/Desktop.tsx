@@ -13,6 +13,8 @@ import LetterPanel from './panels/LetterPanel';
 import Forgiveness from './panels/Forgiveness';
 import CopyDesk from './panels/CopyDesk';
 import ManuscriptPanel from './panels/ManuscriptPanel';
+import MarketingBiz from './panels/MarketingBiz';
+import CampaignPost from './panels/CampaignPost';
 
 type Win = {
   id: string;
@@ -29,6 +31,12 @@ const WINDOW_TITLEBAR = 44;
 
 const SIZES: Record<string, { title: string; w: number; h: number }> = {
   copydesk: { title: 'web-copy.html', w: 1180, h: 900 },
+  marketing: { title: 'MARKETING & B2B WORK', w: 1180, h: 900 },
+  'campaign-0': { title: '01 — the first-date homepage', w: 560, h: 720 },
+  'campaign-1': { title: '02 — the hinge effect', w: 560, h: 720 },
+  'campaign-2': { title: '03 — dear synergy', w: 560, h: 720 },
+  'campaign-3': { title: '04 — red flags & green flags', w: 560, h: 720 },
+  'campaign-4': { title: '05 — bad pickup lines', w: 560, h: 720 },
   manuscript: { title: 'manuscript.docx', w: 760, h: 900 },
   editorial: { title: 'editorial', w: 720, h: 900 },
   about: { title: 'the_human', w: 580, h: 590 },
@@ -129,7 +137,7 @@ export default function Desktop({
           ? 24
           : id === 'editorial'
             ? Math.max(8, (deskW - w) / 2 + 120)
-            : id === 'copydesk'
+            : id === 'copydesk' || id === 'marketing'
               ? Math.max(8, (deskW - w) / 2)
               : Math.max(
                   8,
@@ -142,7 +150,7 @@ export default function Desktop({
       const y =
         id === 'forgiveness'
           ? Math.max(8, deskH - h - 24)
-          : id === 'editorial' || id === 'copydesk'
+          : id === 'editorial' || id === 'copydesk' || id === 'marketing'
             ? 8
             : Math.max(8, Math.min(80 + offset, deskH - h - 16));
 
@@ -237,6 +245,10 @@ export default function Desktop({
 
   const renderPanel = (id: string) => {
     if (id === 'copydesk') return <CopyDesk />;
+    if (id === 'marketing') return <MarketingBiz onOpenPost={(i) => open(`campaign-${i}`)} />;
+
+    const campaignMatch = id.match(/^campaign-(\d+)$/);
+    if (campaignMatch) return <CampaignPost index={Number(campaignMatch[1])} />;
     if (id === 'manuscript') return <ManuscriptPanel />;
 
     if (id === 'editorial') {
@@ -306,6 +318,7 @@ export default function Desktop({
           {(
             [
               ['copydesk', 'BRAND WEB COPY'],
+              ['marketing', 'MARKETING / BIZ'],
               ['editorial', 'Editorial'],
               ['manuscript', 'Manuscript'],
               ['about', 'me.txt'],
@@ -397,7 +410,7 @@ export default function Desktop({
             .map((item) => (
               <DeskIcon
                 key={item.id}
-                kind={item.id as 'reading' | 'editorial' | 'manuscript' | 'about' | 'letter'}
+                kind={item.id as 'reading' | 'marketing' | 'editorial' | 'manuscript' | 'about' | 'letter'}
                 label={item.label}
                 hint={item.hint}
                 open={openIds.has(item.id === 'reading' ? 'copydesk' : item.id)}
@@ -425,6 +438,8 @@ export default function Desktop({
                 ? 'about'
                 : win.id === 'forgiveness' ||
                     win.id === 'copydesk' ||
+                    win.id === 'marketing' ||
+                    win.id.startsWith('campaign-') ||
                     win.id.startsWith('issue-')
                   ? 'modern'
                   : 'classic'

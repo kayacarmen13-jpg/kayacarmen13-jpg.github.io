@@ -126,6 +126,7 @@ export const bootLines = [
 
 export const deskItems = [
   { id: 'reading', label: 'BRAND_WEB_COPY.html', hint: '3 issues' },
+  { id: 'marketing', label: 'MARKETING_BIZ.html', hint: 'campaigns & articles' },
   { id: 'editorial', label: 'editorial.articles', hint: 'articles' },
   { id: 'manuscript', label: 'manuscript.docx', hint: 'excerpt' },
   { id: 'about', label: 'about-me.txt', hint: 'bio' },
