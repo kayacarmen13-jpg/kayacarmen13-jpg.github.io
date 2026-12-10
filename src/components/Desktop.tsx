@@ -69,12 +69,17 @@ export default function Desktop({
   const [wins, setWins] = useState<Win[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
   const deskRef = useRef<HTMLDivElement>(null);
+  const windowRefs = useRef(new Map<string, HTMLElement>());
   const zRef = useRef(1);
 
   const drag = useRef<{
     id: string;
     dx: number;
     dy: number;
+    x: number;
+    y: number;
+    nextX: number;
+    nextY: number;
     w: number;
   } | null>(null);
 
@@ -189,32 +194,49 @@ export default function Desktop({
 
       const rect = desk.getBoundingClientRect();
 
-      setWins((ws) =>
-        ws.map((w) => {
-          if (w.id !== d.id) return w;
-
-          const x = Math.max(
-            8,
-            Math.min(
-              rect.width - d.w - 8,
-              event.clientX - rect.left - d.dx,
-            ),
-          );
-
-          const y = Math.max(
-            8,
-            Math.min(
-              rect.height - WINDOW_TITLEBAR,
-              event.clientY - rect.top - d.dy,
-            ),
-          );
-
-          return { ...w, x, y };
-        }),
+      const x = Math.max(
+        8,
+        Math.min(
+          rect.width - d.w - 8,
+          event.clientX - rect.left - d.dx,
+        ),
       );
+
+      const y = Math.max(
+        8,
+        Math.min(
+          rect.height - WINDOW_TITLEBAR,
+          event.clientY - rect.top - d.dy,
+        ),
+      );
+
+      d.nextX = x;
+      d.nextY = y;
+
+      const element = windowRefs.current.get(d.id);
+      if (element) {
+        element.style.transform = `translate3d(${x - d.x}px, ${y - d.y}px, 0)`;
+      }
     };
 
     const up = () => {
+      const d = drag.current;
+      if (!d) return;
+
+      const element = windowRefs.current.get(d.id);
+      if (element) {
+        element.style.left = `${d.nextX}px`;
+        element.style.top = `${d.nextY}px`;
+        element.style.transform = '';
+        element.style.willChange = '';
+      }
+
+      setWins((ws) =>
+        ws.map((w) =>
+          w.id === d.id ? { ...w, x: d.nextX, y: d.nextY } : w,
+        ),
+      );
+
       drag.current = null;
     };
 
@@ -239,8 +261,15 @@ export default function Desktop({
       id: win.id,
       dx: event.clientX - rect.left - win.x,
       dy: event.clientY - rect.top - win.y,
+      x: win.x,
+      y: win.y,
+      nextX: win.x,
+      nextY: win.y,
       w: win.w,
     };
+
+    const element = windowRefs.current.get(win.id);
+    if (element) element.style.willChange = 'transform';
   };
 
   const renderPanel = (id: string) => {
@@ -318,7 +347,7 @@ export default function Desktop({
           {(
             [
               ['copydesk', 'BRAND WEB COPY'],
-              ['marketing', 'MARKETING / BIZ'],
+              ['marketing', 'MARKETING & B2B'],
               ['editorial', 'Editorial'],
               ['manuscript', 'Manuscript'],
               ['about', 'me.txt'],
@@ -423,6 +452,10 @@ export default function Desktop({
         {wins.map((win) => (
           <Window
             key={win.id}
+            windowRef={(node) => {
+              if (node) windowRefs.current.set(win.id, node);
+              else windowRefs.current.delete(win.id);
+            }}
             title={win.title}
             subtitle={
               win.id.startsWith('issue-') ? 'reading room' : 'kaya_carmen'

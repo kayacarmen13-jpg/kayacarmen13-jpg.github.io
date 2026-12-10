@@ -469,6 +469,34 @@ export default function MarketingBiz({
               </span>
               <span className="mb-article-arrow">↗</span>
             </a>
+
+            <a
+              className="mb-article"
+              href="https://driveonramp.com/why-tailored-products-are-the-future-of-fi/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span className="mb-article-number">05</span>
+              <span>
+                <h3>Why Tailored Products Are the Future of F&I</h3>
+                <span className="mb-article-type">AUTOMOTIVE / F&I STRATEGY · ONRAMP</span>
+              </span>
+              <span className="mb-article-arrow">↗</span>
+            </a>
+
+            <a
+              className="mb-article"
+              href="https://driveonramp.com/how-included-roadside-assistance-improves-customer-retention/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span className="mb-article-number">06</span>
+              <span>
+                <h3>Roadside, Reconsidered: Why Included Assistance Is a Retention Tool</h3>
+                <span className="mb-article-type">AUTOMOTIVE / CUSTOMER RETENTION · ONRAMP</span>
+              </span>
+              <span className="mb-article-arrow">↗</span>
+            </a>
           </div>
         </section>
 

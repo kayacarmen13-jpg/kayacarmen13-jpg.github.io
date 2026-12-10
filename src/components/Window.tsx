@@ -14,6 +14,7 @@ type Props = {
   onFocus?: () => void;
   onClose: () => void;
   onDragStart?: (event: React.PointerEvent) => void;
+  windowRef?: (node: HTMLElement | null) => void;
   children: ReactNode;
   bodyClassName?: string;
   chrome?: 'classic' | 'modern' | 'textedit' | 'about';
@@ -32,6 +33,7 @@ export default function Window({
   onFocus,
   onClose,
   onDragStart,
+  windowRef,
   children,
   bodyClassName = '',
   chrome = 'classic',
@@ -59,6 +61,7 @@ export default function Window({
 
   return (
     <section
+      ref={windowRef}
       onPointerDown={onFocus}
       style={{
         ...(isDesktop ? { left: x, top: y, width: w, height: h, zIndex: z } : {}),
