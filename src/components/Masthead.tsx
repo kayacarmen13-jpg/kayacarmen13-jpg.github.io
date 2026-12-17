@@ -1,42 +1,34 @@
-
-import { issues, site } from '../content';
+import { site } from '../content';
 
 export default function Masthead({
-  onOpenIssue,
-  onOpenCopyDesk,
+  onOpenBusiness,
+  onOpenCreative,
   onOpenAbout,
   onOpenContact,
-  onOpenManuscript,
 }: {
-  onOpenIssue: (index: number) => void;
-  onOpenCopyDesk: () => void;
+  onOpenBusiness: () => void;
+  onOpenCreative: () => void;
   onOpenAbout: () => void;
   onOpenContact: () => void;
-  onOpenManuscript: () => void;
 }) {
   const entries = [
     {
-      title: issues[0].title,
-      category: issues[0].category.split(' / ')[0],
-      onClick: () => onOpenIssue(0),
+      title: 'BUSINESS',
+      category: 'Writing & strategy',
+      onClick: onOpenBusiness,
     },
     {
-      title: 'BRAND_WEB_COPY.html',
-      category: 'Web & editorial',
-      onClick: onOpenCopyDesk,
+      title: 'EDITORIAL & CREATIVE',
+      category: 'Essays & fiction',
+      onClick: onOpenCreative,
     },
     {
-      title: issues[1].title,
-      category: issues[1].category.split(' / ')[0],
-      onClick: () => onOpenIssue(1),
-    },
-    {
-      title: 'about-me.txt',
+      title: 'ABOUT',
       category: 'About',
       onClick: onOpenAbout,
     },
     {
-      title: 'contact-me.txt',
+      title: 'CONTACT',
       category: 'Contact',
       onClick: onOpenContact,
     },
@@ -49,21 +41,11 @@ export default function Masthead({
           PORTFOLIO · {site.volume}
         </p>
         <p className="meta shrink-0 text-[8px] tracking-[0.2em] opacity-60">
-          2026
+          MONTRÉAL · 2026
         </p>
       </div>
 
-      <h1
-        className="mt-5"
-        style={{
-          fontFamily: '"Aston Script", cursive',
-          fontSize: 'clamp(58px, .5vw, 100px)',
-          fontWeight: 'normal',
-          lineHeight: 1.1,
-          letterSpacing: '-0.035em',
-          color: '#D98EAF',
-        }}
-      >
+      <h1 className="masthead__name mt-5">
         Kaya Carmen
       </h1>
 
@@ -101,12 +83,13 @@ export default function Masthead({
         ))}
       </ul>
 
-      <button
-        onClick={onOpenManuscript}
-        className="meta mt-4 text-[8px] tracking-[0.16em] underline decoration-ink/40 underline-offset-4 opacity-65 transition-opacity hover:opacity-100"
-      >
-        MANUSCRIPT EXCERPT: ALPINE, TEXAS →
-      </button>
+      <div className="masthead__contact-links" aria-label="Contact links">
+        <a href="mailto:kayacarmen13@gmail.com">EMAIL</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://www.linkedin.com/in/kaya-carmen-7105943a6/" target="_blank" rel="noreferrer">LINKEDIN</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://cherrycokegirl33.substack.com/" target="_blank" rel="noreferrer">SUBSTACK</a>
+      </div>
     </div>
   );
 }

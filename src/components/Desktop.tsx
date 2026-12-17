@@ -1,6 +1,6 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { deskItems, issues, site } from '../content';
+import { issues, site } from '../content';
 import DeskIcon from './DeskIcon';
 import Machine from './Machine';
 import Masthead from './Masthead';
@@ -11,10 +11,11 @@ import Article from './panels/Article';
 import AboutPanel from './panels/AboutPanel';
 import LetterPanel from './panels/LetterPanel';
 import Forgiveness from './panels/Forgiveness';
-import CopyDesk from './panels/CopyDesk';
 import ManuscriptPanel from './panels/ManuscriptPanel';
-import MarketingBiz from './panels/MarketingBiz';
 import CampaignPost from './panels/CampaignPost';
+import BusinessWorkspace, { type BusinessTab } from './panels/BusinessWorkspace';
+import CreativeDirectory from './panels/CreativeDirectory';
+import HomePanel from './panels/HomePanel';
 
 type Win = {
   id: string;
@@ -30,8 +31,9 @@ const MENU_HEIGHT = 36;
 const WINDOW_TITLEBAR = 44;
 
 const SIZES: Record<string, { title: string; w: number; h: number }> = {
-  copydesk: { title: 'web-copy.html', w: 1180, h: 900 },
-  marketing: { title: 'MARKETING & B2B WORK', w: 1180, h: 900 },
+  home: { title: 'STYLE AND SUBSTANCE', w: 760, h: 900 },
+  'business-directory': { title: 'BUSINESS', w: 920, h: 780 },
+  'creative-directory': { title: 'EDITORIAL & CREATIVE', w: 760, h: 650 },
   'campaign-0': { title: '01 — the first-date homepage', w: 560, h: 720 },
   'campaign-1': { title: '02 — the hinge effect', w: 560, h: 720 },
   'campaign-2': { title: '03 — dear synergy', w: 560, h: 720 },
@@ -39,7 +41,7 @@ const SIZES: Record<string, { title: string; w: number; h: number }> = {
   'campaign-4': { title: '05 — bad pickup lines', w: 560, h: 720 },
   manuscript: { title: 'manuscript.docx', w: 760, h: 900 },
   editorial: { title: 'editorial', w: 720, h: 900 },
-  about: { title: 'the_human', w: 580, h: 590 },
+  about: { title: 'about_kaya', w: 580, h: 590 },
   letter: { title: 'correspondence', w: 600, h: 540 },
   forgiveness: { title: 'forgiveness.txt', w: 430, h: 230 },
   ...Object.fromEntries(
@@ -67,7 +69,9 @@ export default function Desktop({
   onDim: () => void;
 }) {
   const [wins, setWins] = useState<Win[]>([]);
+  const [businessTab, setBusinessTab] = useState<BusinessTab>('overview');
   const [activeId, setActiveId] = useState<string | null>(null);
+  const [welcomeVisible, setWelcomeVisible] = useState(true);
   const deskRef = useRef<HTMLDivElement>(null);
   const windowRefs = useRef(new Map<string, HTMLElement>());
   const zRef = useRef(1);
@@ -138,35 +142,46 @@ export default function Desktop({
       }
 
       const x =
-        id === 'forgiveness'
-          ? 24
-          : id === 'editorial'
-            ? Math.max(8, (deskW - w) / 2 + 120)
-            : id === 'copydesk' || id === 'marketing'
-              ? Math.max(8, (deskW - w) / 2)
-              : Math.max(
-                  8,
-                  Math.min(
-                    deskW - w - 8,
-                    Math.max(deskW * 0.46, 640) + offset,
-                  ),
-                );
+        id === 'home'
+          ? Math.max(8, (deskW - w) / 2 + 234)
+          : id === 'business-directory' || id === 'creative-directory'
+            ? Math.max(8, Math.min(deskW - w - 8, (deskW - w) / 2 + 234))
+            : id === 'forgiveness'
+              ? 24
+              : id === 'editorial'
+                ? Math.max(8, (deskW - w) / 2 + 120)
+                : id === 'copydesk' || id === 'marketing'
+                  ? Math.max(8, (deskW - w) / 2)
+                  : Math.max(
+                      8,
+                      Math.min(
+                        deskW - w - 8,
+                        Math.max(deskW * 0.46, 640) + offset,
+                      ),
+                    );
 
       const y =
-        id === 'forgiveness'
-          ? Math.max(8, deskH - h - 24)
-          : id === 'editorial' || id === 'copydesk' || id === 'marketing'
-            ? 8
-            : Math.max(8, Math.min(80 + offset, deskH - h - 16));
+        id === 'home' || id === 'business-directory' || id === 'creative-directory'
+          ? Math.max(8, (deskH - h) / 2)
+          : id === 'forgiveness'
+            ? Math.max(8, deskH - h - 24)
+            : id === 'editorial' || id === 'copydesk' || id === 'marketing'
+              ? 8
+              : Math.max(8, Math.min(80 + offset, deskH - h - 16));
 
       return [...ws, { id, title: meta.title, x, y, w, h, z }];
     });
   }, []);
 
-  // Keep both of these windows opening automatically.
+  const openBusinessTab = (tab: BusinessTab) => {
+    setBusinessTab(tab);
+    open('business-directory');
+  };
+
+  // Start with the Forgiveness document behind the About window.
   useEffect(() => {
     open('forgiveness');
-    open('editorial');
+    open('about');
   }, [open]);
 
   const close = useCallback((id: string) => {
@@ -273,8 +288,18 @@ export default function Desktop({
   };
 
   const renderPanel = (id: string) => {
-    if (id === 'copydesk') return <CopyDesk />;
-    if (id === 'marketing') return <MarketingBiz onOpenPost={(i) => open(`campaign-${i}`)} />;
+    if (id === 'home') return <HomePanel onOpen={open} />;
+    if (id === 'business-directory') {
+      return (
+        <BusinessWorkspace
+          activeTab={businessTab}
+          onTabChange={setBusinessTab}
+          onOpen={open}
+          onOpenPost={(i) => open(`campaign-${i}`)}
+        />
+      );
+    }
+    if (id === 'creative-directory') return <CreativeDirectory onOpen={open} onBack={() => close(id)} />;
 
     const campaignMatch = id.match(/^campaign-(\d+)$/);
     if (campaignMatch) return <CampaignPost index={Number(campaignMatch[1])} />;
@@ -333,7 +358,7 @@ export default function Desktop({
       </div>
 
       {/* Menu bar */}
-      <header className="relative z-[900] flex h-9 items-center gap-5 border-b border-ink bg-bone/85 px-4 backdrop-blur-sm">
+      <header className="relative z-[900] flex h-9 items-center gap-5 border-b border-[#4B303B]/40 bg-[#F8E4ED]/95 px-4 shadow-[0_1px_5px_rgba(65,35,48,0.10)] backdrop-blur-sm">
         <button
           onClick={() => setWins([])}
           className="display shrink-0 text-[17px] leading-none"
@@ -343,38 +368,35 @@ export default function Desktop({
           {site.mark}
         </button>
 
-        <nav aria-label="Main" className="flex items-center gap-4 md:gap-6">
-          {(
-            [
-              ['copydesk', 'BRAND WEB COPY'],
-              ['marketing', 'MARKETING & B2B'],
-              ['editorial', 'Editorial'],
-              ['manuscript', 'Manuscript'],
-              ['about', 'me.txt'],
-            ] as [string, string][]
-          ).map(([id, label]) => (
-            <button
-              key={id}
-              onClick={() => open(id)}
-              className={`meta whitespace-nowrap text-[9px] tracking-[0.13em] transition-opacity hover:opacity-55 ${
-                openIds.has(id)
-                  ? 'underline underline-offset-4'
-                  : 'opacity-75'
-              }`}
-            >
-              {label}
-            </button>
-          ))}
+        <nav aria-label="Main" className="flex items-center gap-5 md:gap-6">
+          <button
+            type="button"
+            onClick={() => openBusinessTab('overview')}
+            className="meta whitespace-nowrap text-[10px] font-semibold tracking-[0.13em] opacity-75 transition-opacity hover:opacity-100"
+          >
+            BUSINESS
+          </button>
+          <button
+            type="button"
+            onClick={() => open('creative-directory')}
+            className="meta whitespace-nowrap text-[10px] font-semibold tracking-[0.13em] opacity-75 transition-opacity hover:opacity-100"
+          >
+            EDITORIAL &amp; CREATIVE
+          </button>
         </nav>
 
-        <span className="flex-1" />
+          <button
+            onClick={() => {
+              open('about');
+            }}
+            className={`meta whitespace-nowrap text-[10px] font-semibold tracking-[0.13em] transition-opacity hover:opacity-100 ${
+              openIds.has('about') ? 'underline underline-offset-4' : 'opacity-75'
+            }`}
+          >
+            ABOUT
+          </button>
 
-        <button
-          onClick={() => open('letter')}
-          className="meta whitespace-nowrap text-[8px] font-bold tracking-[0.13em] transition-opacity hover:opacity-100"
-        >
-          WORK WITH ME ↗
-        </button>
+        <span className="flex-1" />
 
         {showIntro && (
           <button
@@ -393,6 +415,13 @@ export default function Desktop({
             minute: '2-digit',
           })}
         </span>
+
+        <button
+          onClick={() => open('letter')}
+          className="meta whitespace-nowrap text-[9px] font-bold tracking-[0.13em] transition-opacity hover:opacity-100"
+        >
+          CONTACT ↗
+        </button>
       </header>
 
       {/* The desk */}
@@ -408,7 +437,7 @@ export default function Desktop({
           >
             <Machine
               texture={texture}
-              onContinue={() => open('copydesk')}
+              onContinue={() => openBusinessTab('copydesk')}
               screenClassName="h-[290px] xl:h-[330px]"
             />
 
@@ -422,30 +451,81 @@ export default function Desktop({
 
             <div className="absolute left-[3.5%] top-[10%] z-0 w-[min(42vw,520px)]">
               <Masthead
-                onOpenIssue={(i) => open(`issue-${i}`)}
-                onOpenCopyDesk={() => open('copydesk')}
+                onOpenBusiness={() => openBusinessTab('overview')}
+                onOpenCreative={() => open('creative-directory')}
                 onOpenAbout={() => open('about')}
                 onOpenContact={() => open('letter')}
-                onOpenManuscript={() => open('manuscript')}
               />
             </div>
           </>
         )}
 
-        {/* Desktop icons */}
-        <div className="absolute right-5 top-5 flex flex-col gap-4">
-          {deskItems
-            .filter((item) => item.id !== 'trash')
-            .map((item) => (
-              <DeskIcon
-                key={item.id}
-                kind={item.id as 'reading' | 'marketing' | 'editorial' | 'manuscript' | 'about' | 'letter'}
-                label={item.label}
-                hint={item.hint}
-                open={openIds.has(item.id === 'reading' ? 'copydesk' : item.id)}
-                onOpen={() => open(item.id === 'reading' ? 'copydesk' : item.id)}
+        {/* Incoming Messages notification */}
+        {welcomeVisible && (
+          <aside
+            className="mac-message-notification"
+            role="status"
+            aria-label="A welcome message from Kaya"
+            onAnimationEnd={() => setWelcomeVisible(false)}
+          >
+            <div className="mac-message-avatar-wrap" aria-hidden="true">
+              <img
+                className="mac-message-avatar"
+                src="/about/portraiteditorial.png"
+                alt=""
+                draggable="false"
               />
-            ))}
+              <span className="mac-message-app-icon">
+                <svg viewBox="0 0 32 32" fill="none">
+                  <path
+                    d="M7 7.5h18a3.5 3.5 0 0 1 3.5 3.5v9a3.5 3.5 0 0 1-3.5 3.5H14l-6.5 4v-4.2A3.5 3.5 0 0 1 4 20V11a3.5 3.5 0 0 1 3-3.5Z"
+                    fill="white"
+                  />
+                </svg>
+              </span>
+            </div>
+
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center justify-between gap-3">
+                <p className="m-0 text-[12px] font-semibold text-[#292329]">
+                  kaya carmen
+                </p>
+                <span className="text-[10px] text-[#827780]">now</span>
+              </div>
+              <p className="mt-1 mb-0 text-[12px] leading-[1.45] text-[#393139]">
+                are you looking at my macbook?! haha, kidding. enjoy! &lt;3
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setWelcomeVisible(false)}
+              aria-label="Dismiss welcome message"
+              className="mac-message-close"
+            >
+              ×
+            </button>
+          </aside>
+        )}
+
+        {/* Desktop icons */}
+        <div className="desktop-folders absolute right-5 top-5 flex flex-col gap-4">
+          <DeskIcon kind="reading" label="BUSINESS"
+            hint="Business writing and strategy"
+            open={openIds.has('business-directory')}
+            onOpen={() => openBusinessTab('overview')} />
+          <DeskIcon kind="marketing" label="CREATIVE"
+            hint="Editorial, essays and fiction"
+            open={openIds.has('creative-directory')}
+            onOpen={() => open('creative-directory')} />
+          <DeskIcon kind="about" label="ABOUT"
+            hint="About Kaya"
+            open={openIds.has('about')}
+            onOpen={() => open('about')} />
+          <DeskIcon kind="letter" label="CONTACT ME"
+            hint="Get in touch"
+            open={openIds.has('letter')}
+            onOpen={() => open('letter')} />
         </div>
 
         {/* Windows */}
@@ -467,11 +547,10 @@ export default function Desktop({
             z={win.z}
             isDesktop
             chrome={
-              win.id === 'about'
+              win.id === 'about' || win.id === 'home'
                 ? 'about'
                 : win.id === 'forgiveness' ||
-                    win.id === 'copydesk' ||
-                    win.id === 'marketing' ||
+                    win.id === 'business-directory' ||
                     win.id.startsWith('campaign-') ||
                     win.id.startsWith('issue-')
                   ? 'modern'

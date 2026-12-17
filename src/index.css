@@ -1275,3 +1275,624 @@ button.traffic--close:hover {
 .font-chopin {
   font-family: 'Chopin Script', cursive;
 }
+
+/* Business and creative directory windows */
+.directory-panel {
+  min-height: 100%;
+  padding: 34px clamp(22px, 5vw, 58px) 30px;
+  background: #fbfaf7;
+  color: #171717;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.directory-panel__topline {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #d8d3d1;
+  font: 700 9px/1.4 Arial, sans-serif;
+  letter-spacing: .14em;
+}
+.directory-panel__heading { padding: 42px 0 34px; }
+.directory-panel__heading p {
+  margin: 0 0 14px;
+  font: 700 9px/1.4 Arial, sans-serif;
+  letter-spacing: .15em;
+}
+.directory-panel__heading h1 {
+  margin: 0;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: clamp(42px, 7vw, 76px);
+  line-height: .95;
+  letter-spacing: -.07em;
+  font-weight: 800;
+}
+.directory-panel__heading > span {
+  display: block;
+  margin-top: 14px;
+  font: italic 18px/1.4 Georgia, "Times New Roman", serif;
+}
+.directory-panel__list { border-top: 1px solid #d8d3d1; }
+.directory-panel__item {
+  display: grid;
+  grid-template-columns: 34px 32px minmax(0,1fr) 24px;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 86px;
+  padding: 14px 8px;
+  border: 0;
+  border-bottom: 1px solid #d8d3d1;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background .18s ease, padding .18s ease;
+}
+.directory-panel__item:hover {
+  padding-right: 14px;
+  padding-left: 14px;
+  background: #f5e9ee;
+}
+.directory-panel__number { font: 10px/1 Arial, sans-serif; opacity: .55; }
+.directory-panel__file { font-size: 21px; }
+.directory-panel__copy strong {
+  display: block;
+  font: 700 14px/1.25 Arial, sans-serif;
+  letter-spacing: .025em;
+}
+.directory-panel__copy small {
+  display: block;
+  margin-top: 5px;
+  color: #6d6267;
+  font: 12px/1.4 Arial, sans-serif;
+}
+.directory-panel__arrow { justify-self: end; font-size: 19px; }
+.directory-panel__foot {
+  margin: 28px 0 0;
+  color: #756970;
+  font: 8px/1.6 Arial, sans-serif;
+  letter-spacing: .13em;
+}
+@media(max-width:520px) {
+  .directory-panel { padding: 24px 18px; }
+  .directory-panel__heading { padding: 32px 0 26px; }
+  .directory-panel__item {
+    grid-template-columns: 22px 24px minmax(0,1fr) 18px;
+    gap: 9px;
+  }
+  .directory-panel__copy strong { font-size: 12px; }
+  .directory-panel__copy small { font-size: 11px; }
+}
+
+
+/* Macintosh-style homepage and directory refresh */
+.masthead__links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 27px;
+}
+
+.masthead__link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: opacity .18s ease;
+}
+
+.masthead__link:hover {
+  background: transparent;
+  opacity: .55;
+}
+
+.directory-panel {
+  background:
+    radial-gradient(ellipse at 90% 8%, rgba(248, 228, 237, .9), transparent 35%),
+    #fbfaf7;
+}
+.directory-panel__heading h1 span { color: #D98EAF; }
+.directory-panel__cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.directory-panel__card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 12px;
+  border: 1px solid #282126;
+  background: rgba(255, 255, 255, .56);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+}
+.directory-panel__card:hover {
+  transform: translateY(-4px);
+  background: #fff;
+  box-shadow: 5px 5px 0 #EBC8D8;
+}
+.directory-panel__card-top {
+  display: flex;
+  justify-content: space-between;
+  font: 700 8px/1.4 Arial, sans-serif;
+  letter-spacing: .13em;
+  opacity: .65;
+}
+.directory-panel__art {
+  display: grid;
+  min-height: 155px;
+  place-items: center;
+  margin: 12px 0;
+  overflow: hidden;
+  background: #F4E4EB;
+  color: #33232B;
+}
+.directory-panel__art > span {
+  white-space: pre-line;
+  font: 800 clamp(42px, 6vw, 72px)/.88 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  letter-spacing: -.09em;
+  text-align: center;
+}
+.directory-panel__art--creative { background: #E8E8F0; }
+.directory-panel__art--creative > span {
+  font: italic clamp(25px, 3.5vw, 40px)/.95 Georgia, "Times New Roman", serif;
+  letter-spacing: -.045em;
+}
+.directory-panel__card-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 4px 2px 5px;
+}
+.directory-panel__card-copy small {
+  font: 700 8px/1.3 Arial, sans-serif;
+  letter-spacing: .12em;
+  opacity: .55;
+}
+.directory-panel__card-copy strong {
+  font: 800 13px/1.2 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  letter-spacing: -.015em;
+}
+.directory-panel__card-copy > span {
+  font: 12px/1.4 Georgia, "Times New Roman", serif;
+  opacity: .75;
+}
+.directory-panel__foot { margin-top: 24px; }
+@media (max-width: 560px) {
+  .masthead__links { gap: 8px; }
+  .directory-panel__cards { grid-template-columns: 1fr; }
+  .directory-panel__art { min-height: 125px; }
+}
+
+
+/* Pearlescent masthead name */
+@keyframes masthead-pearl-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.masthead__name {
+  font-family: 'Aston Script', cursive;
+  font-size: clamp(58px, 1.2vw, 100px);
+  font-weight: normal;
+  line-height: 1.55;
+  padding: .08em 0 .12em;
+  overflow: visible;
+  letter-spacing: -0.035em;
+  color: #e5a2bf;
+  background-image: linear-gradient(
+    110deg,
+    #d98eaf 0%,
+    #e8b4ca 20%,
+    #f4d9e5 32%,
+    #e4a9c2 44%,
+    #f2d2df 54%,
+    #d98eaf 68%,
+    #e9b7cc 82%,
+    #d98eaf 100%
+  );
+  background-size: 240% 100%;
+  background-position: 0% 50%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter:
+    drop-shadow(0 -1px 1px rgba(255, 255, 255, .65))
+    drop-shadow(0 1px 0 rgba(174, 91, 128, .35))
+    drop-shadow(0 3px 5px rgba(190, 117, 151, .2));
+  animation: masthead-pearl-shimmer 8s ease-in-out infinite;
+  transition: filter 500ms ease;
+}
+
+.masthead__name:hover {
+  filter:
+    drop-shadow(0 -1px 2px rgba(255, 255, 255, .8))
+    drop-shadow(0 1px 0 rgba(174, 91, 128, .4))
+    drop-shadow(0 4px 7px rgba(190, 117, 151, .25));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .masthead__name {
+    animation: none;
+  }
+}
+
+
+/* Desktop folders — pearlescent folder artwork */
+.desktop-folders .desk-icon {
+  width: 100px;
+  padding: 7px 5px;
+  gap: 5px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  box-shadow: none;
+  filter: none;
+  transition: transform 220ms ease;
+}
+
+.desktop-folders .desk-icon:hover,
+.desktop-folders .desk-icon[data-open='true'] {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  transform: translateY(-2px);
+}
+
+.desktop-folders .desk-icon__art {
+  position: relative;
+  display: block;
+  width: 64px;
+  height: 54px;
+  isolation: isolate;
+}
+
+.desktop-folders .desk-icon__image {
+  display: block;
+  width: 64px;
+  height: 54px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 2px rgba(95, 60, 78, .12));
+}
+
+@keyframes folder-pearl-shimmer {
+  0% { background-position: 180% 50%; }
+  100% { background-position: -80% 50%; }
+}
+
+.desktop-folders .desk-icon__art::after {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    transparent 25%,
+    rgba(255, 255, 255, .08) 38%,
+    rgba(255, 255, 255, .82) 48%,
+    rgba(255, 232, 244, .48) 53%,
+    rgba(255, 255, 255, .08) 62%,
+    transparent 75%
+  );
+  background-size: 240% 100%;
+  background-position: 180% 50%;
+  opacity: .18;
+  -webkit-mask: url('/folder.png') center / contain no-repeat;
+  mask: url('/folder.png') center / contain no-repeat;
+  animation: folder-pearl-shimmer 8s ease-in-out infinite;
+  transition: opacity 250ms ease;
+}
+
+.desktop-folders .desk-icon:hover .desk-icon__art::after,
+.desktop-folders .desk-icon[data-open='true'] .desk-icon__art::after {
+  opacity: .55;
+  animation-duration: 3.5s;
+}
+
+.desktop-folders .desk-icon__label {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: .055em;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  text-shadow: 0 1px 5px rgba(255, 255, 255, .9);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desktop-folders .desk-icon__art::after {
+    animation: none;
+  }
+}
+
+
+/*/* Compact contact links beneath masthead navigation */
+.masthead__contact-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 13px;
+  padding-left: 1.75rem;
+  color: rgba(25, 22, 23, .62);
+  font: 700 9px/1.4 Arial, Helvetica, sans-serif;
+  letter-spacing: .13em;
+}
+
+.masthead__contact-links a {
+  text-decoration: none;
+  transition: color 180ms ease, opacity 180ms ease;
+}
+
+.masthead__contact-links a:hover {
+  color: #c47e9d;
+  opacity: .8;
+}
+
+.masthead__contact-links span {
+  opacity: .45;
+}
+
+
+/* MACOS MESSAGES NOTIFICATION */
+.mac-message-notification {
+  position: absolute;
+  z-index: 850;
+  top: 20px;
+  right: 140px;
+  width: min(340px, calc(100vw - 160px));
+  padding: 13px 13px 8px;
+  border: 1px solid rgba(255, 255, 255, .8);
+  border-radius: 13px;
+  background: rgba(255, 250, 252, .94);
+  box-shadow:
+    0 10px 34px rgba(42, 27, 36, .19),
+    0 2px 7px rgba(42, 27, 36, .08);
+  backdrop-filter: blur(22px) saturate(1.35);
+  -webkit-backdrop-filter: blur(22px) saturate(1.35);
+  font-family: Arial, Helvetica, sans-serif;
+  animation: mac-message-arrive 650ms cubic-bezier(.2, .8, .2, 1) 850ms both;
+}
+
+.mac-message-icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  border-radius: 9px;
+  background: linear-gradient(145deg, #69d77d, #27b94f);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.45);
+}
+
+.mac-message-icon svg {
+  width: 25px;
+  height: 25px;
+}
+
+.mac-message-close {
+  display: grid;
+  width: 19px;
+  height: 19px;
+  flex: 0 0 19px;
+  place-items: center;
+  margin: -4px -4px 0 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(80, 65, 75, .08);
+  color: #746872;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+
+.mac-message-close:hover {
+  background: rgba(80, 65, 75, .17);
+}
+
+.mac-message-footer {
+  margin: 9px -2px 0;
+  padding-top: 6px;
+  border-top: 1px solid rgba(90, 70, 80, .09);
+  color: #a0959c;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .13em;
+  text-align: right;
+}
+
+@keyframes mac-message-arrive {
+  from {
+    opacity: 0;
+    transform: translate3d(18px, -8px, 0) scale(.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@media (max-width: 640px) {
+  .mac-message-notification {
+    right: 112px;
+    width: min(300px, calc(100vw - 128px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mac-message-notification {
+    animation: none;
+  }
+}
+
+/* Compact, temporary Mac Messages notification */
+.mac-message-notification {
+  top: 18px;
+  right: 140px;
+  width: min(285px, calc(100vw - 160px));
+  padding: 10px 11px;
+  border-radius: 12px;
+  animation: mac-message-lifecycle 5.6s ease-in-out both;
+  pointer-events: auto;
+}
+
+.mac-message-icon {
+  width: 28px;
+  height: 28px;
+  flex-basis: 28px;
+  border-radius: 8px;
+}
+
+.mac-message-icon svg {
+  width: 21px;
+  height: 21px;
+}
+
+.mac-message-close {
+  width: 16px;
+  height: 16px;
+  flex-basis: 16px;
+  font-size: 13px;
+}
+
+@keyframes mac-message-lifecycle {
+  0% {
+    opacity: 0;
+    transform: translate3d(18px, -8px, 0) scale(.97);
+  }
+  9% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  82% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(12px, -5px, 0) scale(.98);
+  }
+}
+
+@media (max-width: 640px) {
+  .mac-message-notification {
+    right: 112px;
+    width: min(260px, calc(100vw - 128px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mac-message-notification {
+    animation-duration: 5.6s;
+  }
+}
+
+/* FINAL MACOS MESSAGE BANNER */
+.mac-message-notification {
+  position: absolute;
+  z-index: 9999;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  width: min(340px, calc(100vw - 28px));
+  padding: 13px 12px;
+  border: 1px solid rgba(255, 255, 255, .88);
+  border-radius: 15px;
+  background: rgba(255, 250, 252, .96);
+  box-shadow:
+    0 8px 28px rgba(42, 27, 36, .20),
+    0 2px 6px rgba(42, 27, 36, .08);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  font-family: Arial, Helvetica, sans-serif;
+  animation: mac-message-notification-life 5.8s ease-in-out both;
+}
+
+.mac-message-avatar-wrap {
+  position: relative;
+  width: 43px;
+  height: 43px;
+  flex: 0 0 43px;
+}
+
+.mac-message-avatar {
+  display: block;
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.mac-message-app-icon {
+  position: absolute;
+  right: -4px;
+  bottom: -3px;
+  display: grid;
+  width: 21px;
+  height: 21px;
+  place-items: center;
+  border: 2px solid rgba(255, 250, 252, .98);
+  border-radius: 7px;
+  background: linear-gradient(145deg, #69d77d, #27b94f);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .16);
+}
+
+.mac-message-app-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.mac-message-close {
+  margin: -4px -3px 0 0;
+}
+
+@keyframes mac-message-notification-life {
+  0% {
+    opacity: 0;
+    transform: translate3d(22px, -7px, 0);
+  }
+  10% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  82% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(18px, -5px, 0);
+  }
+}
+
+@media (max-width: 640px) {
+  .mac-message-notification {
+    top: 12px;
+    right: 10px;
+    width: min(310px, calc(100vw - 20px));
+  }
+}
+
+
+

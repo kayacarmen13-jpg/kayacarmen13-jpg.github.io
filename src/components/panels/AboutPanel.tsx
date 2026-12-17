@@ -1,236 +1,486 @@
-
-import { useState } from 'react';
 import { site } from '../../content';
 
-
-const collection = [
-  {
-    id: 'twin-peaks',
-    number: '01',
-    title: 'Twin Peaks',
-    creator: 'David Lynch & Mark Frost',
-    category: 'FILM / TELEVISION',
-    format: 'VHS',
-    image: '/about/twin%20peaks.png',
-    note: 'My favorite piece of art in existence. I love everything about it.',
-    object: 'VHS CASSETTE',
-  },
-  {
-    id: 'brothers',
-    number: '02',
-    title: 'The Brothers Karamazov',
-    creator: 'Fyodor Dostoevsky',
-    category: 'LITERATURE',
-    format: 'BOOK',
-    image: '/about/brothersk.png',
-    note: `My favorite book of all time. Of course, I love Ivan and Alyosha, but as a passionate person who wants to chew life and spit it out only once I’ve fully tasted it, Dmitri is my favorite character in all of literature. I love Grusha with all my heart, too, and her desire for them to become good people—simple people. Every time I reflect on The Brothers Karamazov, something different stands out to me in that moment. It’s a perfect work to me. It has meant so much to me. I can (and will) reread it forever.`,
-    object: 'BOOK JACKET',
-  },
-  {
-    id: 'toxicity',
-    number: '03',
-    title: 'Toxicity',
-    creator: 'System of a Down',
-    category: 'MUSIC',
-    format: 'VINYL',
-    image: '/about/toxicity.png',
-    note: 'I never get tired of Serj Tankian. I’ll never forget listening to this album (near-constantly) on a trip to Prague and Bratislava.',
-    object: 'RECORD SLEEVE',
-  },
-];
-
 export default function AboutPanel() {
-  const [selected, setSelected] = useState<string | null>(null);
-
-  const activeItem = collection.find((item) => item.id === selected);
-
   return (
-    <div className="min-h-full bg-white text-black [font-family:'Helvetica_Neue',Helvetica,Arial,sans-serif]">
+    <main className="about-panel">
+      <style>{`
+        @font-face {
+          font-family: "Portfolio Caslon";
+          src: url("/fonts/Adobe Caslon Regular.otf") format("opentype");
+          font-style: normal;
+          font-weight: 400;
+          font-display: swap;
+        }
 
-      {/* Masthead */}
-      <header className="flex items-center justify-between border-b border-black/20 px-6 py-4 sm:px-9">
-        <p className="text-[9px] font-bold uppercase tracking-[0.16em]">
-          ABOUT / PERSONAL FILE
-        </p>
-        <p className="text-[9px] uppercase tracking-[0.12em]">
-          MONTRÉAL · 2026
-        </p>
-      </header>
+        @font-face {
+          font-family: "Portfolio Caslon";
+          src: url("/fonts/Adobe Caslon Italic.otf") format("opentype");
+          font-style: italic;
+          font-weight: 400;
+          font-display: swap;
+        }
 
-      {/* Portrait and philosophy */}
-      <section className="grid gap-7 px-6 py-8 sm:grid-cols-[1.05fr_0.95fr] sm:gap-10 sm:px-9 sm:py-10">
-        <figure className="m-0">
-          <img
-            src="/about/portraiteditorial.png"
-            alt="Portrait"
-            className="aspect-[4/5] w-full object-cover object-center"
-          />
-          <figcaption className="mt-2 flex justify-between text-[8px] uppercase tracking-[0.12em] text-black/50">
-            <span>KAYACARMEN.PNG</span>
-            <span>MONTRÉAL</span>
-          </figcaption>
-        </figure>
+        @font-face {
+          font-family: "Portfolio Arial Narrow";
+          src: url("/fonts/Arial%20Narrow.ttf") format("truetype");
+          font-style: normal;
+          font-weight: 400;
+          font-display: swap;
+        }
 
-        <div className="flex items-start">
-          <p className="max-w-xl text-[clamp(25px,3.5vw,42px)] leading-[1.13] tracking-[-0.04em]">
-            I don't believe in separating style from substance. Nothing meaningful is without beauty.
+        @font-face {
+          font-family: "Portfolio Arial Narrow";
+          src: url("/fonts/Arial%20Narrow%20Bold.ttf") format("truetype");
+          font-style: normal;
+          font-weight: 700;
+          font-display: swap;
+        }
+
+        .about-panel {
+          min-height: 100%;
+          background: #fff;
+          color: #171717;
+          font-family: "Portfolio Arial Narrow", "Arial Narrow", Arial, sans-serif;
+        }
+
+        .about-panel * {
+          box-sizing: border-box;
+        }
+
+        .about-panel .about-masthead {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 16px;
+          padding: 16px 36px;
+          border-bottom: 1px solid rgb(0 0 0 / 20%);
+          font-size: 10px;
+          letter-spacing: .13em;
+          text-transform: uppercase;
+        }
+
+        .about-panel .about-hero {
+          padding: 34px 36px 24px;
+        }
+
+        .about-panel .about-philosophy {
+          max-width: 1000px;
+          margin: 0;
+          font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+          font-size: clamp(24px, 3vw, 38px);
+          font-weight: 700;
+          line-height: 1.12;
+          letter-spacing: -.075em;
+          text-wrap: balance;
+        }
+
+        .about-panel .about-headline-italic {
+          font-family: "Portfolio Caslon", Georgia, serif;
+          font-style: italic;
+          font-weight: 400;
+          letter-spacing: -.045em;
+        }
+
+        .about-panel .about-author {
+          padding: 24px 36px 34px;
+        }
+
+        .about-panel .about-author-inner {
+          max-width: 1000px;
+        }
+
+        .about-panel .about-author-bio {
+          max-width: 940px;
+          margin: 0;
+          font-size: clamp(19px, 2.1vw, 23px);
+          line-height: 1.55;
+        }
+
+        .about-panel .about-author-bio em {
+          font-family: "Portfolio Caslon", Georgia, serif;
+          font-style: italic;
+        }
+
+        .about-panel .about-highlight {
+          display: inline;
+          padding: .025em .22em .075em;
+          border-radius: .42em;
+          -webkit-box-decoration-break: clone;
+          box-decoration-break: clone;
+        }
+
+        .about-panel .about-highlight-pink {
+          background: #f6dce9;
+        }
+
+        .about-panel .about-highlight-lavender {
+          background: #e9e3f5;
+        }
+
+        .about-panel .about-highlight-butter {
+          background: #f7edc9;
+        }
+
+        .about-panel .about-highlight-blue {
+          background: #dceaf3;
+        }
+
+        .about-panel .about-collage {
+          padding: 0 36px 42px;
+        }
+
+        .about-panel .about-collage-grid {
+          display: grid;
+          grid-template-columns: 1.15fr .85fr .85fr;
+          grid-template-rows: 220px 220px;
+          gap: 12px;
+        }
+
+        .about-panel .about-collage-item {
+          min-width: 0;
+          min-height: 0;
+          margin: 0;
+          overflow: hidden;
+        }
+
+        .about-panel .about-collage-item img {
+          display: block;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+
+        .about-panel .about-collage-portrait {
+          grid-row: 1 / 3;
+        }
+
+        .about-panel .about-collage-cosmos {
+          grid-column: 2 / 4;
+        }
+
+        .about-panel .about-collage-cosmos img {
+          object-fit: contain;
+          object-position: center;
+          background: #f7f3f5;
+        }
+
+        .about-panel .about-collage-screenshot {
+          grid-column: 2 / 4;
+        }
+
+        .about-panel .about-collage-cute {
+          grid-column: 2 / 4;
+          display: none;
+        }
+
+        .about-panel .about-beyond {
+          padding: 34px 36px 42px;
+          border-top: 1px solid rgb(0 0 0 / 20%);
+        }
+
+        .about-panel .about-section-heading {
+          margin: 0 0 24px;
+          font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+          font-size: clamp(34px, 5vw, 58px);
+          font-weight: 800;
+          line-height: .95;
+          letter-spacing: -.075em;
+        }
+
+        .about-panel .about-bio {
+          max-width: 940px;
+          margin: 0 0 34px;
+          font-size: clamp(19px, 2.1vw, 23px);
+          line-height: 1.55;
+        }
+
+        .about-panel .about-bio-emphasis {
+          font-family: "Portfolio Caslon", Georgia, serif;
+          font-style: italic;
+        }
+
+        .about-panel .about-highlight {
+          display: inline;
+          padding: .025em .22em .075em;
+          border-radius: .42em;
+          -webkit-box-decoration-break: clone;
+          box-decoration-break: clone;
+        }
+
+        .about-panel .about-highlight-pink {
+          background: #f6dce9;
+        }
+
+        .about-panel .about-highlight-lavender {
+          background: #e9e3f5;
+        }
+
+        .about-panel .about-highlight-butter {
+          background: #f7edc9;
+        }
+
+        .about-panel .about-highlight-blue {
+          background: #dceaf3;
+        }
+
+        .about-panel .about-photo-grid {
+          display: grid;
+          grid-template-columns: 1.35fr .85fr;
+          gap: 14px;
+          align-items: stretch;
+        }
+
+        .about-panel .about-photo-main {
+          min-width: 0;
+        }
+
+        .about-panel .about-photo-main img {
+          display: block;
+          width: 100%;
+          height: 100%;
+          min-height: 390px;
+          max-height: 570px;
+          object-fit: cover;
+          object-position: center;
+        }
+
+        .about-panel .about-photo-side {
+          display: grid;
+          grid-template-rows: 1fr 1fr;
+          gap: 14px;
+          min-width: 0;
+        }
+
+        .about-panel .about-photo-side img {
+          display: block;
+          width: 100%;
+          height: 100%;
+          min-height: 185px;
+          max-height: 278px;
+          object-fit: cover;
+          object-position: center;
+        }
+
+        .about-panel .about-photo-caption {
+          margin-top: 7px;
+          font-size: 10px;
+          letter-spacing: .12em;
+          text-transform: uppercase;
+          color: rgb(0 0 0 / 55%);
+        }
+
+        .about-panel .about-signoff {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: space-between;
+          gap: 10px 24px;
+          margin-top: 36px;
+          padding-top: 17px;
+          border-top: 1px solid rgb(0 0 0 / 70%);
+          font-size: 12px;
+          letter-spacing: .06em;
+          text-transform: uppercase;
+        }
+
+        .about-panel .about-signoff-name {
+          font-weight: 700;
+        }
+
+        .about-panel .about-signoff a {
+          color: inherit;
+          text-decoration: none;
+        }
+
+        .about-panel .about-signoff a:hover {
+          opacity: .55;
+        }
+
+        .about-panel .about-footer {
+          display: flex;
+          justify-content: space-between;
+          gap: 12px;
+          padding: 17px 36px;
+          border-top: 1px solid rgb(0 0 0 / 20%);
+          color: rgb(0 0 0 / 50%);
+          font-size: 10px;
+          letter-spacing: .12em;
+          text-transform: uppercase;
+        }
+
+        @media (max-width: 640px) {
+          .about-panel .about-masthead {
+            padding: 14px 20px;
+          }
+
+          .about-panel .about-hero {
+            padding: 25px 20px 22px;
+          }
+
+          .about-panel .about-philosophy {
+            font-size: clamp(35px, 9vw, 48px);
+          }
+
+          .about-panel .about-author {
+            padding: 18px 20px 27px;
+          }
+
+          .about-panel .about-author-bio {
+            font-size: 19px;
+          }
+
+          .about-panel .about-collage {
+            padding: 0 20px 30px;
+          }
+
+          .about-panel .about-collage-grid {
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 260px 170px;
+            gap: 9px;
+          }
+
+          .about-panel .about-collage-portrait {
+            grid-column: 1 / 3;
+            grid-row: auto;
+          }
+
+          .about-panel .about-collage-screenshot {
+            grid-column: auto;
+          }
+
+          .about-panel .about-beyond {
+            padding: 27px 20px 32px;
+          }
+
+          .about-panel .about-bio {
+            font-size: 19px;
+          }
+
+          .about-panel .about-photo-grid {
+            grid-template-columns: 1fr;
+          }
+
+          .about-panel .about-photo-main img {
+            min-height: 0;
+            aspect-ratio: 4 / 3;
+          }
+
+          .about-panel .about-photo-side {
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr;
+          }
+
+          .about-panel .about-photo-side img {
+            min-height: 130px;
+            aspect-ratio: 1 / 1;
+          }
+
+          .about-panel .about-signoff {
+            margin-top: 27px;
+          }
+
+          .about-panel .about-footer {
+            padding: 15px 20px;
+          }
+        }
+      `}</style>
+
+      <section className="about-hero">
+        <h1 className="about-philosophy">
+          I don't believe in separating style from substance. Nothing
+          meaningful is without <span className="about-headline-italic">beauty.</span>
+        </h1>
+      </section>
+
+      <section className="about-author">
+        <div className="about-author-inner">
+          <p className="about-author-bio">
+            Kaya Carmen is a Montréal-based writer who studied <span className="about-highlight about-highlight-lavender">Creative Writing at Concordia University</span>. She is currently working on her debut novel, <em className="about-highlight about-highlight-pink">Alpine, Texas</em>, a <span className="about-highlight about-highlight-butter">Southern Gothic literary thriller</span> exploring the uneasy consequences of our desire to aestheticize experience. Inspired by writers and filmmakers including <span className="about-highlight about-highlight-blue">Vladimir Nabokov, Fyodor Dostoevsky, David Lynch, Georges Bataille, and Gillian Flynn</span>, her work is interested in contradiction, identity, and existential philosophy.
+            <br /><br />
+            She writes <em className="about-highlight about-highlight-lavender">Rotten Angel</em>, a Substack publishing essays on film, literature, beauty, and the grotesque. Alongside her independent writing, she works as a <span className="about-highlight about-highlight-pink">writer and editor at a B2B marketing agency</span>, bringing together editorial instinct, research, and strategic communication.
           </p>
         </div>
       </section>
 
-      
-      {/* Full-width introduction */}
-      <section className="px-6 pb-9 sm:px-9 sm:pb-12">
-        <div className="max-w-[850px] space-y-5 border-t border-black/20 pt-7 text-[15px] leading-[1.8] sm:text-[16px]">
-          <p>
-            I’m {site.name}, a writer drawn to the beautiful and the grotesque.
-            I’m interested in work with a distinct aesthetic, a singular voice,
-            and a live pulse. <em>Let me feel your wrist.</em>
-          </p>
+      <section className="about-collage" aria-label="Photographic collage">
+        <div className="about-collage-grid">
+          <figure className="about-collage-item about-collage-portrait">
+            <img
+              src="/about/portraiteditorial.png"
+              alt="Editorial portrait of Kaya Carmen"
+            />
+          </figure>
 
-          <p>
-            I write blogs, essays, culture pieces, editorial, and web copy.
-            I have agency experience writing long-form B2B blogs and marketing
-            content.
-          </p>
+          <figure className="about-collage-item about-collage-cosmos">
+            <img
+              src="/about/portrait%20cute.jpg"
+              alt="A photograph from Kaya's personal archive"
+              loading="lazy"
+            />
+          </figure>
 
-          <p>
-            I’m fascinated by the dual nature of things. Life is more
-            interesting in contradiction: tenderness meets machinery.
-            Divinity turns digital. Candy rots your teeth.
-          </p>
+          <figure className="about-collage-item about-collage-screenshot">
+            <img
+              src="/about/Screenshot%202026-12-06%20at%204.50.58%E2%80%AFPM.jpeg"
+              alt="A personal photograph from December 2026"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <section className="about-beyond">
+        <h2 className="about-section-heading">BEYOND THE KEYBOARD</h2>
+
+        <p className="about-bio">
+          Beyond the keyboard, I love reading <span className="about-highlight about-highlight-lavender">Russian literature</span>,
+          travelling (<span className="about-highlight about-highlight-pink">Prague</span> is my current favourite place),
+          watching <span className="about-highlight about-highlight-blue">experimental cinema</span> or re-watching <span className="about-highlight about-highlight-butter about-bio-emphasis">Twin Peaks</span>,
+          working on my novel, and spending time with loved ones and our adorable kitty, <span className="about-highlight about-highlight-pink">Pepper!</span>
+        </p>
+
+        <div className="about-photo-grid">
+          <figure className="about-photo-main m-0">
+            <img
+              src="/about/prague.jpeg"
+              alt="Photograph from Kaya's travels in Prague"
+              loading="lazy"
+            />
+            <figcaption className="about-photo-caption">PRAGUE</figcaption>
+          </figure>
+
+          <div className="about-photo-side">
+            <figure className="m-0">
+              <img
+                src="/IMG_3321.jpeg"
+                alt="Kaya holding a buffalo"
+                loading="lazy"
+              />
+            </figure>
+
+            <figure className="m-0">
+              <img
+                src="/about/praguechurch.jpeg"
+                alt="Church architecture in Prague"
+                loading="lazy"
+              />
+              <figcaption className="about-photo-caption">PRAGUE</figcaption>
+            </figure>
+          </div>
         </div>
 
-        <div className="mt-9 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-black/20 pt-5 text-[11px] uppercase tracking-[0.08em]">
-          <span className="font-bold">Kaya Carmen</span>
-          <span>Open For Commissions</span>
-          <a
-            href="mailto:kayacarmen13@gmail.com"
-            className="transition-opacity hover:opacity-50"
-          >
+        <div className="about-signoff">
+          <span className="about-signoff-name">Kaya Carmen. Montréal.</span>
+          <span>Open for commissions, collaborations, and projects.</span>
+          <a href="mailto:kayacarmen13@gmail.com">
             Contact kayacarmen13@gmail.com
           </a>
         </div>
       </section>
 
-
-      
-
-      {/* Private collection */}
-      <section className="border-t border-black/20 px-6 py-8 sm:px-9 sm:py-10">
-        <div className="mb-8 flex items-end justify-between gap-4">
-          <div>
-            <p className="text-[9px] font-bold uppercase tracking-[0.15em]">
-              02 / THE PRIVATE COLLECTION
-            </p>
-            <p className="mt-2 text-[11px] text-black/50">
-              Things that have stayed with me.
-            </p>
-          </div>
-          <span className="text-right text-[8px] uppercase tracking-[0.12em] text-black/40">
-            SELECTED OBJECTS
-            <br />
-            NO. 001–003
-          </span>
-        </div>
-
-        {/* The shelf */}
-        <div className="grid grid-cols-3 items-end gap-3 sm:gap-7">
-          {collection.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() =>
-                setSelected(selected === item.id ? null : item.id)
-              }
-              aria-expanded={selected === item.id}
-              className="group min-w-0 cursor-pointer text-left focus-visible:outline focus-visible:outline-1 focus-visible:outline-black focus-visible:outline-offset-4"
-            >
-              <div className="relative mb-3 flex items-end justify-center">
-  <img
-    src={item.image}
-    alt={`${item.title} ${item.format}`}
-    className={`w-full object-contain object-bottom transition duration-300 group-hover:-translate-y-1 ${
-      item.id === 'brothers'
-        ? 'aspect-[3/4] scale-100'
-        : 'aspect-[3/4] scale-[1.30]'
-    }`}
-  />
-</div>
-
-              <div className="border-t border-black/70 pt-2">
-                <div className="flex items-center justify-between gap-1">
-                  <span className="text-[8px] text-black/40">
-                    {item.number}
-                  </span>
-                  <span className="text-[7px] uppercase tracking-[0.1em] text-black/40">
-                    {item.format}
-                  </span>
-                </div>
-
-                <p className="mt-2 text-[10px] font-bold leading-tight sm:text-[12px]">
-                  {item.title}
-                </p>
-                <p className="mt-1 text-[8px] leading-snug text-black/50">
-                  {item.category}
-                </p>
-              </div>
-            </button>
-          ))}
-        </div>
-
-        {/* Physical shelf edge */}
-        <div className="mt-4 h-[5px] border-t border-black/80 bg-[#e9e7e3]" />
-
-        <p className="mt-3 text-[8px] uppercase tracking-[0.12em] text-black/40">
-          SELECT AN OBJECT TO OPEN ITS FILE
-        </p>
-
-        {/* Selected object detail */}
-        {activeItem && (
-          <div className="mt-7 border border-black/20 bg-[#faf9f7] p-5 sm:p-7">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="text-[8px] font-bold uppercase tracking-[0.15em] text-black/45">
-                  OBJECT {activeItem.number} / {activeItem.object}
-                </p>
-                <h3 className="mt-3 text-[clamp(22px,3vw,32px)] font-bold leading-tight tracking-[-0.04em]">
-                  {activeItem.title}
-                </h3>
-                <p className="mt-1 text-[11px] text-black/55">
-                  {activeItem.creator}
-                </p>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setSelected(null)}
-                aria-label="Close object details"
-                className="text-[9px] uppercase tracking-[0.12em] underline underline-offset-4"
-              >
-                CLOSE ×
-              </button>
-            </div>
-
-            <div className="mt-5 border-t border-black/15 pt-4">
-              <p className="text-[8px] font-bold uppercase tracking-[0.13em] text-black/45">
-                MARGINALIA
-              </p>
-              <p className="mt-2 max-w-lg text-[13px] leading-[1.7]">
-                {activeItem.note}
-              </p>
-            </div>
-          </div>
-        )}
-      </section>
-
-      {/* Footer */}
-      <footer className="border-t border-black/20 px-6 py-5 sm:px-9">
-        <div className="flex flex-wrap items-center justify-between gap-3 text-[8px] uppercase tracking-[0.13em] text-black/45">
-          <span>END OF PERSONAL FILE</span>
-          <span>{site.name} © 2026</span>
-        </div>
+      <footer className="about-footer">
+        <span>END OF PERSONAL FILE</span>
+        <span>{site.name} © 2026</span>
       </footer>
-    </div>
+    </main>
   );
 }

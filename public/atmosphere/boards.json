@@ -1,0 +1,16 @@
+{
+  "boards": [
+    {
+      "id": "alpine-texas",
+      "title": "ALPINE, TEXAS",
+      "description": "A grotesque, sugary manifestation of small-town Texas.",
+      "images": []
+    },
+    {
+      "id": "this-portfolio",
+      "title": "THIS PORTFOLIO",
+      "description": "A digital reliquary for a writer with a weakness for pretty machinery.",
+      "images": []
+    }
+  ]
+}

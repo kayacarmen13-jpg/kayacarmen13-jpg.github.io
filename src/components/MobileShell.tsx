@@ -13,13 +13,17 @@ import LetterPanel from './panels/LetterPanel';
 import TrashPanel from './panels/TrashPanel';
 import ManuscriptPanel from './panels/ManuscriptPanel';
 import MarketingBiz from './panels/MarketingBiz';
+import BusinessDirectory from './panels/BusinessDirectory';
+import CreativeDirectory from './panels/CreativeDirectory';
 
 const TITLES: Record<string, string> = {
+  'business-directory': 'BUSINESS',
+  'creative-directory': 'EDITORIAL & CREATIVE',
   copydesk: 'BRAND_WEB_COPY.html',
   marketing: 'MARKETING_BIZ.html',
   editorial: 'editorial',
   manuscript: 'manuscript.docx',
-  about: 'the_human',
+  about: 'about_kaya',
   letter: 'correspondence',
   trash: 'lost_drafts',
   ...Object.fromEntries(
@@ -42,6 +46,8 @@ export default function MobileShell({
   const [openId, setOpenId] = useState<string | null>(null);
 
   const panel = () => {
+    if (openId === 'business-directory') return <BusinessDirectory onOpen={setOpenId} />;
+    if (openId === 'creative-directory') return <CreativeDirectory onOpen={setOpenId} />;
     if (openId === 'copydesk') return <CopyDesk />;
     if (openId === 'marketing') return <MarketingBiz />;
     if (openId === 'manuscript') return <ManuscriptPanel />;
@@ -75,7 +81,7 @@ export default function MobileShell({
       </div>
 
       {/* Menu bar */}
-      <header className="sticky top-0 z-40 flex h-9 items-center gap-3 border-b border-ink bg-bone/90 px-3 backdrop-blur-sm">
+      <header className="sticky top-0 z-40 flex h-9 items-center gap-3 border-b border-[#4B303B]/40 bg-[#F8E4ED]/95 px-3 shadow-[0_1px_5px_rgba(65,35,48,0.10)] backdrop-blur-sm">
         <button
           onClick={() => setOpenId(null)}
           className="display shrink-0 text-[17px] leading-none"
@@ -84,14 +90,12 @@ export default function MobileShell({
           {site.mark}
         </button>
 
-        <nav aria-label="Main" className="flex min-w-0 items-center gap-3">
+        <nav aria-label="Main" className="flex min-w-0 items-center gap-3 overflow-x-auto">
           {(
             [
-              ['copydesk', 'Web Copy'],
-              ['marketing', 'Marketing'],
-              ['editorial', 'Editorial'],
-              ['manuscript', 'Manuscript'],
-              ['about', 'About'],
+              ['business-directory', 'BUSINESS'],
+              ['creative-directory', 'EDITORIAL'],
+              ['about', 'ABOUT'],
             ] as [string, string][]
           ).map(([id, label]) => (
             <button
@@ -108,7 +112,7 @@ export default function MobileShell({
 
         <span className="flex-1" />
 
-        {showIntro ? (
+        {showIntro && (
           <button
             onClick={onTexture}
             aria-pressed={texture}
@@ -116,14 +120,14 @@ export default function MobileShell({
           >
             [{texture ? '×' : ' '}] crt
           </button>
-        ) : (
-          <button
-            onClick={() => setOpenId('letter')}
-            className="meta shrink-0 whitespace-nowrap text-[8px] font-bold tracking-[0.08em]"
-          >
-            WORK WITH ME ↗
-          </button>
         )}
+
+        <button
+          onClick={() => setOpenId('letter')}
+          className="meta shrink-0 whitespace-nowrap text-[8px] font-bold tracking-[0.08em]"
+        >
+          CONTACT ↗
+        </button>
       </header>
 
       <main className="relative z-10 px-4 pb-16 pt-5">
@@ -138,7 +142,7 @@ export default function MobileShell({
 
             <Window
               title={TITLES[openId] ?? 'window'}
-              chrome={openId === 'copydesk' || openId === 'marketing' || openId === 'editorial' ? 'modern' : 'classic'}
+              chrome={['business-directory', 'creative-directory', 'copydesk', 'marketing', 'editorial'].includes(openId) ? 'modern' : 'classic'}
               onClose={() => setOpenId(null)}
             >
               {panel()}
@@ -155,11 +159,10 @@ export default function MobileShell({
                 />
               ) : (
                 <Masthead
-                  onOpenIssue={(i) => setOpenId(`issue-${i}`)}
-                  onOpenCopyDesk={() => setOpenId('copydesk')}
+                  onOpenBusiness={() => setOpenId('business-directory')}
+                  onOpenCreative={() => setOpenId('creative-directory')}
                   onOpenAbout={() => setOpenId('about')}
                   onOpenContact={() => setOpenId('letter')}
-                  onOpenManuscript={() => setOpenId('manuscript')}
                 />
               )}
             </div>

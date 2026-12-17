@@ -74,6 +74,67 @@ const beforeCopy = [
   'We’re here for the misfits, the rebels, the rule-breakers the ones who get a thrill from coloring outside the boundaries. We celebrate that spark, that curiosity, and we bottle it literally. We believe in asking questions. We believe in doing things differently. We believe in you.',
 ];
 
+function CopyDeskStyles() {
+  return (
+    <style>{`
+      @font-face {
+        font-family: "Portfolio Caslon";
+        src: url("/fonts/Adobe Caslon Regular.otf") format("opentype");
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Portfolio Caslon";
+        src: url("/fonts/Adobe Caslon Italic.otf") format("opentype");
+        font-style: italic;
+        font-weight: 400;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Portfolio Arial Narrow";
+        src: url("/fonts/Arial%20Narrow.ttf") format("truetype");
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Portfolio Arial Narrow";
+        src: url("/fonts/Arial%20Narrow%20Bold.ttf") format("truetype");
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+      }
+      .copydesk {
+        font-family: "Portfolio Arial Narrow", "Arial Narrow", Arial, sans-serif;
+      }
+      .copydesk .copydesk-highlight {
+        display: inline;
+        padding: .025em .22em .075em;
+        border-radius: .42em;
+        -webkit-box-decoration-break: clone;
+        box-decoration-break: clone;
+        color: #171717;
+      }
+      .copydesk .copydesk-pink { background: #f6dce9; }
+      .copydesk .copydesk-lavender { background: #e9e3f5; }
+      .copydesk .copydesk-butter { background: #f7edc9; }
+      .copydesk .copydesk-blue { background: #dceaf3; }
+      .copydesk .copydesk-caslon {
+        font-family: "Portfolio Caslon", Georgia, serif;
+        font-style: italic;
+        font-weight: 400;
+        letter-spacing: -.035em;
+      }
+      .copydesk .copydesk-intro {
+        font-size: 19px;
+        line-height: 1.65;
+        letter-spacing: .005em;
+      }
+    `}</style>
+  );
+}
+
 function Label({ children }: { children: ReactNode }) {
   const text = String(children);
   const sentenceCase = text.charAt(0) + text.slice(1).toLowerCase();
@@ -252,7 +313,7 @@ function RewrittenCopy() {
       <p>
         Many people go through life adopting rules they never questioned.
         They squeeze themselves into{' '}
-        <mark className="bg-[#f8e4ed] px-0.5 text-black">
+        <mark className="copydesk-highlight copydesk-pink">
           suffocating boxes
         </mark>{' '}
         they had no say in choosing. We’re taught to not push
@@ -262,7 +323,7 @@ function RewrittenCopy() {
       <p>
         At BORNTOSTANDOUT, we don’t buy into this. Some like to play it safe,
         but{' '}
-        <mark className="bg-[#dce9fa] px-0.5 text-black">
+        <mark className="copydesk-highlight copydesk-blue">
           safety becomes a cage
         </mark>{' '}
         when it prevents you from being yourself.
@@ -270,7 +331,7 @@ function RewrittenCopy() {
 
       <p>
         We make perfumes for{' '}
-        <mark className="bg-[#f8e4ed] px-0.5 text-black">
+        <mark className="copydesk-highlight copydesk-pink">
           misfits, rebels, and rule-breakers
         </mark>
         . The ones who get a thrill from coloring outside the boundaries.
@@ -278,7 +339,7 @@ function RewrittenCopy() {
       </p>
 
       <p>
-        <mark className="bg-[#e7e4f8] px-0.5 text-black">
+        <mark className="copydesk-highlight copydesk-lavender">
           It’s hard to find a scent that captures your essence
         </mark>{' '}
         when brands pander to the masses.
@@ -286,7 +347,7 @@ function RewrittenCopy() {
 
       <p className="text-[21px] font-medium leading-[1.4] tracking-[-0.025em]">
         You were born to stand out from the crowd. Your perfume should be{' '}
-        <mark className="bg-[#dcefe2] px-0.5 text-black">
+        <mark className="copydesk-highlight copydesk-butter">
           BORNTOSTANDOUT
         </mark>{' '}
         too.
@@ -457,6 +518,7 @@ export default function CopyDesk() {
   if (project) {
     return (
       <div ref={pageRef} className="copydesk min-h-full bg-white text-black">
+        <CopyDeskStyles />
         <div className="px-5 py-6 sm:px-9 sm:py-8 lg:px-12">
           <BackButton onClick={() => setSelected(null)} />
 
@@ -487,6 +549,7 @@ export default function CopyDesk() {
 
   return (
     <div ref={pageRef} className="copydesk min-h-full bg-white text-black">
+        <CopyDeskStyles />
       <header className="flex items-center justify-between gap-4 px-6 py-4 sm:px-10">
   <div className="shrink-0 text-[10px] font-bold uppercase tracking-[0.12em]">
     WEB & EDITORIAL
@@ -507,7 +570,7 @@ export default function CopyDesk() {
     American Apparel.
   </h1>
 
-  <p className="mt-5 w-full text-[15px] leading-[1.7] sm:text-[17px]">
+  <p className="copydesk-intro mt-5 w-full">
     Welcome to the editorial archive. Brand voice, web copy, fashion, beauty,
     and other matters of personal taste.
   </p>

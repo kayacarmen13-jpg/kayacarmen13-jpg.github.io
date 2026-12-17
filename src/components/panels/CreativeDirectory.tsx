@@ -1,0 +1,436 @@
+type Props = { onOpen: (id: string) => void; onBack?: () => void };
+
+const essays = [
+  'Faith Does Not Require Sanitization.',
+  'The Piano Teacher’s Bataillean Cousin.',
+  'The Rotten Sweetness of HBO’s “Sharp Objects”',
+  'Eastern European Folklore, Death, and Perfume',
+];
+
+export default function CreativeDirectory({ onOpen, onBack }: Props) {
+  return (
+    <main className="creative-page">
+      <style>{`
+        @font-face {
+          font-family: "Portfolio Arial Narrow";
+          src: url("/fonts/Arial%20Narrow.ttf") format("truetype");
+          font-style: normal;
+          font-weight: 400;
+          font-display: swap;
+        }
+
+        .creative-page {
+          min-height: 100%;
+          padding: 25px clamp(20px, 4vw, 42px) 32px;
+          background: #fbfaf7;
+          color: #191617;
+          font-family: Arial, Helvetica, sans-serif;
+        }
+        .creative-page * { box-sizing: border-box; }
+
+        .creative-page__topline {
+          display: flex;
+          justify-content: space-between;
+          gap: 12px;
+          padding-bottom: 10px;
+          border-bottom: 1px solid #d8cdcf;
+          font: 700 9px/1.4 Arial, sans-serif;
+          letter-spacing: .13em;
+        }
+
+
+        .creative-page__back-row {
+          padding: 10px 0 0;
+        }
+
+        .creative-page__back-row button {
+          padding: 5px 0;
+          border: 0;
+          background: transparent;
+          color: #806b74;
+          font: 700 9px/1.3 Arial, sans-serif;
+          letter-spacing: .13em;
+          cursor: pointer;
+          transition: color .18s ease, transform .18s ease;
+        }
+
+        .creative-page__back-row button:hover {
+          color: #191617;
+          transform: translateX(-3px);
+        }
+
+        .creative-page__navigation {
+          display: flex;
+          gap: 27px;
+          align-items: flex-start;
+          padding: 19px 0 20px;
+        }
+        .creative-page__folder {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 6px;
+          width: 104px;
+          padding: 5px;
+          border: 1px solid transparent;
+          border-radius: 5px;
+          background: transparent;
+          color: #21191d;
+          cursor: pointer;
+          transition: background .18s ease, transform .18s ease;
+        }
+        .creative-page__folder:hover {
+          background: #f8e5ed;
+          transform: translateY(-2px);
+        }
+        .creative-page__folder img {
+          width: 76px;
+          height: 55px;
+          object-fit: contain;
+          filter: drop-shadow(0 3px 3px rgba(90, 44, 66, .13));
+        }
+        .creative-page__folder span {
+          font: 700 9px/1.35 Arial, sans-serif;
+          letter-spacing: .055em;
+          text-align: center;
+        }
+        .creative-page__folder small {
+          color: #89777e;
+          font: 8px/1.3 Arial, sans-serif;
+          letter-spacing: .06em;
+          text-transform: uppercase;
+        }
+
+        .creative-page__hero {
+          padding: 19px 0 25px;
+          border-top: 1px solid #d8cdcf;
+        }
+        .creative-page__eyebrow,
+        .creative-page__section-label {
+          margin: 0;
+          font: 700 9px/1.5 Arial, sans-serif;
+          letter-spacing: .15em;
+          text-transform: uppercase;
+        }
+        .creative-page__headline {
+          max-width: 620px;
+          margin: 0 0 15px;
+          font: 700 clamp(38px, 6.5vw, 64px)/.94 "Helvetica Neue", Helvetica, Arial, sans-serif;
+          letter-spacing: -.075em;
+        }
+        .creative-page__headline em {
+          color: #cf8eaa;
+          font-family: Georgia, "Times New Roman", serif;
+          font-weight: 400;
+        }
+        .creative-page__intro {
+          width: 100%;
+          max-width: none;
+          margin: 0;
+          color: #393336;
+          font-family: "Portfolio Arial Narrow", "Arial Narrow", Arial, sans-serif;
+          font-size: 20px;
+          line-height: 1.55;
+          letter-spacing: .005em;
+          font-weight: 400;
+        }
+        .creative-page__highlight {
+          display: inline;
+          padding: .025em .22em .075em;
+          border-radius: .42em;
+          -webkit-box-decoration-break: clone;
+          box-decoration-break: clone;
+        }
+        .creative-page__highlight-pink { background: #f6dce9; }
+        .creative-page__highlight-lavender { background: #e9e3f5; }
+        .creative-page__highlight-butter { background: #f7edc9; }
+        .creative-page__highlight-blue { background: #dceaf3; }
+        .creative-page__intro strong {
+          color: #171315;
+          font-weight: 700;
+        }
+
+        .creative-page__work {
+          padding-top: 20px;
+          border-top: 1px solid #d8cdcf;
+        }
+        .creative-page__section-head {
+          display: flex;
+          align-items: baseline;
+          justify-content: space-between;
+          gap: 12px;
+          margin-bottom: 12px;
+        }
+        .creative-page__section-note {
+          color: #88787d;
+          font: 8px/1.4 Arial, sans-serif;
+          letter-spacing: .09em;
+          text-align: right;
+          text-transform: uppercase;
+        }
+        .creative-page__essay-list {
+          border-top: 1px solid #e1d9d7;
+        }
+        .creative-page__essay {
+          display: grid;
+          grid-template-columns: 25px minmax(0, 1fr) 18px;
+          align-items: center;
+          gap: 10px;
+          width: 100%;
+          padding: 11px 2px;
+          border: 0;
+          border-bottom: 1px solid #e1d9d7;
+          background: transparent;
+          color: inherit;
+          text-align: left;
+          cursor: pointer;
+          transition: padding .18s ease, background .18s ease;
+        }
+        .creative-page__essay:hover {
+          padding-left: 9px;
+          padding-right: 9px;
+          background: #f7eaf0;
+        }
+        .creative-page__essay-number {
+          color: #a58c96;
+          font: 10px/1 Arial, sans-serif;
+        }
+        .creative-page__essay-title {
+          font: 700 14px/1.3 "Helvetica Neue", Helvetica, Arial, sans-serif;
+          letter-spacing: -.02em;
+        }
+        .creative-page__essay-arrow {
+          justify-self: end;
+          font-size: 17px;
+        }
+
+
+        .creative-page__alpine {
+          margin-top: 30px;
+          background: #fff;
+          color: #191617;
+        }
+        .creative-page__alpine-image {
+          display: block;
+          width: 100%;
+          height: auto;
+          max-height: 390px;
+          object-fit: cover;
+          object-position: center 48%;
+        }
+        .creative-page__alpine-content {
+          padding: 22px 0 5px;
+        }
+        .creative-page__alpine .creative-page__section-label {
+          color: #8d6879;
+        }
+        .creative-page__alpine-title {
+          margin: 12px 0 12px;
+          font: 700 clamp(39px, 6vw, 58px)/.87 "Helvetica Neue", Helvetica, Arial, sans-serif;
+          letter-spacing: -.075em;
+          color: #191617;
+        }
+        .creative-page__alpine-copy {
+          max-width: 100%;
+          margin: 0;
+          color: #393336;
+          font-family: "Portfolio Arial Narrow", "Arial Narrow", Arial, sans-serif;
+          font-size: 19px;
+          line-height: 1.55;
+        }
+        .creative-page__alpine-quote {
+          margin: 13px 0 0;
+          color: #76566a;
+          font-family: "Portfolio Caslon", Georgia, serif;
+          font-size: 17px;
+          font-style: italic;
+          line-height: 1.45;
+        }
+        .creative-page__alpine-link {
+          display: inline-flex;
+          gap: 12px;
+          align-items: center;
+          margin-top: 17px;
+          padding: 10px 13px;
+          border: 1px solid #191617;
+          background: #191617;
+          color: white;
+          font: 700 9px/1.3 Arial, sans-serif;
+          letter-spacing: .12em;
+          cursor: pointer;
+          transition: background .18s ease, color .18s ease;
+        }
+        .creative-page__alpine-link:hover {
+          background: #f6dce9;
+          color: #191617;
+        }
+
+        .creative-page__closing {
+          display: flex;
+          align-items: end;
+          justify-content: space-between;
+          gap: 18px;
+          margin-top: 25px;
+          padding-top: 17px;
+          border-top: 1px solid #d8cdcf;
+        }
+        .creative-page__closing-copy {
+          max-width: 420px;
+          margin: 7px 0 0;
+          color: #51474a;
+          font: 14px/1.55 Georgia, "Times New Roman", serif;
+        }
+        .creative-page__contact {
+          flex: 0 0 auto;
+          padding: 10px 13px;
+          border: 1px solid #191617;
+          background: #191617;
+          color: #fffaf8;
+          font: 700 9px/1.3 Arial, sans-serif;
+          letter-spacing: .12em;
+          cursor: pointer;
+        }
+        .creative-page__contact:hover {
+          background: #f1e4e8;
+          color: #191617;
+        }
+        .creative-page__footer {
+          margin: 20px 0 0;
+          color: #98868d;
+          font: 8px/1.5 Arial, sans-serif;
+          letter-spacing: .12em;
+        }
+
+        @media (max-width: 560px) {
+          .creative-page { padding: 21px 18px 27px; }
+          .creative-page__navigation { gap: 15px; }
+          .creative-page__hero { padding-top: 17px; }
+          .creative-page__intro { font-size: 18px; }
+          .creative-page__alpine-image { max-height: 280px; }
+          .creative-page__alpine-content { padding: 19px 0 5px; }
+          .creative-page__closing {
+            align-items: flex-start;
+            flex-direction: column;
+          }
+        }
+      `}</style>
+
+      <div className="creative-page__topline">
+        <span>MACINTOSH HD / EDITORIAL &amp; CREATIVE</span>
+        <span>FICTION · ESSAYS · CRITICISM</span>
+      </div>
+
+      <div className="creative-page__back-row">
+        <button type="button" onClick={onBack} aria-label="Return to desktop">
+          ← DESKTOP
+        </button>
+      </div>
+
+      <nav className="creative-page__navigation" aria-label="Creative work">
+        <button
+          className="creative-page__folder"
+          onClick={() => onOpen('editorial')}
+          aria-label="Open published writing"
+        >
+          <img src="/folder.png" alt="" />
+          <span>PUBLISHED WRITING</span>
+          <small>Essays &amp; criticism</small>
+        </button>
+
+        <button
+          className="creative-page__folder"
+          onClick={() => onOpen('manuscript')}
+          aria-label="Open Alpine, Texas manuscript"
+        >
+          <img src="/folder.png" alt="" />
+          <span>ALPINE, TEXAS</span>
+          <small>Novel manuscript</small>
+        </button>
+      </nav>
+
+      <header className="creative-page__hero">
+        <h1 className="creative-page__headline">
+          A BEAUTIFUL THING CAN HAVE <em>TEETH.</em>
+        </h1>
+        <p className="creative-page__intro">
+          I write essays, cultural criticism, and fiction about the things that
+          fascinate, unsettle, and refuse to stay neatly explained. I’m drawn
+          to <span className="creative-page__highlight creative-page__highlight-pink">beauty with something darker underneath</span>:
+          <span className="creative-page__highlight creative-page__highlight-lavender"> faith and grotesquerie</span>,
+          <span className="creative-page__highlight creative-page__highlight-blue"> desire and decay</span>,
+          the strange rituals of ordinary life. I believe
+          <span className="creative-page__highlight creative-page__highlight-butter"> style and substance belong to one another</span> —
+          and that good writing should leave a pulse behind.
+        </p>
+      </header>
+
+      <section className="creative-page__work">
+        <div className="creative-page__section-head">
+          <p className="creative-page__section-label">01 / PUBLISHED WRITING</p>
+          <span className="creative-page__section-note">Essays · Culture · Film · Literature</span>
+        </div>
+
+        <div className="creative-page__essay-list">
+          {essays.map((title, index) => (
+            <button
+              className="creative-page__essay"
+              key={title}
+              onClick={() => onOpen('editorial')}
+            >
+              <span className="creative-page__essay-number">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <span className="creative-page__essay-title">{title}</span>
+              <span className="creative-page__essay-arrow" aria-hidden="true">↗</span>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section className="creative-page__alpine">
+        <img
+          className="creative-page__alpine-image"
+          src="/wallpaper.jpg"
+          alt="A collage of imagery associated with Alpine, Texas"
+        />
+        <div className="creative-page__alpine-content">
+          <p className="creative-page__section-label">02 / WORK IN PROGRESS</p>
+          <h2 className="creative-page__alpine-title">ALPINE,<br />TEXAS.</h2>
+          <p className="creative-page__alpine-copy">
+            A Southern Gothic novel set in the feverish spectacle of a West
+            Texas summer fair. Through Dasha’s eyes, a town of pageant queens,
+            churchgoing respectability, and saccharine Americana begins to
+            reveal its rot.
+          </p>
+          <p className="creative-page__alpine-quote">
+            “Alpine is saccharine and rotten like a putrid, damselfly-ridden peach.”
+          </p>
+          <button
+            className="creative-page__alpine-link"
+            onClick={() => onOpen('manuscript')}
+          >
+            READ THE MANUSCRIPT EXCERPT <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </section>
+
+      <footer className="creative-page__closing">
+        <div>
+          <p className="creative-page__section-label">A NOTE TO EDITORS &amp; COLLABORATORS</p>
+          <p className="creative-page__closing-copy">
+            For editorial commissions, cultural writing, literary projects,
+            and collaborations with a point of view — I’d love to hear what
+            you have in mind.
+          </p>
+        </div>
+        <button className="creative-page__contact" onClick={() => onOpen('letter')}>
+          GET IN TOUCH ↗
+        </button>
+      </footer>
+
+      <p className="creative-page__footer">
+        KAYA CARMEN — SELECTED WRITING &amp; WORK IN PROGRESS
+      </p>
+    </main>
+  );
+}

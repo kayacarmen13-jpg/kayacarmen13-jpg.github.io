@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { campaignPosts } from './campaignPosts';
+import PublishedArticles from './PublishedArticles';
 
 export default function MarketingBiz({
   onOpenPost,
@@ -19,32 +20,69 @@ export default function MarketingBiz({
   return (
     <main className="marketing-biz">
       <style>{`
+        @font-face {
+          font-family: "Portfolio Caslon";
+          src: url("/fonts/Adobe Caslon Regular.otf") format("opentype");
+          font-style: normal;
+          font-weight: 400;
+          font-display: swap;
+        }
+
+        @font-face {
+          font-family: "Portfolio Caslon";
+          src: url("/fonts/Adobe Caslon Italic.otf") format("opentype");
+          font-style: italic;
+          font-weight: 400;
+          font-display: swap;
+        }
+
+        @font-face {
+          font-family: "Portfolio Arial Narrow";
+          src: url("/fonts/Arial%20Narrow.ttf") format("truetype");
+          font-style: normal;
+          font-weight: 400;
+          font-display: swap;
+        }
+
+        @font-face {
+          font-family: "Portfolio Arial Narrow";
+          src: url("/fonts/Arial%20Narrow%20Bold.ttf") format("truetype");
+          font-style: normal;
+          font-weight: 700;
+          font-display: swap;
+        }
+
+        @font-face {
+          font-family: "Portfolio Cento";
+          src: url("/fonts/Cento%20Condensed%20Bold.ttf") format("truetype");
+          font-style: normal;
+          font-weight: 700;
+          font-display: swap;
+        }
+
+        @font-face {
+          font-family: "Portfolio Caslon";
+          src: url("/fonts/Adobe%20Caslon%20Italic.otf") format("opentype");
+          font-style: italic;
+          font-weight: 400;
+          font-display: swap;
+        }
+
         .marketing-biz {
           min-height: 100%;
           background: #fff;
           color: #171717;
-          font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+          font-family: "Portfolio Arial Narrow", "Arial Narrow", Arial, sans-serif;
         }
-        .marketing-biz * { box-sizing: border-box; }
+
+        .marketing-biz * {
+          box-sizing: border-box;
+        }
 
         .marketing-biz .mb-inner {
           max-width: 1120px;
           margin: 0 auto;
-          padding: 26px 42px 38px;
-        }
-        .marketing-biz .mb-micro {
-          margin: 0;
-          color: #927d85;
-          font: 9px/1.6 "Courier New", monospace;
-          letter-spacing: .11em;
-          text-transform: uppercase;
-        }
-        .marketing-biz .mb-topline {
-          display: flex;
-          justify-content: space-between;
-          gap: 16px;
-          padding-bottom: 12px;
-          border-bottom: 1px solid #e8e0e3;
+          padding: 30px 42px 42px;
         }
 
         .marketing-biz .mb-hero {
@@ -52,324 +90,515 @@ export default function MarketingBiz({
           grid-template-columns: 1.15fr .85fr;
           gap: 48px;
           align-items: end;
-          padding: 36px 0 30px;
+          padding: 30px 0 54px;
         }
+
         .marketing-biz .mb-heading {
-          max-width: 620px;
+          max-width: 650px;
           margin: 0;
-          font-size: clamp(48px, 6.2vw, 76px);
-          line-height: .91;
+          font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+          font-size: clamp(40px, 4.9vw, 60px);
+          line-height: .94;
           letter-spacing: -.075em;
-          font-weight: 750;
+          font-weight: 800;
+          text-wrap: balance;
         }
-        .marketing-biz .mb-intro-label {
-          margin-bottom: 10px;
+
+        .marketing-biz .mb-impossible {
+          position: relative;
+          display: inline-grid;
+          vertical-align: baseline;
+          white-space: nowrap;
+          isolation: isolate;
+          padding: 0 .055em .045em .025em;
+          margin-left: -.025em;
         }
+
+        .marketing-biz .mb-impossible::before {
+          content: "";
+          position: absolute;
+          z-index: -1;
+          left: -.045em;
+          right: -.055em;
+          top: .08em;
+          bottom: .015em;
+          border-radius: .13em;
+          background: linear-gradient(
+            105deg,
+            rgba(155, 160, 255, .38),
+            rgba(183, 177, 255, .46),
+            rgba(150, 169, 255, .34)
+          );
+          transform: scaleX(0);
+          transform-origin: left center;
+          animation: mb-selection-reveal .85s cubic-bezier(.22,1,.36,1) .55s forwards;
+        }
+
+        .marketing-biz .mb-impossible-word {
+          display: inline-block;
+          position: relative;
+          z-index: 1;
+          white-space: nowrap;
+          font-family: "Portfolio Caslon", Georgia, serif;
+          font-style: normal;
+          font-weight: 400;
+          letter-spacing: 0;
+          animation: mb-word-italic .45s cubic-bezier(.22,1,.36,1) 1.85s forwards;
+        }
+
+        .marketing-biz .mb-selection-handle {
+          position: absolute;
+          z-index: 4;
+          top: .83em;
+          width: 2px;
+          height: 17px;
+          border-radius: 2px;
+          background: #777be8;
+          opacity: 0;
+          pointer-events: none;
+          animation: mb-handle-cycle 1.05s ease  .85s forwards;
+        }
+
+        .marketing-biz .mb-selection-handle::after {
+          content: "";
+          position: absolute;
+          bottom: -4px;
+          left: -3px;
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          background: #777be8;
+          box-shadow: 0 0 0 1px rgba(255,255,255,.8);
+        }
+
+        .marketing-biz .mb-selection-handle-start {
+          left: -.045em;
+        }
+
+        .marketing-biz .mb-selection-handle-end {
+          right: -.055em;
+          animation-delay: .95s;
+        }
+
+        .marketing-biz .mb-format-toolbar {
+          position: absolute;
+          z-index: 5;
+          left: 50%;
+          top: -.78em;
+          display: flex;
+          align-items: center;
+          gap: 3px;
+          padding: 4px;
+          border: 1px solid rgba(40, 38, 48, .1);
+          border-radius: 8px;
+          background: rgba(255,255,255,.97);
+          box-shadow: 0 3px 12px rgba(35, 30, 50, .16);
+          color: #292832;
+          font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+          font-size: 11px;
+          line-height: 1;
+          opacity: 0;
+          transform: translate(-50%, 5px) scale(.96);
+          pointer-events: none;
+          animation: mb-toolbar-cycle 1.1s cubic-bezier(.22,1,.36,1) 1s forwards;
+        }
+
+        .marketing-biz .mb-impossible.is-italic .mb-format-toolbar {
+          opacity: 0;
+          transform: translate(-50%, -4px) scale(.98);
+          pointer-events: none;
+        }
+
+        .marketing-biz .mb-impossible.is-italic .mb-selection-handle {
+          opacity: 0;
+        }
+
+        .marketing-biz .mb-format-option {
+          min-width: 22px;
+          padding: 5px 6px;
+          border-radius: 4px;
+          text-align: center;
+        }
+
+        .marketing-biz .mb-format-option-bold {
+          font-weight: 800;
+        }
+
+        .marketing-biz .mb-format-option-italic {
+          border: 0;
+          background: transparent;
+          color: inherit;
+          font-family: Georgia, serif;
+          font-size: 13px;
+          font-style: italic;
+          cursor: pointer;
+        }
+
+        .marketing-biz .mb-format-option-italic:hover {
+          background: #e8e8ff;
+          color: #5559c9;
+        }
+
+        .marketing-biz .mb-format-option-active {
+          background: #e8e8ff;
+          color: #5559c9;
+          animation: mb-italic-option .65s ease 1.2s forwards;
+        }
+
+        @keyframes mb-handle-appear {
+          from { opacity: 0; transform: translateY(-3px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes mb-toolbar-appear {
+          from { opacity: 0; transform: translate(-50%, 5px) scale(.96); }
+          to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+        }
+
+        @keyframes mb-selection-reveal {
+          0% { transform: scaleX(0); }
+          100% { transform: scaleX(1); }
+        }
+
+        @keyframes mb-word-italic {
+          from { font-style: normal; }
+          to { font-style: italic; }
+        }
+
+        @keyframes mb-handle-cycle {
+          0%, 12% { opacity: 0; }
+          25%, 70% { opacity: 1; }
+          100% { opacity: 0; }
+        }
+
+        @keyframes mb-toolbar-cycle {
+          0% { opacity: 0; transform: translate(-50%, 5px) scale(.96); }
+          15%, 65% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+          100% { opacity: 0; transform: translate(-50%, -4px) scale(.98); }
+        }
+
+        @keyframes mb-italic-option {
+          0%, 25% { background: #e8e8ff; color: #5559c9; }
+          100% { background: transparent; color: inherit; }
+        }
+
+        @keyframes mb-original-fade {
+          from { opacity: 1; }
+          to { opacity: 0; }
+        }
+
+        @keyframes mb-italic-reveal {
+          from { opacity: 0; }
+          to { opacity: 1; }
+        }
+
+        @keyframes mb-toolbar-cycle {
+          0% {
+            opacity: 0;
+            transform: translate(-50%, 5px) scale(.96);
+          }
+          20%, 55% {
+            opacity: 1;
+            transform: translate(-50%, 0) scale(1);
+          }
+          100% {
+            opacity: 0;
+            transform: translate(-50%, -4px) scale(.98);
+          }
+        }
+
+        @keyframes mb-word-italic {
+          from { font-style: normal; }
+          to { font-style: italic; }
+        }
+
         .marketing-biz .mb-intro {
-          max-width: 390px;
+          max-width: 430px;
           margin: 0;
-          color: #51494d;
-          font-size: 15px;
+          color: #393336;
+          font-family: "Portfolio Arial Narrow", "Arial Narrow", Arial, sans-serif;
+          font-size: 20px;
           line-height: 1.55;
-          letter-spacing: -.02em;
+          letter-spacing: .005em;
+          font-weight: 400;
+        }
+
+        .marketing-biz .mb-intro + .mb-intro {
+          margin-top: 17px;
+          font-weight: 700;
+          letter-spacing: 0;
         }
 
         .marketing-biz .mb-campaign {
-          padding: 26px 30px 28px;
+          margin-top: 20px;
+          padding: 34px;
           background: #f8eaf0;
         }
-        .marketing-biz .mb-campaign-head {
-          display: flex;
-          justify-content: space-between;
-          gap: 14px;
-        }
+
         .marketing-biz .mb-campaign-layout {
           display: grid;
           grid-template-columns: 1fr .82fr;
           gap: 32px;
           align-items: center;
-          margin-top: 18px;
         }
+
         .marketing-biz .mb-campaign-title {
-          margin: 0 0 20px;
+          margin: 0 0 24px;
+          font-family: "Portfolio Cento", "Arial Narrow", sans-serif;
           font-size: clamp(48px, 6.3vw, 78px);
-          line-height: .84;
-          letter-spacing: -.085em;
-          font-weight: 750;
+          line-height: .88;
+          letter-spacing: -.025em;
+          font-weight: 700;
         }
+
         .marketing-biz .mb-campaign-title span {
           display: block;
         }
+
         .marketing-biz .mb-campaign-copy {
-          max-width: 420px;
+          max-width: 430px;
           margin: 0;
-          color: #51464b;
-          font-size: 14px;
+          color: #393336;
+          font-size: 18px;
           line-height: 1.55;
         }
-        .marketing-biz .mb-campaign-note {
-          margin: 18px 0 0;
-          color: #927783;
-          font: 9px/1.7 "Courier New", monospace;
-          letter-spacing: .1em;
-          text-transform: uppercase;
-        }
+
         .marketing-biz .mb-campaign-image {
           display: block;
           width: 100%;
           height: auto;
-          max-height: 390px;
+          max-height: 420px;
           object-fit: contain;
           object-position: center;
         }
 
         .marketing-biz .mb-section {
-          margin-top: 34px;
+          margin-top: 64px;
         }
+
         .marketing-biz .mb-section-heading {
-          display: flex;
-          justify-content: space-between;
-          align-items: baseline;
-          gap: 16px;
-          padding-bottom: 10px;
-          border-bottom: 1px solid #e4dcdf;
+          margin-bottom: 20px;
         }
+
         .marketing-biz .mb-section-heading h2 {
           margin: 0;
-          font-size: 19px;
-          line-height: 1.2;
-          font-weight: 650;
-          letter-spacing: -.045em;
+          font-family: "Portfolio Cento", "Arial Narrow", sans-serif;
+          font-size: clamp(30px, 4vw, 46px);
+          line-height: .98;
+          font-weight: 700;
+          letter-spacing: -.02em;
         }
+
         .marketing-biz .mb-posts {
           display: grid;
           grid-template-columns: 1fr 1fr;
-          column-gap: 34px;
-        }
-        .marketing-biz .mb-post {
-          display: grid;
-          grid-template-columns: 30px 1fr 20px;
           gap: 10px;
+        }
+
+        .marketing-biz .mb-post {
+          display: flex;
           align-items: center;
+          justify-content: space-between;
+          gap: 20px;
+          min-height: 112px;
           width: 100%;
-          padding: 15px 0;
+          padding: 22px 24px;
           border: 0;
-          border-bottom: 1px solid #eee8ea;
-          background: transparent;
+          background: #f3f0ef;
           color: #171717;
           text-align: left;
           cursor: pointer;
+          transition: background .2s ease, transform .2s ease;
         }
-        .marketing-biz .mb-post-number,
-        .marketing-biz .mb-post-arrow {
-          color: #a17d8c;
-          font: 10px "Courier New", monospace;
+
+        .marketing-biz .mb-post:nth-child(3n + 2) {
+          background: #f8eaf0;
         }
+
+        .marketing-biz .mb-post:nth-child(3n) {
+          background: #eeedf5;
+        }
+
         .marketing-biz .mb-post h3 {
           margin: 0;
-          font-size: 19px;
-          line-height: 1.15;
-          letter-spacing: -.045em;
-          font-weight: 650;
+          font-family: "Portfolio Cento", "Arial Narrow", sans-serif;
+          font-size: clamp(20px, 2.3vw, 27px);
+          line-height: 1.08;
+          letter-spacing: -.015em;
+          font-weight: 700;
         }
-        .marketing-biz .mb-post-type {
-          display: block;
-          margin-top: 5px;
-          color: #927783;
-          font: 8px "Courier New", monospace;
-          letter-spacing: .08em;
-        }
+
         .marketing-biz .mb-post-arrow {
-          font-size: 16px;
-          text-align: right;
+          flex: 0 0 auto;
+          font-size: 24px;
           transition: transform .2s ease;
         }
-        .marketing-biz .mb-post:hover h3 {
-          color: #a15f7c;
+
+        .marketing-biz .mb-post:hover {
+          background: #ead8e0;
+          transform: translateY(-3px);
         }
+
         .marketing-biz .mb-post:hover .mb-post-arrow {
-          transform: translate(3px, -3px);
+          transform: translate(4px, -4px);
         }
+
         .marketing-biz .mb-post:focus-visible {
           outline: 2px solid #b98da0;
           outline-offset: 3px;
         }
 
         .marketing-biz .mb-inline-detail {
-          margin-top: 18px;
-          padding: 22px;
+          margin: 0 0 18px;
+          padding: 28px;
           background: #faeef3;
         }
+
         .marketing-biz .mb-inline-detail h3 {
-          margin: 10px 0;
-          font-size: 30px;
-          letter-spacing: -.06em;
+          margin: 0 0 18px;
+          font-family: "Portfolio Cento", "Arial Narrow", sans-serif;
+          font-size: clamp(30px, 4vw, 44px);
+          line-height: .98;
+          letter-spacing: -.02em;
         }
+
         .marketing-biz .mb-inline-detail p {
-          font-size: 14px;
-          line-height: 1.55;
+          max-width: 760px;
+          font-size: 16px;
+          line-height: 1.6;
         }
+
         .marketing-biz .mb-inline-close {
           float: right;
-          padding: 5px 9px;
+          padding: 7px 12px;
           border: 1px solid #d9c1cb;
           background: transparent;
-          font: 9px "Courier New", monospace;
-          text-transform: uppercase;
+          color: #171717;
+          font: inherit;
           cursor: pointer;
         }
 
-        .marketing-biz .mb-b2b {
-          margin-top: 42px;
-        }
-        .marketing-biz .mb-b2b-heading {
-          display: flex;
-          justify-content: space-between;
-          align-items: baseline;
-          gap: 20px;
-          padding-bottom: 11px;
-          border-bottom: 1px solid #e4dcdf;
-        }
-        .marketing-biz .mb-b2b-heading h2 {
-          margin: 0;
-          font-size: 19px;
-          letter-spacing: -.04em;
-        }
-        .marketing-biz .mb-articles {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          column-gap: 34px;
-        }
-        .marketing-biz .mb-article {
-          display: grid;
-          grid-template-columns: 30px 1fr 20px;
-          gap: 10px;
-          align-items: center;
-          padding: 17px 0;
-          border-bottom: 1px solid #eee8ea;
-          color: #171717;
-          text-decoration: none;
-        }
-        .marketing-biz .mb-article-number,
-        .marketing-biz .mb-article-arrow {
-          color: #a17d8c;
-          font: 10px "Courier New", monospace;
-        }
-        .marketing-biz .mb-article h3 {
-          margin: 0;
-          font-size: 17px;
-          line-height: 1.2;
-          letter-spacing: -.04em;
-          font-weight: 650;
-        }
-        .marketing-biz .mb-article-type {
-          display: block;
-          margin-top: 6px;
-          color: #927783;
-          font: 8px "Courier New", monospace;
-          letter-spacing: .08em;
-        }
-        .marketing-biz .mb-article-arrow {
-          font-size: 16px;
-          text-align: right;
-          transition: transform .2s ease;
-        }
-        .marketing-biz .mb-article:hover h3 {
-          color: #a15f7c;
-        }
-        .marketing-biz .mb-article:hover .mb-article-arrow {
-          transform: translate(3px, -3px);
-        }
-        .marketing-biz .mb-article:focus-visible {
-          outline: 2px solid #b98da0;
-          outline-offset: 3px;
-        }
-        .marketing-biz .mb-footer {
-          display: flex;
-          justify-content: space-between;
-          gap: 14px;
-          padding-top: 14px;
-        }
-
         @media (max-width: 760px) {
-          .marketing-biz .mb-inner { padding: 22px 24px 30px; }
+          .marketing-biz .mb-inner {
+            padding: 22px 24px 32px;
+          }
+
           .marketing-biz .mb-hero {
             grid-template-columns: 1fr;
-            gap: 20px;
-            padding: 28px 0;
+            gap: 22px;
+            padding: 24px 0 40px;
           }
-          .marketing-biz .mb-heading { font-size: clamp(44px, 10vw, 68px); }
+
+          .marketing-biz .mb-heading {
+            font-size: clamp(38px, 9vw, 56px);
+          }
+
           .marketing-biz .mb-campaign-layout {
             grid-template-columns: 1fr;
             gap: 24px;
           }
+
           .marketing-biz .mb-campaign-image {
             max-height: 420px;
           }
-          .marketing-biz .mb-posts, .marketing-biz .mb-articles { grid-template-columns: 1fr; }
-        }
-        @media (max-width: 460px) {
-          .marketing-biz .mb-topline,
-          .marketing-biz .mb-campaign-head,
-          .marketing-biz .mb-b2b,
-          .marketing-biz .mb-footer {
-            flex-wrap: wrap;
+
+          .marketing-biz .mb-posts {
+            grid-template-columns: 1fr;
           }
-          .marketing-biz .mb-campaign { padding: 22px; }
+        }
+
+        @media (max-width: 460px) {
+          .marketing-biz .mb-campaign {
+            padding: 22px;
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .marketing-biz .mb-impossible::before {
+            transform: scaleX(1);
+            animation: none;
+          }
+
+          .marketing-biz .mb-impossible-word {
+            font-style: italic;
+            animation: none;
+          }
+
+          .marketing-biz .mb-format-toolbar {
+            display: none;
+            animation: none;
+          }
+
+          .marketing-biz .mb-selection-handle,
+          .marketing-biz .mb-format-toolbar {
+            display: none;
+            animation: none;
+          }
         }
       `}</style>
 
       <div className="mb-inner">
-        <div className="mb-topline">
-          <p className="mb-micro">KAYA CARMEN / SELECTED WORK</p>
-          <p className="mb-micro">WORDPLAY CREATIVE · 2026—27</p>
-        </div>
-
         <header className="mb-hero">
-          <h1 className="mb-heading">MARKETING &amp; B2B WORK</h1>
+          <h1 className="mb-heading">
+            MAKE YOUR VALUE{' '}
+            <span className="mb-impossible">
+              <span className="mb-impossible-word">IMPOSSIBLE</span>
+              <span className="mb-selection-handle mb-selection-handle-start" aria-hidden="true" />
+              <span className="mb-selection-handle mb-selection-handle-end" aria-hidden="true" />
+              <span className="mb-format-toolbar" aria-hidden="true">
+                <span className="mb-format-option mb-format-option-bold">B</span>
+                <span className="mb-format-option mb-format-option-italic mb-format-option-active">I</span>
+              </span>
+            </span>{' '}
+            TO OVERLOOK.
+          </h1>
+
           <div>
-            <p className="mb-micro mb-intro-label">MY WORK AT WORDPLAY CREATIVE</p>
             <p className="mb-intro">
-              I research, write, and edit B2B blogs, web copy, and LinkedIn
-              marketing. I also develop campaigns from the first idea to
-              the final copy.
+              I help businesses communicate what makes them worth choosing.
+              Through research-led writing, thoughtful positioning, and a
+              strong sense of audience, I turn complex ideas and overlooked
+              strengths into clear, engaging content that builds trust and
+              gives people a reason to act.
+            </p>
+            <p className="mb-intro">
+              Strategy gives the writing direction. Humanity gives it a pulse.
             </p>
           </div>
         </header>
 
-        <section className="mb-campaign">
-          <div className="mb-campaign-head">
-            <p className="mb-micro">01 / FEATURED CAMPAIGN CONCEPT</p>
-            <p className="mb-micro">FEBRUARY 2027 · LINKEDIN</p>
+        <PublishedArticles />
+
+        <section className="mb-section">
+          <div className="mb-section-heading">
+            <h2>CAMPAIGNS &amp; CREATIVE STRATEGY</h2>
           </div>
 
-          <div className="mb-campaign-layout">
-            <div>
-              <h2 className="mb-campaign-title">
-                DATING <span>YOUR CONTENT.</span>
-              </h2>
-              <p className="mb-campaign-copy">
-                How buyers fall for a brand: first impressions, lasting trust.
-                An eight-part campaign exploring brand voice, positioning,
-                website copy, and credibility through the language of dating.
-              </p>
-              <p className="mb-campaign-note">
-                Five selected posts · February 2027
-              </p>
-            </div>
+          <div className="mb-campaign">
+            <div className="mb-campaign-layout">
+              <div>
+                <h3 className="mb-campaign-title">
+                  DATING <span>YOUR CONTENT.</span>
+                </h3>
+                <p className="mb-campaign-copy">
+                  How buyers fall for a brand: first impressions, lasting trust.
+                  An eight-part campaign exploring brand voice, positioning,
+                  website copy, and credibility through the language of dating.
+                </p>
+              </div>
 
-            <img
-              className="mb-campaign-image"
-              src="/campaign/february-candy-hearts.png"
-              alt="February campaign artwork"
-            />
+              <img
+                className="mb-campaign-image"
+                src="/campaign/february-candy-hearts.png"
+                alt="February campaign artwork"
+              />
+            </div>
           </div>
         </section>
 
         <section className="mb-section">
           <div className="mb-section-heading">
-            <h2>Selected campaign posts</h2>
-            <span className="mb-micro">READ THE COPY ↗</span>
+            <h2>THE CAMPAIGN</h2>
           </div>
 
           {selected && (
@@ -380,7 +609,6 @@ export default function MarketingBiz({
               >
                 Close ×
               </button>
-              <p className="mb-micro">{selected.date} / {selected.type}</p>
               <h3>{selected.title}</h3>
               {selected.body.map((paragraph, index) => (
                 <p key={index}>{paragraph}</p>
@@ -396,114 +624,12 @@ export default function MarketingBiz({
                 onClick={() => openPost(index)}
                 aria-label={`Open campaign concept: ${post.title}`}
               >
-                <span className="mb-post-number">{post.number}</span>
-                <span>
-                  <h3>{post.title}</h3>
-                  <span className="mb-post-type">{post.type}</span>
-                </span>
-                <span className="mb-post-arrow">↗</span>
+                <h3>{post.title}</h3>
+                <span className="mb-post-arrow" aria-hidden="true">↗</span>
               </button>
             ))}
           </div>
         </section>
-
-        <section className="mb-b2b">
-          <div className="mb-b2b-heading">
-            <h2>B2B editorial</h2>
-            <p className="mb-micro">PUBLISHED WORK · GLOFOX</p>
-          </div>
-
-          <div className="mb-articles">
-            <a
-              className="mb-article"
-              href="https://www.glofox.com/blog/fitness-class-cancellation-policy/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span className="mb-article-number">01</span>
-              <span>
-                <h3>How to Handle Last-Minute Cancellations in Fitness Classes</h3>
-                <span className="mb-article-type">FITNESS INDUSTRY / OPERATIONS</span>
-              </span>
-              <span className="mb-article-arrow">↗</span>
-            </a>
-
-            <a
-              className="mb-article"
-              href="https://www.glofox.com/blog/fitness-studio-member-retention/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span className="mb-article-number">02</span>
-              <span>
-                <h3>Fitness Studio Member Retention: The First 90 Days</h3>
-                <span className="mb-article-type">FITNESS INDUSTRY / RETENTION</span>
-              </span>
-              <span className="mb-article-arrow">↗</span>
-            </a>
-
-            <a
-              className="mb-article"
-              href="https://www.glofox.com/blog/dance-studio-software/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span className="mb-article-number">03</span>
-              <span>
-                <h3>Dance Studio Software: Managing Bookings, Payments and Classes</h3>
-                <span className="mb-article-type">SOFTWARE / DANCE STUDIOS</span>
-              </span>
-              <span className="mb-article-arrow">↗</span>
-            </a>
-
-            <a
-              className="mb-article"
-              href="https://www.glofox.com/blog/reducing-churn/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span className="mb-article-number">04</span>
-              <span>
-                <h3>Reducing Churn in Your Gym</h3>
-                <span className="mb-article-type">FITNESS INDUSTRY / MEMBER RETENTION</span>
-              </span>
-              <span className="mb-article-arrow">↗</span>
-            </a>
-
-            <a
-              className="mb-article"
-              href="https://driveonramp.com/why-tailored-products-are-the-future-of-fi/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span className="mb-article-number">05</span>
-              <span>
-                <h3>Why Tailored Products Are the Future of F&I</h3>
-                <span className="mb-article-type">AUTOMOTIVE / F&I STRATEGY · ONRAMP</span>
-              </span>
-              <span className="mb-article-arrow">↗</span>
-            </a>
-
-            <a
-              className="mb-article"
-              href="https://driveonramp.com/how-included-roadside-assistance-improves-customer-retention/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span className="mb-article-number">06</span>
-              <span>
-                <h3>Roadside, Reconsidered: Why Included Assistance Is a Retention Tool</h3>
-                <span className="mb-article-type">AUTOMOTIVE / CUSTOMER RETENTION · ONRAMP</span>
-              </span>
-              <span className="mb-article-arrow">↗</span>
-            </a>
-          </div>
-        </section>
-
-        <footer className="mb-footer">
-          <p className="mb-micro">RESEARCH · STRATEGY · CONCEPT · COPY</p>
-          <p className="mb-micro">KAYA CARMEN</p>
-        </footer>
       </div>
     </main>
   );

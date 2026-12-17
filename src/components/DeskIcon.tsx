@@ -18,20 +18,22 @@ export default function DeskIcon({
     <button
       className="desk-icon"
       data-open={open}
+      data-kind={kind}
       onClick={onOpen}
       title={hint}
       aria-label={`Open ${label}`}
     >
-      <img
-        src="/folder.png"
-        alt=""
-        aria-hidden="true"
-        className="desk-icon__image"
-      />
+      <span className="desk-icon__art" aria-hidden="true">
+        <img
+          src="/folder.png"
+          alt=""
+          className="desk-icon__image"
+        />
+      </span>
 
       <span
   className="meta desk-icon__label"
-  style={{ fontSize: '10px' }}
+  style={{ fontSize: '11px', fontWeight: 700 }}
 >
   {label}
 </span>
