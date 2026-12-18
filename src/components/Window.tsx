@@ -108,16 +108,7 @@ export default function Window({
     onDragStart?.(event);
   };
 
-  const closeButton = (
-    <button
-      onClick={(event) => {
-        event.stopPropagation();
-        onClose();
-      }}
-      aria-label={`Close ${title}`}
-      className="traffic traffic--close"
-    />
-  );
+
 
   return (
     <>
@@ -191,10 +182,23 @@ export default function Window({
           }
           onPointerDown={handleDrag}
         >
-          <span className="flex shrink-0 items-center gap-[7px]">
-            {closeButton}
-            <span className="traffic traffic--min" aria-hidden="true" />
-            <span className="traffic traffic--zoom" aria-hidden="true" />
+          <span
+            role="button"
+            tabIndex={0}
+            aria-label={`Close ${title}`}
+            className="window-controls-close-zone flex shrink-0 items-center gap-[7px]"
+            onPointerDown={(event) => event.stopPropagation()}
+            onClick={onClose}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                onClose();
+              }
+            }}
+          >
+            <span className="traffic traffic--close" />
+            <span className="traffic traffic--min" />
+            <span className="traffic traffic--zoom" />
           </span>
 
           <span
@@ -214,10 +218,23 @@ export default function Window({
           }`}
           onPointerDown={handleDrag}
         >
-          <span className="flex shrink-0 items-center gap-[7px]">
-            {closeButton}
-            <span className="traffic traffic--min" aria-hidden="true" />
-            <span className="traffic traffic--zoom" aria-hidden="true" />
+          <span
+            role="button"
+            tabIndex={0}
+            aria-label={`Close ${title}`}
+            className="window-controls-close-zone flex shrink-0 items-center gap-[7px]"
+            onPointerDown={(event) => event.stopPropagation()}
+            onClick={onClose}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                onClose();
+              }
+            }}
+          >
+            <span className="traffic traffic--close" />
+            <span className="traffic traffic--min" />
+            <span className="traffic traffic--zoom" />
           </span>
 
           <span className="min-w-0 flex-1 text-center font-mono text-[11px] tracking-wide text-[#49313C]">

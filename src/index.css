@@ -413,7 +413,17 @@ body::after {
   transition: filter 160ms ease;
 }
 
-.traffic--close { background: #f2766d; }
+.traffic--close {
+  background: #f2766d;
+  position: relative;
+  z-index: 2;
+}
+
+.traffic--close::after {
+  content: "";
+  position: absolute;
+  inset: -6px 2px -6px -6px;
+}
 .traffic--min { background: #e9b95f; }
 .traffic--zoom { background: #7dbd82; }
 
@@ -434,17 +444,77 @@ button.traffic--close:hover {
   }
 }
 
-.no-scrollbar::-webkit-scrollbar {
-  width: 8px;
+@keyframes scrollbar-pearl-shimmer {
+  0% { background-position: 180% 50%, center; }
+  100% { background-position: -80% 50%, center; }
 }
 
-.no-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(36, 59, 131, 0.28);
-  border-radius: 99px;
+.no-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(211, 195, 220, .85) transparent;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  width: 9px;
 }
 
 .no-scrollbar::-webkit-scrollbar-track {
-  background: transparent;
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,.12),
+    rgba(224,216,237,.22),
+    rgba(255,255,255,.12)
+  );
+  border-radius: 99px;
+}
+
+.no-scrollbar::-webkit-scrollbar-thumb {
+  min-height: 42px;
+  border: 1px solid rgba(255,255,255,.92);
+  border-radius: 99px;
+  background:
+    linear-gradient(
+      112deg,
+      transparent 8%,
+      rgba(255,255,255,.88) 22%,
+      rgba(255,226,241,.72) 34%,
+      rgba(255,255,255,.9) 43%,
+      rgba(215,229,246,.72) 55%,
+      rgba(255,255,255,.82) 65%,
+      transparent 82%
+    ),
+    linear-gradient(
+      135deg,
+      #fffafd 0%,
+      #f1dce9 22%,
+      #dcd8ef 43%,
+      #dcecf0 62%,
+      #fff0d9 82%,
+      #fffafd 100%
+    );
+  background-size: 220% 100%, 100% 100%;
+  background-position: 180% 50%, center;
+  background-clip: padding-box;
+  box-shadow:
+    inset 1px 1px 2px rgba(255,255,255,.98),
+    inset -1px -1px 2px rgba(174,143,178,.22),
+    0 1px 3px rgba(114,91,117,.16),
+    0 0 5px rgba(255,222,240,.3);
+  animation: scrollbar-pearl-shimmer 8s ease-in-out infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar-thumb:hover {
+  filter: brightness(1.08) saturate(1.2);
+  box-shadow:
+    inset 1px 1px 2px white,
+    inset -1px -1px 2px rgba(174,143,178,.2),
+    0 0 7px rgba(220,210,241,.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .no-scrollbar::-webkit-scrollbar-thumb {
+    animation: none;
+  }
 }
 
 /* ---------------------------------------------------------------
@@ -2356,4 +2426,51 @@ a:not(.contact-page a):not(.desk-icon):hover {
   .desktop-folders .desk-icon__art::after {
     animation: none;
   }
+}
+
+
+/* OPAL DESKTOP POINTER */
+html, body {
+  cursor: url('/cursor-pearl.svg') 4 2, auto;
+}
+
+/* Pointing hand: clickable elements */
+a[href],
+button:not(:disabled),
+[role="button"],
+input[type="button"],
+input[type="submit"] {
+  cursor: url('/cursor-pearl-pointer.svg') 5 2, pointer;
+}
+
+/* Open hand: desktop window dragging only */
+.window .titlebar:not(.titlebar--static),
+.window .titlebar-modern:not(.titlebar--static),
+.window .textedit-titlebar:not(.titlebar--static) {
+  cursor: url('/cursor-pearl-hand.svg') 5 3, grab;
+}
+
+/* Clickable controls inside title bars keep the pointing hand */
+.window .titlebar button,
+.window .titlebar-modern button,
+.window .textedit-titlebar button {
+  cursor: url('/cursor-pearl-pointer.svg') 5 2, pointer;
+}
+
+/* Text entry */
+input:not([type="button"]):not([type="submit"]),
+textarea,
+[contenteditable="true"] {
+  cursor: text;
+}
+
+
+/* Entire traffic-light cluster is one forgiving close target. */
+.window-controls-close-zone {
+  position: relative;
+  z-index: 3;
+  padding: 5px 7px;
+  margin: -5px -7px;
+  cursor: url('/cursor-pearl-pointer.svg') 5 2, pointer;
+  touch-action: manipulation;
 }
