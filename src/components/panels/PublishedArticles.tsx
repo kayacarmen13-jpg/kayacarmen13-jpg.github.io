@@ -212,7 +212,41 @@ export default function PublishedArticles() {
           background: #f3f0ef;
           color: #171717;
           text-decoration: none;
-          transition: background .2s ease, transform .2s ease;
+          transition: transform .2s ease;
+          isolation: isolate;
+        }
+
+        /* A fleeting opal reflection, invisible at rest. */
+        .published-work .pa-article::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          z-index: 0;
+          pointer-events: none;
+          opacity: 0;
+          border: 1px solid rgba(255,255,255,.78);
+          background:
+            radial-gradient(
+              ellipse at 18% 12%,
+              rgba(255,255,255,.48) 0%,
+              transparent 48%
+            ),
+            linear-gradient(
+              125deg,
+              rgba(255,255,255,.12) 0%,
+              rgba(255,226,241,.32) 38%,
+              rgba(222,197,237,.30) 70%,
+              rgba(255,255,255,.20) 100%
+            );
+          box-shadow:
+            inset 0 1px 0 rgba(255,255,255,.7),
+            inset 0 -1px 0 rgba(190,169,205,.16);
+          transition: opacity .32s ease;
+        }
+
+        .published-work .pa-article > * {
+          position: relative;
+          z-index: 1;
         }
 
         .published-work .pa-article:nth-child(3n + 2) {
@@ -275,8 +309,11 @@ export default function PublishedArticles() {
         }
 
         .published-work .pa-article:hover {
-          background: #ead8e0;
           transform: translateY(-3px);
+        }
+
+        .published-work .pa-article:hover::before {
+          opacity: 1;
         }
 
         .published-work .pa-article:hover .pa-arrow {

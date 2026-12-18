@@ -54,8 +54,8 @@ export default function BusinessHome({ onOpen }: Props) {
           </article>
         </section>
         <div className="business-home__links">
+          <button className="business-home__link" onClick={() => onOpen('marketing')}>B2B & MARKETING <span>↗</span></button>
           <button className="business-home__link" onClick={() => onOpen('copydesk')}>BRAND & WEB COPY <span>↗</span></button>
-          <button className="business-home__link" onClick={() => onOpen('marketing')}>MARKETING & B2B WORK <span>↗</span></button>
           <button className="business-home__link" onClick={() => onOpen('letter')}>LET'S WORK TOGETHER <span>↗</span></button>
         </div>
         <p className="business-home__signature">CANDY APPLE — A CREATIVE WRITING & BRAND STUDIO BY KAYA CARMEN</p>

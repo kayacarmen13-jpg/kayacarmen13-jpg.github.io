@@ -54,7 +54,7 @@ export default function MobileShell({
     if (openId === 'editorial') {
       return <EditorialIndex onOpenArticle={(i) => setOpenId(`issue-${i}`)} />;
     }
-    if (openId === 'about') return <AboutPanel />;
+    if (openId === 'about') return <AboutPanel onOpen={setOpenId} />;
     if (openId === 'letter') return <LetterPanel />;
     if (openId === 'trash') return <TrashPanel />;
 

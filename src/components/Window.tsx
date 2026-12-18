@@ -1,4 +1,5 @@
 
+import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 
 type Props = {
@@ -42,6 +43,65 @@ export default function Window({
   const modern = chrome === 'modern' || about;
   const textedit = chrome === 'textedit';
 
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const scrollTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const isScrolling = useRef(false);
+  const [showScrollHint, setShowScrollHint] = useState(false);
+
+  useEffect(() => {
+    const body = bodyRef.current;
+    if (!body) return;
+
+    const updateHint = () => {
+      if (isScrolling.current) return;
+
+      const remaining = body.scrollHeight - body.clientHeight - body.scrollTop;
+      setShowScrollHint(remaining > 8);
+    };
+
+    const handleScroll = () => {
+      isScrolling.current = true;
+      setShowScrollHint(false);
+
+      if (scrollTimerRef.current) {
+        clearTimeout(scrollTimerRef.current);
+      }
+
+      scrollTimerRef.current = setTimeout(() => {
+        isScrolling.current = false;
+        updateHint();
+      }, 1200);
+    };
+
+    updateHint();
+
+    const resizeObserver = new ResizeObserver(updateHint);
+    resizeObserver.observe(body);
+    if (body.firstElementChild) {
+      resizeObserver.observe(body.firstElementChild);
+    }
+
+    const mutationObserver = new MutationObserver(updateHint);
+
+    mutationObserver.observe(body, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+    });
+
+    body.addEventListener('scroll', handleScroll, { passive: true });
+
+    return () => {
+      resizeObserver.disconnect();
+      mutationObserver.disconnect();
+      body.removeEventListener('scroll', handleScroll);
+
+      if (scrollTimerRef.current) {
+        clearTimeout(scrollTimerRef.current);
+      }
+    };
+  }, []);
+
   const handleDrag = (event: React.PointerEvent) => {
     if (!isDesktop) return;
     event.preventDefault();
@@ -60,6 +120,46 @@ export default function Window({
   );
 
   return (
+    <>
+      <style>{`
+        .window-scroll-hint {
+          position: sticky;
+          z-index: 20;
+          bottom: 12px;
+          left: 50%;
+          display: grid;
+          place-items: center;
+          width: 27px;
+          height: 27px;
+          margin: -39px auto 12px;
+          border: 1px solid rgba(205, 147, 177, .7);
+          border-radius: 50%;
+          background:
+            linear-gradient(135deg,
+              rgba(255,255,255,.98) 0%,
+              rgba(255,226,241,.96) 38%,
+              rgba(222,197,237,.94) 72%,
+              rgba(255,255,255,.98) 100%);
+          color: #b66f96;
+          font: 18px/1 Arial, sans-serif;
+          text-shadow: 0 1px 2px rgba(255,255,255,.95);
+          box-shadow:
+            inset 0 1px 2px rgba(255,255,255,.95),
+            0 2px 8px rgba(174, 112, 148, .17);
+          pointer-events: none;
+          animation: window-scroll-float 2.2s ease-in-out infinite;
+        }
+
+        @keyframes window-scroll-float {
+          0%, 100% { transform: translateY(0); opacity: .82; }
+          50% { transform: translateY(3px); opacity: 1; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .window-scroll-hint { animation: none; }
+        }
+      `}</style>
+
     <section
       ref={windowRef}
       onPointerDown={onFocus}
@@ -162,10 +262,21 @@ export default function Window({
       )}
 
       <div
-        className={`no-scrollbar min-h-0 flex-1 overflow-auto ${bodyClassName}`}
+        ref={bodyRef}
+        className={`no-scrollbar relative min-h-0 flex-1 overflow-auto ${bodyClassName}`}
       >
         {children}
+
+        {showScrollHint && (
+          <div
+            aria-hidden="true"
+            className="window-scroll-hint"
+          >
+            ↓
+          </div>
+        )}
       </div>
     </section>
+    </>
   );
 }

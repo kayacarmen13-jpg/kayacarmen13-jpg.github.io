@@ -1,6 +1,8 @@
 import { site } from '../../content';
 
-export default function AboutPanel() {
+type Props = { onOpen: (id: string) => void };
+
+export default function AboutPanel({ onOpen }: Props) {
   return (
     <main className="about-panel">
       <style>{`
@@ -45,6 +47,30 @@ export default function AboutPanel() {
 
         .about-panel * {
           box-sizing: border-box;
+        }
+
+        .about-panel .about-inline-link {
+          display: inline;
+          padding: 0;
+          border: 0;
+          border-bottom: 1px solid currentColor;
+          background: transparent;
+          color: inherit;
+          font: inherit;
+          font-weight: 700;
+          line-height: inherit;
+          cursor: pointer;
+          transition: color .18s ease, border-color .18s ease;
+        }
+
+        .about-panel .about-inline-link:hover {
+          color: #a65f7d;
+          border-color: #a65f7d;
+        }
+
+        .about-panel .about-inline-link:focus-visible {
+          outline: 2px solid #c88ba7;
+          outline-offset: 3px;
         }
 
         .about-panel .about-masthead {
@@ -394,9 +420,9 @@ export default function AboutPanel() {
       <section className="about-author">
         <div className="about-author-inner">
           <p className="about-author-bio">
-            Kaya Carmen is a Montréal-based writer who studied <span className="about-highlight about-highlight-lavender">Creative Writing at Concordia University</span>. She is currently working on her debut novel, <em className="about-highlight about-highlight-pink">Alpine, Texas</em>, a <span className="about-highlight about-highlight-butter">Southern Gothic literary thriller</span> exploring the uneasy consequences of our desire to aestheticize experience. Inspired by writers and filmmakers including <span className="about-highlight about-highlight-blue">Vladimir Nabokov, Fyodor Dostoevsky, David Lynch, Georges Bataille, and Gillian Flynn</span>, her work is interested in contradiction, identity, and existential philosophy.
+            Kaya Carmen is a Montréal-based writer who studied <span className="about-highlight about-highlight-lavender"><button type="button" className="about-inline-link" onClick={() => onOpen('editorial')}>Creative Writing</button> at Concordia University</span>. She is currently working on her debut novel, <em className="about-highlight about-highlight-pink"><button type="button" className="about-inline-link" onClick={() => onOpen('manuscript')}>Alpine, Texas</button></em>, a <span className="about-highlight about-highlight-butter">Southern Gothic literary thriller</span> exploring the uneasy consequences of our desire to aestheticize experience. Inspired by writers and filmmakers including <span className="about-highlight about-highlight-blue">Vladimir Nabokov, Fyodor Dostoevsky, David Lynch, Georges Bataille, and Gillian Flynn</span>, her work is interested in contradiction, identity, and existential philosophy.
             <br /><br />
-            She writes <em className="about-highlight about-highlight-lavender">Rotten Angel</em>, a Substack publishing essays on film, literature, beauty, and the grotesque. Alongside her independent writing, she works as a <span className="about-highlight about-highlight-pink">writer and editor at a B2B marketing agency</span>, bringing together editorial instinct, research, and strategic communication.
+            She writes <em className="about-highlight about-highlight-lavender"><a className="about-inline-link" href="https://cherrycokegirl33.substack.com/" target="_blank" rel="noreferrer">Rotten Angel</a></em>, a Substack publishing essays on film, literature, beauty, and the grotesque. Alongside her independent writing, she works as a <span className="about-highlight about-highlight-pink">writer and editor at a <button type="button" className="about-inline-link" onClick={() => onOpen('marketing')}>B2B marketing</button> agency</span>, bringing together editorial instinct, research, and strategic communication.
           </p>
         </div>
       </section>

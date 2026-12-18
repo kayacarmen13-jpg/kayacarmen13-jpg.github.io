@@ -1584,16 +1584,21 @@ button.traffic--close:hover {
   pointer-events: none;
   background: linear-gradient(
     112deg,
-    transparent 25%,
-    rgba(255, 255, 255, .08) 38%,
-    rgba(255, 255, 255, .82) 48%,
-    rgba(255, 232, 244, .48) 53%,
-    rgba(255, 255, 255, .08) 62%,
-    transparent 75%
+    transparent 12%,
+    rgba(255, 255, 255, .06) 24%,
+    rgba(255, 190, 222, .34) 36%,
+    rgba(255, 245, 251, .48) 43%,
+    rgba(205, 190, 255, .42) 50%,
+    rgba(184, 224, 239, .34) 57%,
+    rgba(255, 231, 190, .28) 64%,
+    rgba(255, 255, 255, .08) 74%,
+    transparent 88%
   );
-  background-size: 240% 100%;
+  background-size: 260% 100%;
   background-position: 180% 50%;
-  opacity: .18;
+  mix-blend-mode: screen;
+  opacity: .25;
+  filter: saturate(1.2);
   -webkit-mask: url('/folder.png') center / contain no-repeat;
   mask: url('/folder.png') center / contain no-repeat;
   animation: folder-pearl-shimmer 8s ease-in-out infinite;
@@ -1602,7 +1607,8 @@ button.traffic--close:hover {
 
 .desktop-folders .desk-icon:hover .desk-icon__art::after,
 .desktop-folders .desk-icon[data-open='true'] .desk-icon__art::after {
-  opacity: .55;
+  opacity: .58;
+  filter: saturate(1.3) brightness(1.02);
   animation-duration: 3.5s;
 }
 
@@ -1825,7 +1831,7 @@ button.traffic--close:hover {
   backdrop-filter: blur(18px) saturate(1.2);
   -webkit-backdrop-filter: blur(18px) saturate(1.2);
   font-family: Arial, Helvetica, sans-serif;
-  animation: mac-message-notification-life 5.8s ease-in-out both;
+  animation: mac-message-notification-life 3.8s ease-in-out both;
 }
 
 .mac-message-avatar-wrap {
@@ -1872,17 +1878,17 @@ button.traffic--close:hover {
     opacity: 0;
     transform: translate3d(22px, -7px, 0);
   }
-  10% {
+  12% {
     opacity: 1;
     transform: translate3d(0, 0, 0);
   }
-  82% {
+  68% {
     opacity: 1;
     transform: translate3d(0, 0, 0);
   }
   100% {
     opacity: 0;
-    transform: translate3d(18px, -5px, 0);
+    transform: translate3d(12px, -4px, 0);
   }
 }
 
@@ -1896,3 +1902,246 @@ button.traffic--close:hover {
 
 
 
+
+
+/* ---------------------------------------------------------------
+   MOTHER OF PEARL — glassy folder and button interactions
+   --------------------------------------------------------------- */
+
+/* The folder itself catches a soft opalescent highlight when pressed. */
+.desktop-folders .desk-icon {
+  transition: transform 180ms ease;
+}
+
+.desktop-folders .desk-icon:active {
+  transform: translateY(-1px) scale(.975);
+}
+
+.desktop-folders .desk-icon__art {
+  transition: transform 160ms ease, filter 180ms ease;
+}
+
+.desktop-folders .desk-icon:active .desk-icon__art {
+  transform: scale(.97);
+  filter: brightness(.98);
+}
+
+/* A tiny glass-key press for ordinary buttons and tabs. */
+button:not(.traffic--close):not(.traffic--min):not(.traffic--zoom):not(.desk-icon) {
+  transition:
+    transform 140ms cubic-bezier(.2, .75, .3, 1),
+    filter 180ms ease;
+}
+
+button:not(.traffic--close):not(.traffic--min):not(.traffic--zoom):not(.desk-icon):hover {
+  filter: drop-shadow(0 2px 5px rgba(226, 170, 202, .16));
+}
+
+button:not(.traffic--close):not(.traffic--min):not(.traffic--zoom):not(.desk-icon):active {
+  transform: translateY(1px) scale(.985);
+  filter:
+    drop-shadow(0 1px 2px rgba(190, 137, 169, .12))
+    brightness(.985);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button:not(.traffic--close):not(.traffic--min):not(.traffic--zoom):not(.desk-icon) {
+    transition: none;
+  }
+}
+
+
+/* ---------------------------------------------------------------
+   MOTHER OF PEARL — small opalescent interface details
+   --------------------------------------------------------------- */
+
+/* Remove the pink hover shadow; preserve the glass-key press. */
+button:not(.traffic--close):not(.traffic--min):not(.traffic--zoom):not(.desk-icon):hover {
+  filter: none;
+}
+
+/* A tiny glint built into modern window titlebars. */
+.titlebar-modern {
+  position: relative;
+}
+
+.window--focused .titlebar-modern::after {
+  content: "";
+  position: absolute;
+  right: 57px;
+  top: 50%;
+  width: 19px;
+  height: 19px;
+  transform: translateY(-50%) rotate(45deg);
+  pointer-events: none;
+  border-radius: 5px 2px 5px 2px;
+  background:
+    radial-gradient(ellipse at 32% 27%, rgba(255,255,255,.98) 0 9%, transparent 38%),
+    linear-gradient(135deg,
+      #fffafd 0%,
+      #f4d9e9 24%,
+      #d8c9ef 46%,
+      #c5e5ed 66%,
+      #fff0d9 84%,
+      #fffafd 100%);
+  border: 1px solid rgba(255,255,255,.9);
+  box-shadow:
+    inset 1px 1px 2px rgba(255,255,255,.95),
+    inset -1px -1px 2px rgba(174,139,177,.28),
+    0 1px 2px rgba(114,91,117,.22),
+    0 0 5px rgba(255,222,240,.55);
+  animation: pearl-glint 3.8s ease-in-out infinite;
+}
+
+.window--focused .titlebar-modern::before {
+  content: "";
+  position: absolute;
+  right: 62px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, white, #f4d9e9 42%, #c8b9e0 75%);
+  box-shadow: 0 0 5px rgba(255,220,241,.75);
+  pointer-events: none;
+}
+
+@keyframes pearl-glint {
+  0%, 100% { opacity: .62; filter: brightness(.96); }
+  50% { opacity: 1; filter: brightness(1.22); }
+}
+
+/* A little pearl marker on the selected browser tab. */
+.creative-page__tab,
+.business-workspace__tab {
+  position: relative;
+}
+
+.creative-page__tab[aria-selected="true"]::after,
+.business-workspace__tab[aria-selected="true"]::after {
+  content: "✧";
+  display: inline-block;
+  margin-left: 7px;
+  vertical-align: 1px;
+  font: 12px/1 Georgia, serif;
+  color: #d89cbd;
+  text-shadow:
+    0 0 2px white,
+    1px 0 4px rgba(205,185,239,.9),
+    -1px 0 4px rgba(255,190,220,.8);
+  animation: pearl-glint 3.8s ease-in-out infinite;
+}
+
+.creative-page__tab[aria-selected="true"],
+.business-workspace__tab[aria-selected="true"] {
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.82),
+    inset 0 -1px 0 rgba(222,190,220,.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .window--focused .titlebar-modern::after,
+  .window--focused .titlebar-modern::before,
+  .creative-page__tab[aria-selected="true"]::after,
+  .business-workspace__tab[aria-selected="true"]::after {
+    animation: none;
+  }
+}
+
+
+/* Small mother-of-pearl heart set into the Contact desktop folder */
+.desktop-folders .contact-folder-pearl {
+  position: absolute;
+  z-index: 4;
+  top: 4px;
+  right: 1px;
+  display: grid;
+  width: 19px;
+  height: 19px;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.95);
+  border-radius: 50%;
+  color: #e7c6df;
+  background:
+    radial-gradient(circle at 32% 24%, #fff 0 9%, transparent 34%),
+    linear-gradient(135deg, #fffafd 0%, #f2d9e9 35%, #dcd4f0 65%, #d9edf0 100%);
+  box-shadow:
+    inset 0 1px 2px rgba(255,255,255,.98),
+    inset 0 -1px 2px rgba(174,143,178,.2),
+    0 1px 4px rgba(104,76,104,.22),
+    0 0 7px rgba(255,224,242,.55);
+  transform: rotate(-9deg);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.desktop-folders .contact-folder-pearl svg {
+  width: 13px;
+  height: 13px;
+  filter: drop-shadow(0 1px 1px rgba(151,111,151,.2));
+}
+
+.desktop-folders .desk-icon[data-kind='letter']:hover .contact-folder-pearl {
+  transform: rotate(0deg) scale(1.1);
+  box-shadow:
+    inset 0 1px 2px white,
+    0 1px 5px rgba(104,76,104,.2),
+    0 0 9px rgba(255,224,242,.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desktop-folders .contact-folder-pearl {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------
+   OPAL HOVER — a fleeting mother-of-pearl finish across the site
+   Contact keeps its own, more pronounced treatment.
+   --------------------------------------------------------------- */
+
+/* Ordinary buttons: a soft porcelain lift, not a pink glow. */
+button:not(.traffic--close):not(.traffic--min):not(.traffic--zoom):not(.desk-icon):not(.contact-page__tab):not(.contact-page__top-action):not(.contact-page__email):hover {
+  background-color: rgba(255, 255, 255, .3);
+  outline: 1px solid rgba(218, 195, 222, .28);
+  outline-offset: -1px;
+  filter: saturate(1.08) brightness(1.015);
+}
+
+/* Preserve the existing tactile press when a button is clicked. */
+button:not(.traffic--close):not(.traffic--min):not(.traffic--zoom):not(.desk-icon):active {
+  outline-color: rgba(218, 195, 222, .38);
+}
+
+/* Text links catch just a little reflected light. */
+a:not(.contact-page a):not(.desk-icon):hover {
+  text-shadow:
+    0 0 1px rgba(255,255,255,.95),
+    0 0 7px rgba(222,202,235,.38);
+}
+
+/* Editorial and directory cards get a porcelain surface on hover. */
+.directory-panel__card:hover {
+  background-color: rgba(255, 252, 255, .92);
+  outline: 1px solid rgba(221, 199, 224, .38);
+  outline-offset: -1px;
+}
+
+/* Browser tabs: a faint sheen without disturbing the pearl marker. */
+.creative-page__tab:hover,
+.business-workspace__tab:hover {
+  background-color: rgba(255, 255, 255, .36);
+}
+
+/* Keep Contact's own opalescent buttons and the desktop folder treatment
+   independent of the general hover language. */
+.contact-page a:hover {
+  text-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a,
+  button {
+    transition-duration: 0s !important;
+  }
+}

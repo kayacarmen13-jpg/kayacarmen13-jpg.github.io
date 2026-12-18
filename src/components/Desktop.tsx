@@ -10,7 +10,6 @@ import EditorialIndex from './panels/EditorialIndex';
 import Article from './panels/Article';
 import AboutPanel from './panels/AboutPanel';
 import LetterPanel from './panels/LetterPanel';
-import Forgiveness from './panels/Forgiveness';
 import ManuscriptPanel from './panels/ManuscriptPanel';
 import CampaignPost from './panels/CampaignPost';
 import BusinessWorkspace, { type BusinessTab } from './panels/BusinessWorkspace';
@@ -43,7 +42,6 @@ const SIZES: Record<string, { title: string; w: number; h: number }> = {
   editorial: { title: 'editorial', w: 720, h: 900 },
   about: { title: 'about_kaya', w: 580, h: 590 },
   letter: { title: 'correspondence', w: 600, h: 540 },
-  forgiveness: { title: 'forgiveness.txt', w: 430, h: 230 },
   ...Object.fromEntries(
     issues.map((issue, i) => [
       `issue-${i}`,
@@ -146,9 +144,7 @@ export default function Desktop({
           ? Math.max(8, (deskW - w) / 2 + 234)
           : id === 'business-directory' || id === 'creative-directory'
             ? Math.max(8, Math.min(deskW - w - 8, (deskW - w) / 2 + 234))
-            : id === 'forgiveness'
-              ? 24
-              : id === 'editorial'
+            : id === 'editorial'
                 ? Math.max(8, (deskW - w) / 2 + 120)
                 : id === 'copydesk' || id === 'marketing'
                   ? Math.max(8, (deskW - w) / 2)
@@ -163,9 +159,7 @@ export default function Desktop({
       const y =
         id === 'home' || id === 'business-directory' || id === 'creative-directory'
           ? Math.max(8, (deskH - h) / 2)
-          : id === 'forgiveness'
-            ? Math.max(8, deskH - h - 24)
-            : id === 'editorial' || id === 'copydesk' || id === 'marketing'
+          : id === 'editorial' || id === 'copydesk' || id === 'marketing'
               ? 8
               : Math.max(8, Math.min(80 + offset, deskH - h - 16));
 
@@ -178,9 +172,8 @@ export default function Desktop({
     open('business-directory');
   };
 
-  // Start with the Forgiveness document behind the About window.
+  // Open About on the desktop at startup.
   useEffect(() => {
-    open('forgiveness');
     open('about');
   }, [open]);
 
@@ -309,8 +302,15 @@ export default function Desktop({
       return <EditorialIndex onOpenArticle={(i) => open(`issue-${i}`)} />;
     }
 
-    if (id === 'forgiveness') return <Forgiveness />;
-    if (id === 'about') return <AboutPanel />;
+    if (id === 'about') {
+      return (
+        <AboutPanel
+          onOpen={(target) =>
+            target === 'marketing' ? openBusinessTab('marketing') : open(target)
+          }
+        />
+      );
+    }
     if (id === 'letter') return <LetterPanel />;
 
     const match = id.match(/^issue-(\d+)$/);
@@ -493,7 +493,8 @@ export default function Desktop({
                 <span className="text-[10px] text-[#827780]">now</span>
               </div>
               <p className="mt-1 mb-0 text-[12px] leading-[1.45] text-[#393139]">
-                are you looking at my macbook?! haha, kidding. enjoy! &lt;3
+                <em className="font-bold">ARE YOU LOOKING AT MY MACBOOK!?!?!</em>{" "}
+                Kidding, enjoy 💝
               </p>
             </div>
 
@@ -528,6 +529,7 @@ export default function Desktop({
             onOpen={() => open('letter')} />
         </div>
 
+
         {/* Windows */}
         {wins.map((win) => (
           <Window
@@ -549,8 +551,9 @@ export default function Desktop({
             chrome={
               win.id === 'about' || win.id === 'home'
                 ? 'about'
-                : win.id === 'forgiveness' ||
-                    win.id === 'business-directory' ||
+                : win.id === 'business-directory' ||
+                    win.id === 'creative-directory' ||
+                    win.id === 'letter' ||
                     win.id.startsWith('campaign-') ||
                     win.id.startsWith('issue-')
                   ? 'modern'

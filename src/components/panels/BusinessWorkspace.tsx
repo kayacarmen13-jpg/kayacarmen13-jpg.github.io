@@ -17,8 +17,8 @@ export default function BusinessWorkspace({
 }) {
   const tabs: { id: BusinessTab; label: string }[] = [
     { id: 'overview', label: 'OVERVIEW' },
+    { id: 'marketing', label: 'B2B & MARKETING' },
     { id: 'copydesk', label: 'BRAND & WEB COPY' },
-    { id: 'marketing', label: 'MARKETING & B2B' },
   ];
 
   return (

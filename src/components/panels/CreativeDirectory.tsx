@@ -1,3 +1,5 @@
+import { useState } from 'react';
+
 type Props = { onOpen: (id: string) => void; onBack?: () => void };
 
 const essays = [
@@ -8,6 +10,8 @@ const essays = [
 ];
 
 export default function CreativeDirectory({ onOpen, onBack }: Props) {
+  const [activeTab, setActiveTab] = useState<'writing' | 'alpine'>('writing');
+
   return (
     <main className="creative-page">
       <style>{`
@@ -168,6 +172,52 @@ export default function CreativeDirectory({ onOpen, onBack }: Props) {
           text-align: right;
           text-transform: uppercase;
         }
+        .creative-page__tabs {
+          display: flex;
+          align-items: flex-end;
+          gap: 5px;
+          margin: 24px 0 0;
+          border-bottom: 1px solid #d9c7cf;
+        }
+
+        .creative-page__tab {
+          position: relative;
+          padding: 12px 17px 11px;
+          border: 1px solid #d9c7cf;
+          border-bottom: 0;
+          border-radius: 8px 8px 0 0;
+          background: linear-gradient(180deg, #f5e9ee 0%, #eddee5 100%);
+          color: #806b75;
+          cursor: pointer;
+          font: 700 9px/1.2 "Portfolio Arial Narrow", "Arial Narrow", Arial, sans-serif;
+          letter-spacing: .10em;
+          text-transform: uppercase;
+          transition: background 180ms ease, color 180ms ease;
+        }
+
+        .creative-page__tab[aria-selected="true"] {
+          z-index: 2;
+          margin-bottom: -1px;
+          padding-top: 14px;
+          padding-bottom: 12px;
+          background: #fff;
+          color: #171717;
+        }
+
+        .creative-page__tab:hover {
+          background: linear-gradient(180deg, #fff8fb 0%, #f7eaf0 100%);
+          color: #a65f7d;
+        }
+
+        .creative-page__tab:focus-visible {
+          outline: 2px solid #c88ba7;
+          outline-offset: 2px;
+        }
+
+        .creative-page__tab-content {
+          padding-top: 24px;
+        }
+
         .creative-page__essay-list {
           border-top: 1px solid #e1d9d7;
         }
@@ -305,6 +355,8 @@ export default function CreativeDirectory({ onOpen, onBack }: Props) {
           .creative-page { padding: 21px 18px 27px; }
           .creative-page__navigation { gap: 15px; }
           .creative-page__hero { padding-top: 17px; }
+          .creative-page__tabs { margin-top: 20px; }
+          .creative-page__tab { padding-right: 12px; padding-left: 12px; }
           .creative-page__intro { font-size: 18px; }
           .creative-page__alpine-image { max-height: 280px; }
           .creative-page__alpine-content { padding: 19px 0 5px; }
@@ -315,36 +367,34 @@ export default function CreativeDirectory({ onOpen, onBack }: Props) {
         }
       `}</style>
 
-      <div className="creative-page__topline">
-        <span>MACINTOSH HD / EDITORIAL &amp; CREATIVE</span>
-        <span>FICTION · ESSAYS · CRITICISM</span>
-      </div>
-
       <div className="creative-page__back-row">
         <button type="button" onClick={onBack} aria-label="Return to desktop">
           ← DESKTOP
         </button>
       </div>
 
-      <nav className="creative-page__navigation" aria-label="Creative work">
+      <nav className="creative-page__tabs" role="tablist" aria-label="Creative work">
         <button
-          className="creative-page__folder"
-          onClick={() => onOpen('editorial')}
-          aria-label="Open published writing"
+          type="button"
+          role="tab"
+          id="creative-tab-writing"
+          aria-selected={activeTab === 'writing'}
+          aria-controls="creative-panel-writing"
+          className="creative-page__tab"
+          onClick={() => setActiveTab('writing')}
         >
-          <img src="/folder.png" alt="" />
-          <span>PUBLISHED WRITING</span>
-          <small>Essays &amp; criticism</small>
+          PUBLISHED WRITING
         </button>
-
         <button
-          className="creative-page__folder"
-          onClick={() => onOpen('manuscript')}
-          aria-label="Open Alpine, Texas manuscript"
+          type="button"
+          role="tab"
+          id="creative-tab-alpine"
+          aria-selected={activeTab === 'alpine'}
+          aria-controls="creative-panel-alpine"
+          className="creative-page__tab"
+          onClick={() => setActiveTab('alpine')}
         >
-          <img src="/folder.png" alt="" />
-          <span>ALPINE, TEXAS</span>
-          <small>Novel manuscript</small>
+          ALPINE, TEXAS
         </button>
       </nav>
 
@@ -364,7 +414,13 @@ export default function CreativeDirectory({ onOpen, onBack }: Props) {
         </p>
       </header>
 
-      <section className="creative-page__work">
+      {activeTab === 'writing' && (
+      <section
+        className="creative-page__tab-content creative-page__work"
+        id="creative-panel-writing"
+        role="tabpanel"
+        aria-labelledby="creative-tab-writing"
+      >
         <div className="creative-page__section-head">
           <p className="creative-page__section-label">01 / PUBLISHED WRITING</p>
           <span className="creative-page__section-note">Essays · Culture · Film · Literature</span>
@@ -386,8 +442,15 @@ export default function CreativeDirectory({ onOpen, onBack }: Props) {
           ))}
         </div>
       </section>
+      )}
 
-      <section className="creative-page__alpine">
+      {activeTab === 'alpine' && (
+      <section
+        className="creative-page__tab-content creative-page__alpine"
+        id="creative-panel-alpine"
+        role="tabpanel"
+        aria-labelledby="creative-tab-alpine"
+      >
         <img
           className="creative-page__alpine-image"
           src="/wallpaper.jpg"
@@ -413,6 +476,7 @@ export default function CreativeDirectory({ onOpen, onBack }: Props) {
           </button>
         </div>
       </section>
+      )}
 
       <footer className="creative-page__closing">
         <div>

@@ -475,6 +475,99 @@ export default function LetterPanel() {
             padding: 15px 20px;
           }
         }
+
+        /* Contact: porcelain and mother-of-pearl finish */
+        .contact-page {
+          position: relative;
+          isolation: isolate;
+          background:
+            radial-gradient(ellipse at 92% 4%, rgba(232, 211, 245, .34), transparent 34%),
+            radial-gradient(ellipse at 4% 32%, rgba(255, 218, 235, .42), transparent 38%),
+            radial-gradient(ellipse at 82% 88%, rgba(205, 231, 240, .24), transparent 34%),
+            linear-gradient(145deg, #fffefd 0%, #fffafd 48%, #fbf9ff 100%);
+        }
+
+        .contact-page__top-action,
+        .contact-page__email,
+        .contact-page__links a {
+          border: 1px solid rgba(205, 174, 198, .55);
+          border-radius: 7px;
+          background:
+            linear-gradient(125deg,
+              rgba(255,255,255,.98) 0%,
+              rgba(250,226,239,.92) 34%,
+              rgba(231,224,246,.88) 63%,
+              rgba(224,241,245,.9) 100%);
+          color: #332b34;
+          box-shadow:
+            inset 0 1px 0 rgba(255,255,255,.98),
+            0 2px 7px rgba(143,112,143,.09);
+          transition: transform 150ms ease, box-shadow 180ms ease, filter 180ms ease;
+        }
+
+        .contact-page__top-action:hover,
+        .contact-page__email:hover,
+        .contact-page__links a:hover {
+          background:
+            linear-gradient(125deg,
+              #fff 0%,
+              #f8e3ef 38%,
+              #ebe5f7 70%,
+              #e5f2f5 100%);
+          color: #332b34;
+          box-shadow:
+            inset 0 1px 0 white,
+            0 3px 10px rgba(174,139,171,.15);
+        }
+
+        .contact-page__tabs {
+          gap: 7px;
+          border-bottom: 1px solid rgba(190,166,186,.35);
+        }
+
+        .contact-page__tab {
+          border: 1px solid transparent;
+          border-radius: 7px 7px 0 0;
+          background: rgba(246,239,245,.58);
+          color: #827783;
+        }
+
+        .contact-page__tab[aria-selected="true"] {
+          border-color: rgba(210,187,207,.5);
+          background: linear-gradient(135deg, #fff 0%, #fff8fc 55%, #f7f5fc 100%);
+          box-shadow: inset 0 1px 0 white, 0 -2px 8px rgba(228,207,225,.12);
+          color: #332b34;
+        }
+
+        .contact-page__tab:hover,
+        .contact-page__tab[aria-selected="true"]:hover {
+          background: linear-gradient(135deg, #fff 0%, #f9eaf3 55%, #f1edf9 100%);
+          color: #665264;
+        }
+
+        .contact-page__highlight-pink {
+          background: linear-gradient(110deg, #f8e1ec, #f4e5f1);
+        }
+
+        .contact-page__highlight-lavender {
+          background: linear-gradient(110deg, #eee8f7, #e8e9f6);
+        }
+
+        .contact-page__highlight-blue {
+          background: linear-gradient(110deg, #e3f0f4, #edf4f5);
+        }
+
+        .contact-page__highlight-butter {
+          background: linear-gradient(110deg, #f8f0d9, #f8eedf);
+        }
+
+        .contact-page__services,
+        .contact-page__links,
+        .contact-page__invitation,
+        .contact-page__footer {
+          border-color: rgba(177,157,172,.27);
+        }
+
       `}</style>
 
       <div className="contact-page__top">
