@@ -86,29 +86,67 @@ export default function AboutPanel({ onOpen }: Props) {
         }
 
         .about-panel .about-hero {
-          padding: 34px 36px 24px;
+          padding: 28px 36px 14px;
+        }
+
+        @keyframes about-pearl-shimmer {
+          0%, 72%, 100% {
+            background-position: 0% 50%;
+          }
+          88% {
+            background-position: 100% 50%;
+          }
         }
 
         .about-panel .about-philosophy {
-          max-width: 1000px;
+          max-width: 1100px;
           margin: 0;
           font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-          font-size: clamp(24px, 3vw, 38px);
+          font-size: clamp(36px, 5vw, 58px);
           font-weight: 700;
-          line-height: 1.12;
+          line-height: 1.02;
           letter-spacing: -.075em;
           text-wrap: balance;
         }
 
         .about-panel .about-headline-italic {
+          display: block;
+          width: fit-content;
           font-family: "Portfolio Caslon", Georgia, serif;
           font-style: italic;
           font-weight: 400;
           letter-spacing: -.045em;
+          background-image: linear-gradient(
+            110deg,
+            #d98eaf 0%,
+            #e8b4ca 20%,
+            #f4d9e5 32%,
+            #e4a9c2 44%,
+            #f2d2df 54%,
+            #d98eaf 68%,
+            #e9b7cc 82%,
+            #d98eaf 100%
+          );
+          background-size: 240% 100%;
+          background-position: 0% 50%;
+          -webkit-background-clip: text;
+          background-clip: text;
+          -webkit-text-fill-color: transparent;
+          filter:
+            drop-shadow(0 -1px 1px rgba(255, 255, 255, .65))
+            drop-shadow(0 1px 0 rgba(174, 91, 128, .25))
+            drop-shadow(0 3px 5px rgba(190, 117, 151, .15));
+          animation: about-pearl-shimmer 12s ease-in-out infinite;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .about-panel .about-headline-italic {
+            animation: none;
+          }
         }
 
         .about-panel .about-author {
-          padding: 24px 36px 34px;
+          padding: 14px 36px 24px;
         }
 
         .about-panel .about-author-inner {
@@ -116,10 +154,10 @@ export default function AboutPanel({ onOpen }: Props) {
         }
 
         .about-panel .about-author-bio {
-          max-width: 940px;
+          max-width: 1000px;
           margin: 0;
           font-size: clamp(19px, 2.1vw, 23px);
-          line-height: 1.55;
+          line-height: 1.45;
         }
 
         .about-panel .about-author-bio em {
@@ -343,11 +381,11 @@ export default function AboutPanel({ onOpen }: Props) {
           }
 
           .about-panel .about-philosophy {
-            font-size: clamp(35px, 9vw, 48px);
+            font-size: clamp(36px, 9vw, 52px);
           }
 
           .about-panel .about-author {
-            padding: 18px 20px 27px;
+            padding: 14px 20px 22px;
           }
 
           .about-panel .about-author-bio {
@@ -412,25 +450,25 @@ export default function AboutPanel({ onOpen }: Props) {
 
       <section className="about-hero">
         <h1 className="about-philosophy">
-          Writing that <span className="about-headline-italic">moves people.</span>
+          WRITING THAT
+          <span className="about-headline-italic">MOVES PEOPLE.</span>
         </h1>
       </section>
 
       <section className="about-author">
         <div className="about-author-inner">
           <p className="about-author-bio">
-            Kaya Carmen is a Montréal-based writer and editor working across
-            <span className="about-highlight about-highlight-lavender"> B2B content, brand messaging, and editorial copy</span>.
-            She combines strategic thinking with a strong editorial sensibility to help businesses develop distinctive brand voices,
-            communicate complex ideas clearly, and create content that builds trust, engages audiences, and drives growth.
+            Kaya Carmen is a Montréal-based
+            <span className="about-highlight about-highlight-lavender"> writer and editor</span> creating editorial,
+            <span className="about-highlight about-highlight-pink"> SEO-driven content</span> and
+            <span className="about-highlight about-highlight-blue"> brand messaging</span> for businesses with a distinct identity.
+            She combines thoughtful research and strategic thinking with a
+            <span className="about-highlight about-highlight-butter">sharp instinct for language</span> to make complex ideas compelling.
           </p>
 
-          <p className="about-author-bio" style={{ marginTop: '20px' }}>
-            With experience spanning industries including
-            <span className="about-highlight about-highlight-pink"> fitness, fintech, automotive, insurance, and education</span>,
-            she brings research, storytelling, and an instinct for language to every project.
-            Her approach is equal parts <span className="about-highlight about-highlight-butter">style and substance</span>:
-            thoughtful writing with a clear purpose and a point of view.
+          <p className="about-author-bio" style={{ marginTop: '14px' }}>
+            Every piece has a purpose: to earn attention, build
+            <span className="about-highlight about-highlight-pink"> genuine trust</span>, and drive action.
           </p>
         </div>
       </section>
@@ -480,8 +518,11 @@ export default function AboutPanel({ onOpen }: Props) {
         <p className="about-bio">
           Inspired by writers and filmmakers including
           <span className="about-highlight about-highlight-blue"> Vladimir Nabokov, Fyodor Dostoevsky, David Lynch, Georges Bataille, and Gillian Flynn</span>,
-          her creative work is interested in contradiction, identity, beauty, and existential philosophy.
-          She also writes <em className="about-highlight about-highlight-lavender">Rotten Angel</em>,
+          her creative work is interested in <span className="about-highlight about-highlight-pink">contradiction</span>,
+          <span className="about-highlight about-highlight-lavender"> identity</span>,
+          <span className="about-highlight about-highlight-butter"> beauty</span>, and
+          <span className="about-highlight about-highlight-blue"> existential philosophy</span>.
+          She also writes <em className="about-highlight about-highlight-pink">Rotten Angel</em>,
           a Substack publishing essays on film, literature, beauty, and the grotesque.
         </p>
 
