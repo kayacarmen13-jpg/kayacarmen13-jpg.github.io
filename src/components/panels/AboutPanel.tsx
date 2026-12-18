@@ -412,17 +412,25 @@ export default function AboutPanel({ onOpen }: Props) {
 
       <section className="about-hero">
         <h1 className="about-philosophy">
-          I don't believe in separating style from substance. Nothing
-          meaningful is without <span className="about-headline-italic">beauty.</span>
+          Writing that <span className="about-headline-italic">moves people.</span>
         </h1>
       </section>
 
       <section className="about-author">
         <div className="about-author-inner">
           <p className="about-author-bio">
-            Kaya Carmen is a Montréal-based writer who studied <span className="about-highlight about-highlight-lavender"><button type="button" className="about-inline-link" onClick={() => onOpen('editorial')}>Creative Writing</button> at Concordia University</span>. She is currently working on her debut novel, <em className="about-highlight about-highlight-pink"><button type="button" className="about-inline-link" onClick={() => onOpen('manuscript')}>Alpine, Texas</button></em>, a <span className="about-highlight about-highlight-butter">Southern Gothic literary thriller</span> exploring the uneasy consequences of our desire to aestheticize experience. Inspired by writers and filmmakers including <span className="about-highlight about-highlight-blue">Vladimir Nabokov, Fyodor Dostoevsky, David Lynch, Georges Bataille, and Gillian Flynn</span>, her work is interested in contradiction, identity, and existential philosophy.
-            <br /><br />
-            She writes <em className="about-highlight about-highlight-lavender"><a className="about-inline-link" href="https://cherrycokegirl33.substack.com/" target="_blank" rel="noreferrer">Rotten Angel</a></em>, a Substack publishing essays on film, literature, beauty, and the grotesque. Alongside her independent writing, she works as a <span className="about-highlight about-highlight-pink">writer and editor at a <button type="button" className="about-inline-link" onClick={() => onOpen('marketing')}>B2B marketing</button> agency</span>, bringing together editorial instinct, research, and strategic communication.
+            Kaya Carmen is a Montréal-based writer and editor working across
+            <span className="about-highlight about-highlight-lavender"> B2B content, brand messaging, and editorial copy</span>.
+            She combines strategic thinking with a strong editorial sensibility to help businesses develop distinctive brand voices,
+            communicate complex ideas clearly, and create content that builds trust, engages audiences, and drives growth.
+          </p>
+
+          <p className="about-author-bio" style={{ marginTop: '20px' }}>
+            With experience spanning industries including
+            <span className="about-highlight about-highlight-pink"> fitness, fintech, automotive, insurance, and education</span>,
+            she brings research, storytelling, and an instinct for language to every project.
+            Her approach is equal parts <span className="about-highlight about-highlight-butter">style and substance</span>:
+            thoughtful writing with a clear purpose and a point of view.
           </p>
         </div>
       </section>
@@ -455,13 +463,26 @@ export default function AboutPanel({ onOpen }: Props) {
       </section>
 
       <section className="about-beyond">
-        <h2 className="about-section-heading">BEYOND THE KEYBOARD</h2>
+        <h2 className="about-philosophy">
+          I don't believe in separating style from substance. Nothing meaningful is without
+          <span className="about-headline-italic"> beauty.</span>
+        </h2>
+
+        <p className="about-bio" style={{ marginTop: '28px' }}>
+          Outside her commercial work, Kaya studied
+          <span className="about-highlight about-highlight-lavender"> Creative Writing at Concordia University</span>
+          and is currently working on her debut novel,
+          <em className="about-highlight about-highlight-pink"> Alpine, Texas</em>,
+          a <span className="about-highlight about-highlight-butter">Southern Gothic literary thriller</span>
+          exploring the uneasy consequences of our desire to aestheticize experience.
+        </p>
 
         <p className="about-bio">
-          Beyond the keyboard, I love reading <span className="about-highlight about-highlight-lavender">Russian literature</span>,
-          travelling (<span className="about-highlight about-highlight-pink">Prague</span> is my current favourite place),
-          watching <span className="about-highlight about-highlight-blue">experimental cinema</span> or re-watching <span className="about-highlight about-highlight-butter about-bio-emphasis">Twin Peaks</span>,
-          working on my novel, and spending time with loved ones and our adorable kitty, <span className="about-highlight about-highlight-pink">Pepper!</span>
+          Inspired by writers and filmmakers including
+          <span className="about-highlight about-highlight-blue"> Vladimir Nabokov, Fyodor Dostoevsky, David Lynch, Georges Bataille, and Gillian Flynn</span>,
+          her creative work is interested in contradiction, identity, beauty, and existential philosophy.
+          She also writes <em className="about-highlight about-highlight-lavender">Rotten Angel</em>,
+          a Substack publishing essays on film, literature, beauty, and the grotesque.
         </p>
 
         <div className="about-photo-grid">

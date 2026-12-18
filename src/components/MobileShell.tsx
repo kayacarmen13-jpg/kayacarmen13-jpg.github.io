@@ -1,23 +1,22 @@
 
 import { useState } from 'react';
-import { deskItems, issues, site } from '../content';
-import DeskIcon from './DeskIcon';
+import { issues, site } from '../content';
 import Machine from './Machine';
 import Masthead from './Masthead';
 import Window from './Window';
-import CopyDesk from './panels/CopyDesk';
+import CampaignPost from './panels/CampaignPost';
+import BusinessWorkspace, { type BusinessTab } from './panels/BusinessWorkspace';
 import EditorialIndex from './panels/EditorialIndex';
 import Article from './panels/Article';
 import AboutPanel from './panels/AboutPanel';
 import LetterPanel from './panels/LetterPanel';
 import TrashPanel from './panels/TrashPanel';
 import ManuscriptPanel from './panels/ManuscriptPanel';
-import MarketingBiz from './panels/MarketingBiz';
-import BusinessDirectory from './panels/BusinessDirectory';
 import CreativeDirectory from './panels/CreativeDirectory';
 
 const TITLES: Record<string, string> = {
   'business-directory': 'BUSINESS',
+  ...Object.fromEntries(issues.map((_, i) => [`campaign-${i}`, `0${i + 1} — campaign`])),
   'creative-directory': 'EDITORIAL & CREATIVE',
   copydesk: 'BRAND_WEB_COPY.html',
   marketing: 'MARKETING_BIZ.html',
@@ -44,17 +43,44 @@ export default function MobileShell({
   onTexture: () => void;
 }) {
   const [openId, setOpenId] = useState<string | null>(null);
+  const [businessTab, setBusinessTab] = useState<BusinessTab>('overview');
+
+  const openBusinessTab = (tab: BusinessTab) => {
+    setBusinessTab(tab);
+    setOpenId('business-directory');
+  };
 
   const panel = () => {
-    if (openId === 'business-directory') return <BusinessDirectory onOpen={setOpenId} />;
-    if (openId === 'creative-directory') return <CreativeDirectory onOpen={setOpenId} />;
-    if (openId === 'copydesk') return <CopyDesk />;
-    if (openId === 'marketing') return <MarketingBiz />;
+    if (openId === 'business-directory') {
+      return (
+        <BusinessWorkspace
+          activeTab={businessTab}
+          onTabChange={setBusinessTab}
+          onOpen={setOpenId}
+          onOpenPost={(i) => setOpenId(`campaign-${i}`)}
+        />
+      );
+    }
+    if (openId === 'creative-directory') {
+      return <CreativeDirectory onOpen={setOpenId} onBack={() => setOpenId(null)} />;
+    }
+    const campaignMatch = openId?.match(/^campaign-(\d+)$/);
+    if (campaignMatch) return <CampaignPost index={Number(campaignMatch[1])} />;
     if (openId === 'manuscript') return <ManuscriptPanel />;
     if (openId === 'editorial') {
       return <EditorialIndex onOpenArticle={(i) => setOpenId(`issue-${i}`)} />;
     }
-    if (openId === 'about') return <AboutPanel onOpen={setOpenId} />;
+    if (openId === 'about') {
+      return (
+        <AboutPanel
+          onOpen={(target) =>
+            target === 'marketing'
+              ? openBusinessTab('marketing')
+              : setOpenId(target)
+          }
+        />
+      );
+    }
     if (openId === 'letter') return <LetterPanel />;
     if (openId === 'trash') return <TrashPanel />;
 
@@ -100,7 +126,11 @@ export default function MobileShell({
           ).map(([id, label]) => (
             <button
               key={id}
-              onClick={() => setOpenId(id)}
+              onClick={() =>
+                id === 'business-directory'
+                  ? openBusinessTab('overview')
+                  : setOpenId(id)
+              }
               className={`meta whitespace-nowrap text-[8px] tracking-[0.1em] transition-opacity hover:opacity-55 ${
                 openId === id ? 'underline underline-offset-4' : 'opacity-75'
               }`}
@@ -154,12 +184,12 @@ export default function MobileShell({
               {showIntro ? (
                 <Machine
                   texture={texture}
-                  onContinue={() => setOpenId('copydesk')}
+                  onContinue={() => openBusinessTab('copydesk')}
                   screenClassName="h-[330px]"
                 />
               ) : (
                 <Masthead
-                  onOpenBusiness={() => setOpenId('business-directory')}
+                  onOpenBusiness={() => openBusinessTab('overview')}
                   onOpenCreative={() => setOpenId('creative-directory')}
                   onOpenAbout={() => setOpenId('about')}
                   onOpenContact={() => setOpenId('letter')}
@@ -167,28 +197,10 @@ export default function MobileShell({
               )}
             </div>
 
-            <div className="mt-7 grid grid-cols-6 gap-0.5 border-y border-ink/25 py-4">
-              {deskItems
-                .filter((item) => item.id !== 'fragments' && item.id !== 'trash')
-  .map((item) => (
-                  <DeskIcon
-                    key={item.id}
-                    kind={item.id as 'reading' | 'marketing' | 'editorial' | 'manuscript' | 'about' | 'letter'}
-                    label={item.label}
-                    hint={item.hint}
-                    open={false}
-                    onOpen={() => setOpenId(item.id === 'reading' ? 'copydesk' : item.id)}
-                  />
-                ))}
-            </div>
-
             <p className="meta mt-6 text-center text-[8px] leading-[2] tracking-[0.18em] opacity-55">
               {site.name} — {site.volume} · Made slowly
             </p>
 
-            <p className="meta mt-10 text-center text-[8px] leading-[2] opacity-50">
-              Tap an icon to open a window.
-            </p>
           </>
         )}
       </main>

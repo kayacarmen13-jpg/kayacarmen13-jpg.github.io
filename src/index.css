@@ -1582,34 +1582,42 @@ button.traffic--close:hover {
   z-index: 2;
   content: "";
   pointer-events: none;
-  background: linear-gradient(
-    112deg,
-    transparent 12%,
-    rgba(255, 255, 255, .06) 24%,
-    rgba(255, 190, 222, .34) 36%,
-    rgba(255, 245, 251, .48) 43%,
-    rgba(205, 190, 255, .42) 50%,
-    rgba(184, 224, 239, .34) 57%,
-    rgba(255, 231, 190, .28) 64%,
-    rgba(255, 255, 255, .08) 74%,
-    transparent 88%
-  );
-  background-size: 260% 100%;
-  background-position: 180% 50%;
+  background:
+    linear-gradient(
+      112deg,
+      transparent 8%,
+      rgba(255,255,255,.08) 20%,
+      rgba(255,220,239,.42) 31%,
+      rgba(255,255,255,.78) 39%,
+      rgba(218,204,250,.58) 47%,
+      rgba(190,231,241,.48) 55%,
+      rgba(255,235,203,.42) 63%,
+      rgba(255,255,255,.12) 73%,
+      transparent 88%
+    ),
+    linear-gradient(
+      165deg,
+      rgba(255,255,255,.34),
+      transparent 42%,
+      rgba(231,211,239,.18) 76%,
+      transparent
+    );
+  background-size: 260% 100%, 100% 100%;
+  background-position: 180% 50%, center;
   mix-blend-mode: screen;
-  opacity: .25;
-  filter: saturate(1.2);
+  opacity: .48;
+  filter: saturate(1.35);
   -webkit-mask: url('/folder.png') center / contain no-repeat;
   mask: url('/folder.png') center / contain no-repeat;
   animation: folder-pearl-shimmer 8s ease-in-out infinite;
-  transition: opacity 250ms ease;
+  transition: opacity 250ms ease, filter 250ms ease;
 }
 
 .desktop-folders .desk-icon:hover .desk-icon__art::after,
 .desktop-folders .desk-icon[data-open='true'] .desk-icon__art::after {
-  opacity: .58;
-  filter: saturate(1.3) brightness(1.02);
-  animation-duration: 3.5s;
+  opacity: .82;
+  filter: saturate(1.5) brightness(1.08);
+  animation-duration: 5s;
 }
 
 .desktop-folders .desk-icon__label {
