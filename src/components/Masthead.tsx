@@ -84,7 +84,7 @@ export default function Masthead({
       </ul>
 
       <div className="masthead__contact-links" aria-label="Contact links">
-        <a href="mailto:kayacarmen13@gmail.com">EMAIL</a>
+        <a href="mailto:kayacarmencopy@gmail.com">EMAIL</a>
         <span aria-hidden="true">·</span>
         <a href="https://www.linkedin.com/in/kaya-carmen-7105943a6/" target="_blank" rel="noreferrer">LINKEDIN</a>
         <span aria-hidden="true">·</span>

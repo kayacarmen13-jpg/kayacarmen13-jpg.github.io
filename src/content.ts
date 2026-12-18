@@ -33,7 +33,7 @@ export const site = {
   volume: 'Vol. 001',
   domain: '// KAYACARMEN.PORTFOLIO',
   footer: 'Would you like to hire blood and bone, or wire?',
-  contact: 'kayacarmen13@gmail.com',
+  contact: 'kayacarmencopy@gmail.com',
   location: 'Twin Peaks',
 };
 

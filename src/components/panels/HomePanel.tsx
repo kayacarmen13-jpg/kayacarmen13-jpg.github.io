@@ -682,7 +682,7 @@ export default function HomePanel({ onOpen }: Props) {
               I'd love to hear what you have in mind.
             </p>
             <div className="style-home__contact-line">
-              <a className="style-home__text-link" href="mailto:kayacarmen13@gmail.com">
+              <a className="style-home__text-link" href="mailto:kayacarmencopy@gmail.com">
                 EMAIL KAYA ↗
               </a>
               <a

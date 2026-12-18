@@ -497,8 +497,8 @@ export default function AboutPanel({ onOpen }: Props) {
         <div className="about-signoff">
           <span className="about-signoff-name">Kaya Carmen. Montréal.</span>
           <span>Open for commissions, collaborations, and projects.</span>
-          <a href="mailto:kayacarmen13@gmail.com">
-            Contact kayacarmen13@gmail.com
+          <a href="mailto:kayacarmencopy@gmail.com">
+            Contact kayacarmencopy@gmail.com
           </a>
         </div>
       </section>
