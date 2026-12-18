@@ -102,8 +102,8 @@ export default function MarketingBiz({
           display: grid;
           grid-template-columns: 1.15fr .85fr;
           gap: 48px;
-          align-items: end;
-          padding: 30px 0 54px;
+          align-items: start;
+          padding: 18px 0 42px;
         }
 
         .marketing-biz .mb-heading {
@@ -336,11 +336,18 @@ export default function MarketingBiz({
           font-weight: 400;
         }
 
-        .marketing-biz .mb-intro + .mb-intro {
-          margin-top: 17px;
-          font-weight: 700;
-          letter-spacing: 0;
+        .marketing-biz .mb-intro-highlight {
+          display: inline;
+          padding: .025em .2em .075em;
+          border-radius: .35em;
+          -webkit-box-decoration-break: clone;
+          box-decoration-break: clone;
         }
+
+        .marketing-biz .mb-highlight-pink { background: #f6dce9; }
+        .marketing-biz .mb-highlight-lavender { background: #e9e3f5; }
+        .marketing-biz .mb-highlight-blue { background: #dceaf3; }
+        .marketing-biz .mb-highlight-butter { background: #f7edc9; }
 
         .marketing-biz .mb-campaign {
           margin-top: 20px;
@@ -568,14 +575,11 @@ export default function MarketingBiz({
 
           <div>
             <p className="mb-intro">
-              I help businesses communicate what makes them worth choosing.
-              Through research-led writing, thoughtful positioning, and a
-              strong sense of audience, I turn complex ideas and overlooked
-              strengths into clear, engaging content that builds trust and
+              I help businesses communicate <span className="mb-intro-highlight mb-highlight-pink">what makes them worth choosing</span>.
+              Through <span className="mb-intro-highlight mb-highlight-lavender">research-led writing</span>, thoughtful positioning, and a
+              strong <span className="mb-intro-highlight mb-highlight-blue">sense of audience</span>, I turn complex ideas and overlooked
+              strengths into clear, engaging content that <span className="mb-intro-highlight mb-highlight-butter">builds trust</span> and
               gives people a reason to act.
-            </p>
-            <p className="mb-intro">
-              Strategy gives the writing direction. Humanity gives it a pulse.
             </p>
           </div>
         </header>
