@@ -617,12 +617,8 @@ export default function LetterPanel() {
 
         {isBusiness ? (
           <p className="contact-page__intro">
-            I make businesses easier to understand, <span className="contact-page__highlight contact-page__highlight-pink">harder to forget</span>, and more
-            compelling to choose. Through <span className="contact-page__highlight contact-page__highlight-lavender">distinctive writing</span> and thoughtful
-            strategy, I help turn what makes you different into what makes people
-            interested. I combine compelling copy with current SEO practices and
-            digital marketing principles, shaping every word around what you want
-            to achieve: <span className="contact-page__highlight contact-page__highlight-pink">attracting the right audience</span>, <span className="contact-page__highlight contact-page__highlight-lavender">building trust</span>, and <span className="contact-page__highlight contact-page__highlight-butter">turning interest into action.</span>
+            Have a project in mind? Tell me a little about your business, what
+            you're working on, and what you'd like to achieve.
           </p>
         ) : (
           <p className="contact-page__intro">
@@ -636,7 +632,8 @@ export default function LetterPanel() {
         )}
       </header>
 
-      <section className="contact-page__services">
+      {!isBusiness && (
+<section className="contact-page__services">
         <div className="contact-page__services-heading">
           <p className="contact-page__section-label">
             {isBusiness ? 'BUSINESS SERVICES' : 'CREATIVE PROJECTS'}
@@ -656,17 +653,18 @@ export default function LetterPanel() {
           ))}
         </div>
       </section>
+      )}
 
       <section className="contact-page__closing">
         <div className="contact-page__closing-copy">
           <h2>
             {isBusiness
-              ? <>Let's make something <span className="contact-page__highlight contact-page__highlight-pink">people remember.</span></>
+              ? "Let's make something people remember."
               : <>Let's make something <span className="contact-page__highlight contact-page__highlight-lavender">worth reading.</span></>}
           </h2>
           <p>
             {isBusiness
-              ? "Tell me what you're working on, what you need, and where you'd like to take it. We can start with a conversation."
+              ? "Have a project in mind? Tell me a little about your business, what you're working on, and what you'd like to achieve. Get in touch and let's talk about how I can help."
               : "Have a commission, publication, collaboration, or an idea you'd like to discuss? I'd love to hear about it."}
           </p>
         </div>
