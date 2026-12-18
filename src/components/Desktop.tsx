@@ -461,7 +461,7 @@ export default function Desktop({
         )}
 
         {/* Incoming Messages notification */}
-        {welcomeVisible && (
+        {false && welcomeVisible && (
           <aside
             className="mac-message-notification"
             role="status"
@@ -471,7 +471,7 @@ export default function Desktop({
             <div className="mac-message-avatar-wrap" aria-hidden="true">
               <img
                 className="mac-message-avatar"
-                src="/about/portraiteditorial.png"
+                src="/about/portraiteditorial-notification.jpg"
                 alt=""
                 draggable="false"
               />
