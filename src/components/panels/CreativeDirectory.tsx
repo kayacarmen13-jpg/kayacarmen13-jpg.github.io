@@ -358,7 +358,7 @@ export default function CreativeDirectory({ onOpen, onBack }: Props) {
           .creative-page__tabs { margin-top: 20px; }
           .creative-page__tab { padding-right: 12px; padding-left: 12px; }
           .creative-page__intro { font-size: 18px; }
-          .creative-page__alpine-image { max-height: 280px; }
+          .creative-page__alpine-image { max-height: none; }
           .creative-page__alpine-content { padding: 19px 0 5px; }
           .creative-page__closing {
             align-items: flex-start;
@@ -398,21 +398,23 @@ export default function CreativeDirectory({ onOpen, onBack }: Props) {
         </button>
       </nav>
 
-      <header className="creative-page__hero">
-        <h1 className="creative-page__headline">
-          A BEAUTIFUL THING CAN HAVE <em>TEETH.</em>
-        </h1>
-        <p className="creative-page__intro">
-          I write essays, cultural criticism, and fiction about the things that
-          fascinate, unsettle, and refuse to stay neatly explained. I’m drawn
-          to <span className="creative-page__highlight creative-page__highlight-pink">beauty with something darker underneath</span>:
-          <span className="creative-page__highlight creative-page__highlight-lavender"> faith and grotesquerie</span>,
-          <span className="creative-page__highlight creative-page__highlight-blue"> desire and decay</span>,
-          the strange rituals of ordinary life. I believe
-          <span className="creative-page__highlight creative-page__highlight-butter"> style and substance belong to one another</span> —
-          and that good writing should leave a pulse behind.
-        </p>
-      </header>
+      {activeTab === 'writing' && (
+        <header className="creative-page__hero">
+          <h1 className="creative-page__headline">
+            A BEAUTIFUL THING CAN HAVE <em>TEETH.</em>
+          </h1>
+          <p className="creative-page__intro">
+            I write essays, cultural criticism, and fiction about the things that
+            fascinate, unsettle, and refuse to stay neatly explained. I’m drawn
+            to <span className="creative-page__highlight creative-page__highlight-pink">beauty with something darker underneath</span>:
+            <span className="creative-page__highlight creative-page__highlight-lavender"> faith and grotesquerie</span>,
+            <span className="creative-page__highlight creative-page__highlight-blue"> desire and decay</span>,
+            the strange rituals of ordinary life. I believe
+            <span className="creative-page__highlight creative-page__highlight-butter"> style and substance belong to one another</span> —
+            and that good writing should leave a pulse behind.
+          </p>
+        </header>
+      )}
 
       {activeTab === 'writing' && (
       <section
@@ -451,13 +453,7 @@ export default function CreativeDirectory({ onOpen, onBack }: Props) {
         role="tabpanel"
         aria-labelledby="creative-tab-alpine"
       >
-        <img
-          className="creative-page__alpine-image"
-          src="/wallpaper.jpg"
-          alt="A collage of imagery associated with Alpine, Texas"
-        />
         <div className="creative-page__alpine-content">
-          <p className="creative-page__section-label">02 / WORK IN PROGRESS</p>
           <h2 className="creative-page__alpine-title">ALPINE,<br />TEXAS.</h2>
           <p className="creative-page__alpine-copy">
             A Southern Gothic novel set in the feverish spectacle of a West
@@ -475,6 +471,11 @@ export default function CreativeDirectory({ onOpen, onBack }: Props) {
             READ THE MANUSCRIPT EXCERPT <span aria-hidden="true">↗</span>
           </button>
         </div>
+        <img
+          className="creative-page__alpine-image"
+          src="/alpine%20texas%20pic.png"
+          alt="Mood board for Alpine, Texas"
+        />
       </section>
       )}
 
