@@ -1,5 +1,5 @@
  
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 
 type Project = {
   number: string;
@@ -160,6 +160,30 @@ function BackButton({ onClick }: { onClick: () => void }) {
 function CoverArt({ number }: { number: string }) {
   const shared =
     'relative flex aspect-[3/4] w-full flex-col justify-between overflow-hidden border border-black/10 p-3 sm:p-4';
+
+  if (number !== '01') {
+    return (
+      <div className={`${shared} bg-[radial-gradient(ellipse_at_20%_10%,#fffafd_0%,transparent_55%),linear-gradient(145deg,#f9e8f0_0%,#eee8f6_52%,#e8f1f3_100%)] text-[#795c70]`}>
+        <div className="flex justify-between text-[8px] font-bold uppercase tracking-[0.16em]">
+          <span>COMING SOON</span>
+          <span>✳</span>
+        </div>
+        <div className="flex flex-1 flex-col items-center justify-center gap-3 text-center">
+          <p className="text-[clamp(25px,5vw,43px)] font-black uppercase leading-[0.82] tracking-[-0.09em]">
+            COMING
+            <br />
+            SOON
+          </p>
+          <span className="text-[8px] font-bold uppercase tracking-[0.2em] opacity-70">
+            COMING SOON · COMING SOON
+          </span>
+        </div>
+        <p className="text-[10px] font-bold uppercase tracking-[0.2em]">
+          COMING SOON
+        </p>
+      </div>
+    );
+  }
 
   if (number === '01') {
     return (
@@ -506,12 +530,16 @@ export default function CopyDesk() {
 
   const pageRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const scrollContainer = pageRef.current?.parentElement;
+    if (!scrollContainer) return;
 
-    if (scrollContainer) {
+    scrollContainer.scrollTop = 0;
+    const frame = requestAnimationFrame(() => {
       scrollContainer.scrollTop = 0;
-    }
+    });
+
+    return () => cancelAnimationFrame(frame);
   }, [selected]);
 
   const project = projects.find((item) => item.number === selected);
@@ -594,8 +622,13 @@ export default function CopyDesk() {
   return (
     <button
       key={project.number}
-      onClick={() => {
-        if (!comingSoon) setSelected(project.number);
+      onClick={(event) => {
+        if (!comingSoon) {
+          event.currentTarget.blur();
+          const scrollContainer = pageRef.current?.parentElement;
+          if (scrollContainer) scrollContainer.scrollTop = 0;
+          setSelected(project.number);
+        }
       }}
       disabled={comingSoon}
       className={`group min-w-0 text-left ${
@@ -610,11 +643,7 @@ export default function CopyDesk() {
         <CoverArt number={project.number} />
 
         {comingSoon && (
-          <div className="absolute inset-0 flex items-center justify-center bg-white/65">
-            <span className="border border-black px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-black">
-              COMING SOON
-            </span>
-          </div>
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(255,255,255,0.35),transparent_65%)]" />
         )}
       </div>
 
@@ -625,14 +654,17 @@ export default function CopyDesk() {
         </span>
       </div>
 
-      <h2 className="mt-2 text-[clamp(17px,3vw,25px)] font-black uppercase leading-[0.9] tracking-[-0.065em]">
-        {project.name}
-      </h2>
-
-      <p className="mt-2 font-chopin text-[24px] text-black">
-        {project.category.charAt(0) +
-          project.category.slice(1).toLowerCase()}
-      </p>
+      {!comingSoon && (
+        <>
+          <h2 className="mt-2 text-[clamp(17px,3vw,25px)] font-black uppercase leading-[0.9] tracking-[-0.065em]">
+            {project.name}
+          </h2>
+          <p className="mt-2 font-chopin text-[24px] text-black">
+            {project.category.charAt(0) +
+              project.category.slice(1).toLowerCase()}
+          </p>
+        </>
+      )}
     </button>
   );
 })}

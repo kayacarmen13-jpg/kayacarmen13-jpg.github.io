@@ -9,7 +9,7 @@ const essays = [
   'Eastern European Folklore, Death, and Perfume',
 ];
 
-export default function CreativeDirectory({ onOpen, onBack }: Props) {
+export default function CreativeDirectory({ onOpen }: Props) {
   const [activeTab, setActiveTab] = useState<'writing' | 'alpine'>('writing');
 
   return (
@@ -24,8 +24,9 @@ export default function CreativeDirectory({ onOpen, onBack }: Props) {
         }
 
         .creative-page {
+          overflow-x: clip;
           min-height: 100%;
-          padding: 25px clamp(20px, 4vw, 42px) 32px;
+          padding: 16px clamp(20px, 4vw, 42px) 32px;
           background: #fbfaf7;
           color: #191617;
           font-family: Arial, Helvetica, sans-serif;
@@ -40,27 +41,6 @@ export default function CreativeDirectory({ onOpen, onBack }: Props) {
           border-bottom: 1px solid #d8cdcf;
           font: 700 9px/1.4 Arial, sans-serif;
           letter-spacing: .13em;
-        }
-
-
-        .creative-page__back-row {
-          padding: 10px 0 0;
-        }
-
-        .creative-page__back-row button {
-          padding: 5px 0;
-          border: 0;
-          background: transparent;
-          color: #806b74;
-          font: 700 9px/1.3 Arial, sans-serif;
-          letter-spacing: .13em;
-          cursor: pointer;
-          transition: color .18s ease, transform .18s ease;
-        }
-
-        .creative-page__back-row button:hover {
-          color: #191617;
-          transform: translateX(-3px);
         }
 
         .creative-page__navigation {
@@ -200,8 +180,8 @@ export default function CreativeDirectory({ onOpen, onBack }: Props) {
           margin-bottom: -1px;
           padding-top: 14px;
           padding-bottom: 12px;
-          background: #fff;
-          color: #171717;
+          background: #fff1f7;
+          color: #4a2635;
         }
 
         .creative-page__tab:hover {
@@ -254,65 +234,218 @@ export default function CreativeDirectory({ onOpen, onBack }: Props) {
           font-size: 17px;
         }
 
-
         .creative-page__alpine {
+          position: relative;
+          isolation: isolate;
+          overflow: hidden;
           margin-top: 30px;
-          background: #fff;
-          color: #191617;
+          border: 1px solid #d8c1b9;
+          background:
+            radial-gradient(ellipse at 12% 0%, rgba(255,255,255,.95), transparent 45%),
+            radial-gradient(ellipse at 92% 90%, rgba(177,126,119,.12), transparent 48%),
+            linear-gradient(145deg, #fbf6ee 0%, #f3e9df 55%, #eee4e1 100%);
+          color: #29201f;
+          box-shadow: inset 0 1px 0 rgba(255,255,255,.9);
         }
+
+        @keyframes alpine-blood-reveal {
+          from { clip-path: inset(0 0 100% 0); }
+          to { clip-path: inset(0 0 0 0); }
+        }
+
+        
+
+        .creative-page__alpine-image-frame {
+          position: relative;
+          width: 100%;
+          overflow: hidden;
+          background: #e9ded6;
+          border-bottom: 1px solid rgba(145,104,99,.32);
+        }
+
         .creative-page__alpine-image {
           display: block;
           width: 100%;
           height: auto;
-          max-height: 390px;
-          object-fit: cover;
-          object-position: center 48%;
+          max-height: none;
+          object-fit: contain;
+          object-position: center;
+          filter: saturate(.88) contrast(1.035) sepia(.055);
         }
+
+        .creative-page__alpine-crt {
+          position: absolute;
+          z-index: 2;
+          inset: 0;
+          pointer-events: none;
+          opacity: .38;
+          background:
+            repeating-linear-gradient(
+              to bottom,
+              rgba(35,20,25,.13) 0px,
+              rgba(35,20,25,.13) 1px,
+              transparent 1px,
+              transparent 3px
+            ),
+            linear-gradient(90deg,
+              rgba(190,90,100,.055),
+              transparent 24%,
+              rgba(100,130,160,.045) 76%,
+              rgba(190,90,100,.055)
+            );
+          mix-blend-mode: multiply;
+        }
+
         .creative-page__alpine-content {
-          padding: 22px 0 5px;
+          position: relative;
+          z-index: 1;
+          padding: clamp(24px, 4vw, 42px) clamp(20px, 4.5vw, 48px) 34px;
+          background:
+            radial-gradient(ellipse at 85% 0%, rgba(255,255,255,.6), transparent 45%),
+            linear-gradient(145deg, #fbf7f0, #f4eae4);
         }
-        .creative-page__alpine .creative-page__section-label {
-          color: #8d6879;
-        }
+
         .creative-page__alpine-title {
-          margin: 12px 0 12px;
-          font: 700 clamp(39px, 6vw, 58px)/.87 "Helvetica Neue", Helvetica, Arial, sans-serif;
-          letter-spacing: -.075em;
-          color: #191617;
+          margin: 0 0 20px;
+          font-family: "Aston Script", cursive;
+          font-size: clamp(70px, 10vw, 112px);
+          font-weight: normal;
+          line-height: 1.18;
+          letter-spacing: -.035em;
+          background-image: linear-gradient(
+            110deg,
+            #b87582 0%,
+            #d9a6ae 20%,
+            #f2d9d7 32%,
+            #c98b9b 44%,
+            #f1d1d2 54%,
+            #b87582 68%,
+            #e3b4b8 82%,
+            #b87582 100%
+          );
+          background-size: 240% 100%;
+          background-position: 0% 50%;
+          background-repeat: no-repeat;
+          -webkit-background-clip: text;
+          background-clip: text;
+          -webkit-text-fill-color: transparent;
+          filter:
+            drop-shadow(0 -1px 1px rgba(255,255,255,.7))
+            drop-shadow(0 1px 0 rgba(130,75,80,.3))
+            drop-shadow(0 3px 5px rgba(160,105,110,.18));
+          animation: masthead-pearl-shimmer 8s ease-in-out infinite;
         }
+
+        .creative-page__alpine-title span,
+        .creative-page__alpine-title em {
+          display: block;
+          font-style: normal;
+        }
+
+        .creative-page__alpine-title em {
+          margin-left: .42em;
+        }
+
         .creative-page__alpine-copy {
-          max-width: 100%;
+          max-width: 760px;
           margin: 0;
-          color: #393336;
+          color: #403432;
           font-family: "Portfolio Arial Narrow", "Arial Narrow", Arial, sans-serif;
-          font-size: 19px;
+          font-size: clamp(19px, 2.1vw, 23px);
           line-height: 1.55;
         }
+
         .creative-page__alpine-quote {
-          margin: 13px 0 0;
-          color: #76566a;
+          max-width: 680px;
+          margin: 20px 0 0;
+          padding-left: 15px;
+          border-left: 2px solid #bd8790;
+          color: #865d62;
           font-family: "Portfolio Caslon", Georgia, serif;
-          font-size: 17px;
+          font-size: 19px;
           font-style: italic;
-          line-height: 1.45;
+          line-height: 1.5;
         }
+
         .creative-page__alpine-link {
           display: inline-flex;
           gap: 12px;
           align-items: center;
-          margin-top: 17px;
-          padding: 10px 13px;
-          border: 1px solid #191617;
-          background: #191617;
-          color: white;
+          margin-top: 22px;
+          padding: 11px 14px;
+          border: 1px solid #493536;
+          background: #493536;
+          color: #fffaf5;
           font: 700 9px/1.3 Arial, sans-serif;
           letter-spacing: .12em;
           cursor: pointer;
           transition: background .18s ease, color .18s ease;
         }
+
         .creative-page__alpine-link:hover {
-          background: #f6dce9;
-          color: #191617;
+          background: #f1e2df;
+          color: #493536;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .creative-page__alpine-title {
+            animation: none;
+          }
+        }
+
+        @media (max-width: 560px) {
+          .creative-page__alpine-content {
+            padding: 23px 19px 25px;
+          }
+          .creative-page__alpine-title {
+            font-size: clamp(66px, 16vw, 88px);
+          }
+        }
+
+        /* Alpine is a full-bleed baby-pink page, not an inset card. */
+        .creative-page:has(#creative-panel-alpine) {
+          background: #fff1f7;
+          color: #35262d;
+        }
+
+        .creative-page__alpine {
+          position: relative;
+          isolation: isolate;
+          overflow: hidden;
+          margin: 0;
+          padding: 0;
+          border: 0;
+          background: transparent;
+          box-shadow: none;
+          color: #35262d;
+        }
+
+        .creative-page__alpine-image-frame {
+          position: relative;
+          z-index: 1;
+          width: 100%;
+          overflow: hidden;
+          background: transparent;
+          border: 0;
+        }
+
+        .creative-page__alpine-content {
+          position: relative;
+          z-index: 1;
+          padding: clamp(24px, 4vw, 42px) clamp(20px, 4.5vw, 48px) 34px;
+          background: transparent;
+        }
+
+        .creative-page__alpine-copy {
+          color: #40323a;
+        }
+
+        .creative-page__alpine-quote {
+          border-left-color: #d69aad;
+          color: #986b7d;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
         }
 
         .creative-page__closing {
@@ -359,19 +492,14 @@ export default function CreativeDirectory({ onOpen, onBack }: Props) {
           .creative-page__tab { padding-right: 12px; padding-left: 12px; }
           .creative-page__intro { font-size: 18px; }
           .creative-page__alpine-image { max-height: none; }
-          .creative-page__alpine-content { padding: 19px 0 5px; }
+          .creative-page__alpine-content { padding: 19px 17px 16px; }
           .creative-page__closing {
             align-items: flex-start;
             flex-direction: column;
           }
         }
-      `}</style>
-
-      <div className="creative-page__back-row">
-        <button type="button" onClick={onBack} aria-label="Return to desktop">
-          ← DESKTOP
-        </button>
-      </div>
+      `}
+      </style>
 
       <nav className="creative-page__tabs" role="tablist" aria-label="Creative work">
         <button
@@ -453,8 +581,20 @@ export default function CreativeDirectory({ onOpen, onBack }: Props) {
         role="tabpanel"
         aria-labelledby="creative-tab-alpine"
       >
+        <div className="creative-page__alpine-image-frame">
+          <img
+            className="creative-page__alpine-image"
+            src="/alpine%20texas%20pic.png"
+            alt="Mood board for Alpine, Texas"
+          />
+          <span className="creative-page__alpine-crt" aria-hidden="true" />
+        </div>
+
         <div className="creative-page__alpine-content">
-          <h2 className="creative-page__alpine-title">ALPINE,<br />TEXAS.</h2>
+          <h2 className="creative-page__alpine-title">
+            <span>Alpine,</span>
+            <em>Texas.</em>
+          </h2>
           <p className="creative-page__alpine-copy">
             A Southern Gothic novel set in the feverish spectacle of a West
             Texas summer fair. Through Dasha’s eyes, a town of pageant queens,
@@ -471,11 +611,6 @@ export default function CreativeDirectory({ onOpen, onBack }: Props) {
             READ THE MANUSCRIPT EXCERPT <span aria-hidden="true">↗</span>
           </button>
         </div>
-        <img
-          className="creative-page__alpine-image"
-          src="/alpine%20texas%20pic.png"
-          alt="Mood board for Alpine, Texas"
-        />
       </section>
       )}
 

@@ -18,6 +18,7 @@ type Props = {
   windowRef?: (node: HTMLElement | null) => void;
   children: ReactNode;
   bodyClassName?: string;
+  scrollResetKey?: string;
   chrome?: 'classic' | 'modern' | 'textedit' | 'about';
 };
 
@@ -37,6 +38,7 @@ export default function Window({
   windowRef,
   children,
   bodyClassName = '',
+  scrollResetKey,
   chrome = 'classic',
 }: Props) {
   const about = chrome === 'about';
@@ -101,6 +103,11 @@ export default function Window({
       }
     };
   }, []);
+
+  useEffect(() => {
+    if (scrollResetKey === undefined) return;
+    if (bodyRef.current) bodyRef.current.scrollTop = 0;
+  }, [scrollResetKey]);
 
   const handleDrag = (event: React.PointerEvent) => {
     if (!isDesktop) return;

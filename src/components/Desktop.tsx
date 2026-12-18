@@ -557,6 +557,7 @@ export default function Desktop({
             h={win.h}
             z={win.z}
             isDesktop
+            scrollResetKey={win.id === 'business-directory' ? businessTab : undefined}
             chrome={
               win.id === 'about' || win.id === 'home'
                 ? 'about'
