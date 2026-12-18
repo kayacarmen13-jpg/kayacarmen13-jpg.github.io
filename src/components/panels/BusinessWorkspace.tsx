@@ -6,11 +6,13 @@ export type BusinessTab = 'overview' | 'copydesk' | 'marketing';
 
 export default function BusinessWorkspace({
   activeTab,
+  focusSection,
   onTabChange,
   onOpen,
   onOpenPost,
 }: {
   activeTab: BusinessTab;
+  focusSection?: string | null;
   onTabChange: (tab: BusinessTab) => void;
   onOpen: (id: string) => void;
   onOpenPost: (index: number) => void;
@@ -113,7 +115,7 @@ export default function BusinessWorkspace({
       </div>
 
       <div className="business-workspace__content" hidden={activeTab !== 'marketing'}>
-        <MarketingBiz onOpenPost={onOpenPost} />
+        <MarketingBiz onOpenPost={onOpenPost} focusSection={focusSection} />
       </div>
     </main>
   );

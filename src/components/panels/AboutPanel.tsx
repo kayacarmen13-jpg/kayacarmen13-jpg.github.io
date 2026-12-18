@@ -458,17 +458,11 @@ export default function AboutPanel({ onOpen }: Props) {
       <section className="about-author">
         <div className="about-author-inner">
           <p className="about-author-bio">
-            Kaya Carmen is a Montréal-based
-            <span className="about-highlight about-highlight-lavender"> writer and editor</span> creating editorial,
-            <span className="about-highlight about-highlight-pink"> SEO-driven content</span> and
-            <span className="about-highlight about-highlight-blue"> brand messaging</span> for businesses with a distinct identity.
-            She combines thoughtful research and strategic thinking with a
-            <span className="about-highlight about-highlight-butter">sharp instinct for language</span> to make complex ideas compelling.
-          </p>
-
-          <p className="about-author-bio" style={{ marginTop: '14px' }}>
-            Every piece has a purpose: to earn attention, build
-            <span className="about-highlight about-highlight-pink"> genuine trust</span>, and drive action.
+            Kaya Carmen is a Montréal-based writer and editor creating{' '}
+            <span className="about-highlight about-highlight-pink"><button type="button" className="about-inline-link" onClick={() => onOpen('editorial-blogs')}>editorial SEO blogs</button></span>,{' '}
+            <span className="about-highlight about-highlight-lavender"><button type="button" className="about-inline-link" onClick={() => onOpen('marketing')}>marketing content</button></span>, and{' '}
+            <span className="about-highlight about-highlight-blue"><button type="button" className="about-inline-link" onClick={() => onOpen('copydesk')}>brand messaging</button></span>{' '}
+            for businesses with a distinct identity. Her thoughtful research, strategic thinking, and sharp instinct for language turn complex ideas into compelling copy that builds genuine trust and drives action.
           </p>
         </div>
       </section>
@@ -507,22 +501,22 @@ export default function AboutPanel({ onOpen }: Props) {
         </h2>
 
         <p className="about-bio" style={{ marginTop: '28px' }}>
-          Outside her commercial work, Kaya studied
-          <span className="about-highlight about-highlight-lavender"> Creative Writing at Concordia University</span>
+          Outside her commercial work, Kaya studied{' '}
+          <span className="about-highlight about-highlight-lavender"><button type="button" className="about-inline-link" onClick={() => onOpen('editorial')}>Creative Writing</button> at Concordia University</span>
           and is currently working on her debut novel,
-          <em className="about-highlight about-highlight-pink"> Alpine, Texas</em>,
+          <em className="about-highlight about-highlight-pink"><button type="button" className="about-inline-link" onClick={() => onOpen('manuscript')}>Alpine, Texas</button></em>,
           a <span className="about-highlight about-highlight-butter">Southern Gothic literary thriller</span>
           exploring the uneasy consequences of our desire to aestheticize experience.
         </p>
 
         <p className="about-bio">
           Inspired by writers and filmmakers including
-          <span className="about-highlight about-highlight-blue"> Vladimir Nabokov, Fyodor Dostoevsky, David Lynch, Georges Bataille, and Gillian Flynn</span>,
+          {' '}Vladimir Nabokov, Fyodor Dostoevsky, David Lynch, Georges Bataille, and Gillian Flynn,
           her creative work is interested in <span className="about-highlight about-highlight-pink">contradiction</span>,
           <span className="about-highlight about-highlight-lavender"> identity</span>,
           <span className="about-highlight about-highlight-butter"> beauty</span>, and
           <span className="about-highlight about-highlight-blue"> existential philosophy</span>.
-          She also writes <em className="about-highlight about-highlight-pink">Rotten Angel</em>,
+          She also writes <em className="about-highlight about-highlight-pink"><a className="about-inline-link" href="https://cherrycokegirl33.substack.com/" target="_blank" rel="noreferrer">Rotten Angel</a></em>,
           a Substack publishing essays on film, literature, beauty, and the grotesque.
         </p>
 

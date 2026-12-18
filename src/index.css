@@ -2153,3 +2153,207 @@ a:not(.contact-page a):not(.desk-icon):hover {
     transition-duration: 0s !important;
   }
 }
+
+
+/* ---------------------------------------------------------------
+   BABY PINK MOTHER-OF-PEARL DESKTOP MENU
+   --------------------------------------------------------------- */
+
+.desktop-menubar {
+  position: relative;
+  isolation: isolate;
+  background:
+    linear-gradient(
+      105deg,
+      rgba(255,255,255,.94) 0%,
+      rgba(255,244,250,.96) 22%,
+      rgba(250,231,243,.96) 48%,
+      rgba(255,249,252,.97) 72%,
+      rgba(245,237,250,.96) 100%
+    );
+  border-bottom: 1px solid rgba(190,157,181,.32);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.95),
+    0 1px 5px rgba(90,61,83,.08);
+  backdrop-filter: blur(16px) saturate(1.15);
+}
+
+.desktop-menubar::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  opacity: .42;
+  background: linear-gradient(
+    110deg,
+    transparent 8%,
+    rgba(255,255,255,.72) 28%,
+    rgba(232,220,248,.32) 43%,
+    rgba(255,255,255,.65) 56%,
+    rgba(255,225,239,.25) 72%,
+    transparent 92%
+  );
+}
+
+.desktop-menubar__brand {
+  border-radius: 6px;
+  padding: 3px 5px;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.desktop-menubar__brand:hover {
+  background: rgba(255,255,255,.56);
+  transform: translateY(-1px);
+}
+
+.desktop-menubar__item {
+  position: relative;
+  padding: 6px 9px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: rgba(57,39,52,.82);
+  opacity: .9;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.desktop-menubar__item:hover,
+.desktop-menubar__item.is-open {
+  color: #493347;
+  opacity: 1;
+  border-color: rgba(255,255,255,.82);
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,.82),
+    rgba(255,241,249,.68) 55%,
+    rgba(232,224,246,.42)
+  );
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.95),
+    0 1px 3px rgba(125,91,120,.09);
+}
+
+.desktop-menubar__item:active {
+  transform: translateY(1px) scale(.98);
+  background: rgba(237,220,235,.55);
+}
+
+.desktop-menubar__contact {
+  position: relative;
+  overflow: hidden;
+  padding: 7px 15px;
+  border: 1px solid rgba(255,255,255,.96);
+  border-radius: 999px;
+  color: #67445f;
+  background:
+    radial-gradient(ellipse at 25% 0%, rgba(255,255,255,.98), transparent 58%),
+    linear-gradient(
+      115deg,
+      #fffafd 0%,
+      #f7e3ef 28%,
+      #e8e1f3 53%,
+      #e3f0f1 75%,
+      #fff7fb 100%
+    );
+  box-shadow:
+    inset 0 1px 2px rgba(255,255,255,.98),
+    inset 0 -1px 2px rgba(178,145,177,.16),
+    0 1px 3px rgba(112,79,108,.14);
+  text-shadow: 0 1px 0 rgba(255,255,255,.85);
+  transition:
+    transform 180ms ease,
+    box-shadow 220ms ease,
+    filter 220ms ease;
+}
+
+.desktop-menubar__contact::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    transparent 18%,
+    rgba(255,255,255,.08) 32%,
+    rgba(255,255,255,.78) 48%,
+    rgba(255,255,255,.12) 61%,
+    transparent 78%
+  );
+  transform: translateX(-125%);
+  transition: transform 650ms ease;
+}
+
+.desktop-menubar__contact:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.035) saturate(1.06);
+  box-shadow:
+    inset 0 1px 2px white,
+    0 2px 7px rgba(142,103,139,.18),
+    0 0 0 2px rgba(255,255,255,.32);
+}
+
+.desktop-menubar__contact:hover::after {
+  transform: translateX(125%);
+}
+
+.desktop-menubar__contact:active {
+  transform: translateY(1px) scale(.98);
+  box-shadow: inset 0 1px 3px rgba(150,117,150,.18);
+}
+
+/* Keep folder hover feedback on the folder itself, not around its button. */
+.desktop-folders .desk-icon,
+.desktop-folders .desk-icon:hover,
+.desktop-folders .desk-icon[data-open='true'] {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+.desktop-folders .desk-icon:hover .desk-icon__image,
+.desktop-folders .desk-icon[data-open='true'] .desk-icon__image {
+  filter: drop-shadow(0 3px 3px rgba(95,60,78,.18)) brightness(1.035);
+}
+
+.desktop-folders .desk-icon__art::after {
+  opacity: .36;
+  animation-duration: 12s;
+}
+
+.desktop-folders .desk-icon:hover .desk-icon__art::after,
+.desktop-folders .desk-icon[data-open='true'] .desk-icon__art::after {
+  opacity: .68;
+  filter: saturate(1.25) brightness(1.045);
+  animation-duration: 8s;
+}
+
+.desktop-folders .desk-icon:active {
+  transform: translateY(1px) scale(.98);
+}
+
+.marketing-biz .mb-anchor {
+  scroll-margin-top: 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desktop-menubar__brand,
+  .desktop-menubar__item,
+  .desktop-menubar__contact,
+  .desktop-menubar__contact::after {
+    transition: none;
+  }
+
+  .desktop-menubar__contact::after {
+    display: none;
+  }
+
+  .desktop-folders .desk-icon__art::after {
+    animation: none;
+  }
+}

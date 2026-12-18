@@ -68,6 +68,7 @@ export default function Desktop({
 }) {
   const [wins, setWins] = useState<Win[]>([]);
   const [businessTab, setBusinessTab] = useState<BusinessTab>('overview');
+  const [businessSection, setBusinessSection] = useState<string | null>(null);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [welcomeVisible, setWelcomeVisible] = useState(true);
   const deskRef = useRef<HTMLDivElement>(null);
@@ -167,8 +168,9 @@ export default function Desktop({
     });
   }, []);
 
-  const openBusinessTab = (tab: BusinessTab) => {
+  const openBusinessTab = (tab: BusinessTab, section: string | null = null) => {
     setBusinessTab(tab);
+    setBusinessSection(section);
     open('business-directory');
   };
 
@@ -286,6 +288,7 @@ export default function Desktop({
       return (
         <BusinessWorkspace
           activeTab={businessTab}
+          focusSection={businessSection}
           onTabChange={setBusinessTab}
           onOpen={open}
           onOpenPost={(i) => open(`campaign-${i}`)}
@@ -306,7 +309,13 @@ export default function Desktop({
       return (
         <AboutPanel
           onOpen={(target) =>
-            target === 'marketing' ? openBusinessTab('marketing') : open(target)
+            target === 'editorial-blogs'
+            ? openBusinessTab('marketing', 'published-articles')
+            : target === 'marketing'
+              ? openBusinessTab('marketing', 'campaign-posts')
+              : target === 'copydesk'
+                ? openBusinessTab('copydesk')
+                : open(target)
           }
         />
       );
@@ -358,10 +367,10 @@ export default function Desktop({
       </div>
 
       {/* Menu bar */}
-      <header className="relative z-[900] flex h-9 items-center gap-5 border-b border-[#4B303B]/40 bg-[#F8E4ED]/95 px-4 shadow-[0_1px_5px_rgba(65,35,48,0.10)] backdrop-blur-sm">
+      <header className="desktop-menubar relative z-[900] flex h-9 items-center gap-5 px-4">
         <button
           onClick={() => setWins([])}
-          className="display shrink-0 text-[17px] leading-none"
+          className="desktop-menubar__brand display shrink-0 text-[17px] leading-none"
           aria-label="Clear the desk"
           title="Clear the desk"
         >
@@ -372,14 +381,14 @@ export default function Desktop({
           <button
             type="button"
             onClick={() => openBusinessTab('overview')}
-            className="meta whitespace-nowrap text-[10px] font-semibold tracking-[0.13em] opacity-75 transition-opacity hover:opacity-100"
+            className="desktop-menubar__item meta whitespace-nowrap text-[10px] font-semibold tracking-[0.13em]"
           >
             BUSINESS
           </button>
           <button
             type="button"
             onClick={() => open('creative-directory')}
-            className="meta whitespace-nowrap text-[10px] font-semibold tracking-[0.13em] opacity-75 transition-opacity hover:opacity-100"
+            className="desktop-menubar__item meta whitespace-nowrap text-[10px] font-semibold tracking-[0.13em]"
           >
             EDITORIAL &amp; CREATIVE
           </button>
@@ -389,8 +398,8 @@ export default function Desktop({
             onClick={() => {
               open('about');
             }}
-            className={`meta whitespace-nowrap text-[10px] font-semibold tracking-[0.13em] transition-opacity hover:opacity-100 ${
-              openIds.has('about') ? 'underline underline-offset-4' : 'opacity-75'
+            className={`desktop-menubar__item meta whitespace-nowrap text-[10px] font-semibold tracking-[0.13em] ${
+              openIds.has('about') ? 'is-open' : ''
             }`}
           >
             ABOUT
@@ -418,9 +427,9 @@ export default function Desktop({
 
         <button
           onClick={() => open('letter')}
-          className="meta whitespace-nowrap text-[9px] font-bold tracking-[0.13em] transition-opacity hover:opacity-100"
+          className="desktop-menubar__contact meta whitespace-nowrap text-[9px] font-bold tracking-[0.13em]"
         >
-          CONTACT ↗
+          CONTACT ME ↗
         </button>
       </header>
 

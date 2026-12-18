@@ -1,13 +1,26 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { campaignPosts } from './campaignPosts';
 import PublishedArticles from './PublishedArticles';
 
 export default function MarketingBiz({
   onOpenPost,
+  focusSection,
 }: {
   onOpenPost?: (index: number) => void;
+  focusSection?: string | null;
 }) {
   const [selectedPost, setSelectedPost] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (!focusSection) return;
+    const timer = window.setTimeout(() => {
+      document.getElementById(focusSection)?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
+    }, 100);
+    return () => window.clearTimeout(timer);
+  }, [focusSection]);
 
   const openPost = (index: number) => {
     if (onOpenPost) onOpenPost(index);
@@ -567,7 +580,9 @@ export default function MarketingBiz({
           </div>
         </header>
 
-        <PublishedArticles />
+        <div id="published-articles" className="mb-anchor">
+          <PublishedArticles />
+        </div>
 
         <section className="mb-section">
           <div className="mb-section-heading">
@@ -596,7 +611,7 @@ export default function MarketingBiz({
           </div>
         </section>
 
-        <section className="mb-section">
+        <section id="campaign-posts" className="mb-section mb-anchor">
           <div className="mb-section-heading">
             <h2>THE CAMPAIGN</h2>
           </div>
