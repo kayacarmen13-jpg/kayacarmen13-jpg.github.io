@@ -471,7 +471,7 @@ export default function AboutPanel({ onOpen }: Props) {
         <div className="about-collage-grid">
           <figure className="about-collage-item about-collage-portrait">
             <img
-              src="/about/portraiteditorial.png"
+              src="/about/portraiteditorial.webp"
               alt="Editorial portrait of Kaya Carmen"
             />
           </figure>
@@ -523,7 +523,7 @@ export default function AboutPanel({ onOpen }: Props) {
         <div className="about-photo-grid">
           <figure className="about-photo-main m-0">
             <img
-              src="/about/prague.jpeg"
+              src="/about/prague.webp"
               alt="Photograph from Kaya's travels in Prague"
               loading="lazy"
             />
@@ -533,7 +533,7 @@ export default function AboutPanel({ onOpen }: Props) {
           <div className="about-photo-side">
             <figure className="m-0">
               <img
-                src="/IMG_3321.jpeg"
+                src="/IMG_3321.webp"
                 alt="Kaya holding a buffalo"
                 loading="lazy"
               />
@@ -541,7 +541,7 @@ export default function AboutPanel({ onOpen }: Props) {
 
             <figure className="m-0">
               <img
-                src="/about/praguechurch.jpeg"
+                src="/about/praguechurch.webp"
                 alt="Church architecture in Prague"
                 loading="lazy"
               />

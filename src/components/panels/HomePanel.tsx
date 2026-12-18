@@ -495,7 +495,7 @@ export default function HomePanel({ onOpen }: Props) {
           </p>
         </div>
         <figure className="style-home__portrait">
-          <img src="/about/portraiteditorial.png" alt="Editorial portrait of Kaya Carmen" />
+          <img src="/about/portraiteditorial.webp" alt="Editorial portrait of Kaya Carmen" />
         </figure>
       </section>
       <p className="style-home__portrait-caption">KAYACARMEN.PNG · MONTRÉAL</p>
@@ -597,14 +597,14 @@ export default function HomePanel({ onOpen }: Props) {
             </div>
             <div className="style-home__folder-links">
               <button className="style-home__folder-link" onClick={() => onOpen('copydesk')}>
-                <img src="/folder.png" alt="" />
+                <img src="/folder.webp" alt="" />
                 <span className="style-home__folder-copy">
                   <strong>BRAND &amp; WEB COPY ↗</strong>
                   <small>Selected copywriting projects</small>
                 </span>
               </button>
               <button className="style-home__folder-link" onClick={() => onOpen('marketing')}>
-                <img src="/folder.png" alt="" />
+                <img src="/folder.webp" alt="" />
                 <span className="style-home__folder-copy">
                   <strong>MARKETING &amp; B2B ↗</strong>
                   <small>Campaigns and content</small>
@@ -650,14 +650,14 @@ export default function HomePanel({ onOpen }: Props) {
             </div>
             <div className="style-home__folder-links">
               <button className="style-home__folder-link" onClick={() => onOpen('editorial')}>
-                <img src="/folder.png" alt="" />
+                <img src="/folder.webp" alt="" />
                 <span className="style-home__folder-copy">
                   <strong>PUBLISHED WRITING ↗</strong>
                   <small>Essays, film, literature, culture</small>
                 </span>
               </button>
               <button className="style-home__folder-link" onClick={() => onOpen('manuscript')}>
-                <img src="/folder.png" alt="" />
+                <img src="/folder.webp" alt="" />
                 <span className="style-home__folder-copy">
                   <strong>ALPINE, TEXAS ↗</strong>
                   <small>Southern Gothic novel</small>

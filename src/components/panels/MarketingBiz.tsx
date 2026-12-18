@@ -608,7 +608,7 @@ export default function MarketingBiz({
 
               <img
                 className="mb-campaign-image"
-                src="/campaign/february-candy-hearts.png"
+                src="/campaign/february-candy-hearts.webp"
                 alt="February campaign artwork"
               />
             </div>

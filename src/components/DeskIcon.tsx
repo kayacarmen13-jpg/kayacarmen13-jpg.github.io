@@ -25,7 +25,7 @@ export default function DeskIcon({
     >
       <span className="desk-icon__art" aria-hidden="true">
         <img
-          src="/folder.png"
+          src="/folder.webp"
           alt=""
           className="desk-icon__image"
         />

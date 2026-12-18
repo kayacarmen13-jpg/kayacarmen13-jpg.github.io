@@ -1677,8 +1677,8 @@ button.traffic--close:hover {
   mix-blend-mode: screen;
   opacity: .48;
   filter: saturate(1.35);
-  -webkit-mask: url('/folder.png') center / contain no-repeat;
-  mask: url('/folder.png') center / contain no-repeat;
+  -webkit-mask: url('/folder.webp') center / contain no-repeat;
+  mask: url('/folder.webp') center / contain no-repeat;
   animation: folder-pearl-shimmer 8s ease-in-out infinite;
   transition: opacity 250ms ease, filter 250ms ease;
 }
